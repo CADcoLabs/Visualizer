@@ -42,6 +42,14 @@ The VISUALIZER project inherits and extends New_UI's "simplicity-first, modulari
 - **TEST VISUAL OUTPUT** - Validate rendering quality with screenshot comparisons
 - **MAINTAIN INDEPENDENCE** - VISUALIZER can function standalone if needed
 
+### Development Workflow Principles
+
+- **Strict Separation of Concerns**: The `shared/geometry_calculator.py` module must remain the single source of truth for all mathematical calculations. CadQuery modules in `modules_preview/` must *only* consume this shared module for calculations and focus strictly on 3D geometry generation. No mathematical logic should reside within the CadQuery modules.
+
+- **Incremental, Test-Driven Implementation**: Each module should be developed and tested in isolation. For Phase 2, this means implementing and verifying one CadQuery module at a time (e.g., build `center_pole_module_cq.py`, write and pass its unit test, then move to the next module). This iterative process minimizes integration risk.
+
+- **Adherence to Implementation Guides**: The detailed implementation guides (`visualizer_part1.md`, `visualizer_part2.md`) are the primary source of truth for the step-by-step development process. They should be followed closely to ensure all requirements and architectural patterns are met.
+
 ## III. Static Architectural Overview
 
 The architecture parallels New_UI's structure but replaces AutoCAD COM API with CadQuery + PyVista rendering pipeline.

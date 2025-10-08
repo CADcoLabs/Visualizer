@@ -1,8 +1,8 @@
 # VISUALIZER Project - Session Handoff
 
 **Last Updated**: October 8, 2025
-**Current Phase**: ✅ Phase 1 Complete
-**Overall Status**: Development - Not Production Ready
+**Current Phase**: 🟡 Phase 2 In Progress
+**Overall Status**: Development - BLOCKED
 
 ---
 
@@ -18,16 +18,19 @@ VISUALIZER provides standalone 3D visualization of custom aluminum spiral stairc
 
 **Completed:**
 - ✅ **Phase 1: Extract Geometry Logic**
-  - ✅ `shared/geometry_calculator.py` created with pure Python math functions.
-  - ✅ All core geometry calculations extracted from New_UI.
-  - ✅ 100% unit test coverage achieved.
-  - ✅ All 12 unit tests passed successfully.
-- ✅ Project folder created (`VISUALIZER/`)
-- ✅ Core documentation established.
-- ✅ Implementation guides available.
+  - ✅ `shared/geometry_calculator.py` created and fully unit-tested.
+
+### Phase 2 Progress (October 8, 2025)
+
+**Completed:**
+- ✅ `modules_preview/center_pole_module_cq.py` implemented and unit-tested.
+
+**Blocked:**
+- 🔴 `modules_preview/tread_module_cq.py` implementation is blocked by a persistent CadQuery issue.
 
 **Next Steps:**
-- 🟡 **Phase 2: Create CadQuery Modules**
+- 🟡 Resolve the `tread_module_cq.py` issue.
+- 🟡 Continue with the remaining 7 CadQuery modules.
 - 🔴 Phase 3: Integrate PyVista Rendering
 - 🔴 Phase 4: Embed in PySide6 UI
 - 🔴 Phase 5: Dual-Mode System & Deployment
@@ -38,106 +41,59 @@ VISUALIZER provides standalone 3D visualization of custom aluminum spiral stairc
 
 ### Phase 1: Extract Geometry Logic (✅ Complete)
 
-**Objective:** Create `shared/geometry_calculator.py` with pure Python mathematical calculations extracted from New_UI's AutoCAD modules.
-
-**Tasks:**
-- [x] Create `shared/` directory with `__init__.py`
-- [x] Create `shared/geometry_calculator.py` with:
-  - [x] `SpiralStairGeometry.calculate_helix_points()`
-  - [x] `SpiralStairGeometry.calculate_tread_positions()`
-  - [x] `SpiralStairGeometry.calculate_vertical_picket_spacing()`
-  - [x] `SpiralStairGeometry.calculate_landing_arc_points()`
-  - [x] `IBCCompliance.check_picket_spacing()`
-  - [x] `IBCCompliance.check_tread_depth()`
-  - [x] `IBCCompliance.check_riser_height()`
-- [x] Create `tests/test_geometry_calculator.py` with unit tests
-- [ ] ~~Extract geometry from remaining New_UI modules:~~ (Deferred to later phases)
-  - [ ] ~~Center pole dimensions~~
-  - [ ] ~~Handrail mid-landing compound helix~~
-  - [ ] ~~Horizontal picket helix logic~~
-  - [ ] ~~Complete IBC compliance suite~~
-
-**Test Results:**
-- **Status**: ✅ PASSED
-- **Summary**: `12 passed in 0.10s`
-- **Details**: All tests for helix, tread, picket, landing, and IBC calculations passed.
+**Status**: ✅ PASSED
 
 ---
 
-### Phase 2: Create CadQuery Modules (🔴 Not Started)
+### Phase 2: Create CadQuery Modules (🟡 In Progress - BLOCKED)
 
 **Objective:** Create 9 CadQuery modules mirroring New_UI's structure, using `shared/geometry_calculator.py` for math and returning CadQuery Assembly objects.
 
 **Tasks:**
-- [ ] Create `modules_preview/` directory with `__init__.py`
-- [ ] Implement modules:
-  - [ ] `center_pole_module_cq.py` - Cylinder extrusion
-  - [ ] `tread_module_cq.py` - Rectangular treads positioned around spiral
-  - [ ] `landing_module_cq.py` - Arc-based platform
-  - [ ] `handrail_standard_module_cq.py` - Helix + sweep for tube
-  - [ ] ... and 5 more modules.
-- [ ] Create `tests/test_cadquery_modules.py` with unit tests for each module.
-- [ ] Create `tests/test_preview_integration.py` for full stair generation.
-
-**Dependencies:** Phase 1 complete (shared geometry calculator)
+- [x] Create `modules_preview/` directory.
+- [x] Implement `center_pole_module_cq.py` - **Done & Tested**
+- [ ] Implement `tread_module_cq.py` - **BLOCKED**
+- [ ] Implement `landing_module_cq.py`
+- [ ] Implement `handrail_standard_module_cq.py`
+- [ ] ... and 5 more modules.
+- [x] Create `tests/test_cadquery_modules.py` with unit tests for center pole.
+- [ ] Add tests for remaining modules.
 
 ---
 
-## 📝 Recent Changes
+## 🔴 BLOCKER: `tread_module_cq.py` Assembly Issue
 
 ### October 8, 2025
 
-**Phase 1 Complete:**
-- Created `shared/geometry_calculator.py` with pure mathematical functions for all core stair components.
-- Extracted logic for helix, tread positions, vertical picket spacing, and landing arcs.
-- Implemented `IBCCompliance` class with validation methods.
-- Developed a full suite of unit tests in `tests/test_geometry_calculator.py`.
-- Confirmed all 12 tests pass, ensuring calculations are robust and correct.
-- Set up project structure and verified all dependencies.
+After successfully implementing and testing the `center_pole_module_cq.py`, work began on the `tread_module_cq.py`. This module is responsible for creating and positioning 12 stair treads in a spiral.
 
-**Project Initialization:**
-- Created VISUALIZER project folder and core documentation.
+**The Problem:**
+A persistent and baffling issue prevents the successful creation of the tread assembly. The unit test for the module consistently fails. The test expects the final `cq.Assembly` object to contain 12 tread objects, but it only ever contains **one**. The error is always `AssertionError: assert 1 == 12`.
 
----
+Debugging has shown that the single object contained within the assembly is, inexplicably, another `cq.Assembly` object, not a `cq.Solid` as expected. This happens despite the code looping 12 times and calling `self.assembly.add()` in each iteration with a unique name.
 
-## 🎯 Next Session Priorities
+**Attempts to Resolve (All Failed):**
 
-### Immediate Next Steps
+1.  **Initial Implementation:** Based on the `visualizer_part1.md` guide, creating a new `Workplane` and `Solid` in each loop iteration.
+    *   **Result:** `assert 1 == 12` failure.
 
-1.  **Begin Phase 2** - Create `modules_preview/` directory structure.
-2.  **Implement First CadQuery Module** - Start with the simplest module, `center_pole_module_cq.py`.
-    - Create a CadQuery cylinder based on parameters from `default_config.json`.
-    - Use `shared/geometry_calculator.py` if any calculations are needed.
-3.  **Write Unit Test** - Create `tests/test_cadquery_modules.py` and write a test to verify the center pole module generates a valid CadQuery object.
-4.  **Review `visualizer_part1.md`** - Consult Section 6: "Phase 2: Create CadQuery Modules" for detailed instructions.
+2.  **Chained Workplane Transformations:** Refactored the code to use a more idiomatic, single chained CadQuery operation (`.box().rotate().translate().val()`) inside the loop to create each tread.
+    *   **Result:** `assert 1 == 12` failure. The result was identical to the first attempt.
 
-### Questions to Resolve
+3.  **Template Object with `cq.Location`:** Based on web search results for the correct pattern, the code was refactored again. A single "template" tread solid was created *before* the loop. Inside the loop, a unique `cq.Location` object was created for each tread's position and rotation. The `assembly.add()` method was then called with the template solid and the unique location.
+    *   **Result:** `assert 1 == 12` failure. This "best practice" approach also yielded the exact same error.
 
-- **UI Strategy**: Integrate with New_UI or create standalone?
-  - **Decision**: Proceed with a standalone UI for now to ensure clean separation. Integration can be a future enhancement.
-- **Shared Module Location**: Where should `shared/` live?
-  - **Decision**: `VISUALIZER/shared/` is the correct location for this project's standalone goals.
+**Current Status:**
+The implementation of `tread_module_cq.py` is **blocked**. The root cause of why the `cq.Assembly.add()` method is not correctly adding multiple objects in this specific context is unknown. All attempted solutions, including idiomatic patterns, have failed to resolve the issue. I am currently standing by for a new approach or further insight into this CadQuery behavior.
 
 ---
 
-## 📚 Reference Materials
-
-- **Phase 2 Guide**: `../visualizer_part1.md` (Section 6)
-- **CadQuery Docs**: https://cadquery.readthedocs.io/
-- **New_UI Reference**: `../Original_UnAltered/` for algorithm validation.
-
----
-
-## 📞 Handoff Notes
+## ?? Handoff Notes
 
 **For Next Developer/AI:**
 
-Phase 1 is complete and verified by unit tests. The foundational `shared/geometry_calculator.py` module is ready.
+**CRITICAL BLOCKER**: Do not proceed with new modules. The `tread_module_cq.py` is facing a fundamental issue with `cq.Assembly`. The assembly refuses to add more than one object in a loop, and the single object it contains is another assembly, not a solid. Review the "BLOCKER" section above for a full description of the problem and the failed attempts.
 
-**Start here for Phase 2:**
-1. Read `../visualizer_part1.md` Section 6 for detailed Phase 2 instructions.
-2. Create the `modules_preview/` directory.
-3. Begin implementing `center_pole_module_cq.py`.
-4. Follow a test-driven approach: create the test for the module before or alongside the implementation.
+The immediate priority is to solve this assembly issue. The existing code for the module and the failing test are in place. A new strategy is required.
 
-**Good luck!**
+**Good luck.**
