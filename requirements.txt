@@ -1,0 +1,93 @@
+# VISUALIZER Project Dependencies
+# Standalone 3D visualization for spiral staircases
+# Last Updated: October 8, 2025
+
+# ============================================
+# CORE DEPENDENCIES (Shared with New_UI)
+# ============================================
+
+# UI Framework
+PySide6>=6.5.0              # Qt6 Python bindings for cross-platform desktop UI
+
+# Configuration and Validation
+jsonschema>=4.17.0          # JSON schema validation for configuration
+
+# ============================================
+# VISUALIZATION STACK (VISUALIZER-Specific)
+# ============================================
+
+# Parametric CAD Modeling
+cadquery>=2.4.0             # Parametric 3D solid modeling (helix, sweep, extrude)
+                            # Note: Auto-installs pythonocc-core (OpenCASCADE kernel)
+
+# 3D Rendering and Visualization
+pyvista>=0.43.0             # 3D mesh rendering with lighting and materials
+pyvistaqt>=0.11.0           # PyVista integration with Qt/PySide6 widgets
+vtk>=9.2.6                  # Visualization Toolkit (PyVista dependency)
+
+# ============================================
+# NUMERICAL COMPUTING
+# ============================================
+
+numpy>=1.24.0               # Numerical arrays and mathematical operations
+scipy>=1.11.0               # Scientific computing (geometry calculations)
+
+# ============================================
+# TESTING DEPENDENCIES
+# ============================================
+
+pytest>=7.4.0               # Testing framework
+pytest-cov>=4.1.0           # Code coverage reporting
+pytest-qt>=4.2.0            # Qt testing utilities
+
+# ============================================
+# OPTIONAL: PERFORMANCE OPTIMIZATION
+# ============================================
+
+# Uncomment if mesh simplification needed for performance
+# fast-simplification>=0.1.6  # Fast mesh simplification for large models
+
+# ============================================
+# DEVELOPMENT DEPENDENCIES (Optional)
+# ============================================
+
+# Code Quality
+# black>=23.7.0               # Code formatter
+# flake8>=6.1.0               # Linting
+# mypy>=1.5.0                 # Static type checking
+
+# Packaging
+# pyinstaller>=5.13.0         # Standalone executable creation
+
+# ============================================
+# NOTES
+# ============================================
+
+# Installation Instructions:
+# --------------------------
+# pip install -r requirements.txt
+
+# Verification:
+# -------------
+# python test_visualizer_deps.py
+
+# Common Issues:
+# --------------
+# 1. CadQuery installation fails:
+#    Solution: conda install -c conda-forge cadquery
+#
+# 2. VTK/PyVista conflicts:
+#    Solution: pip install pyvista==0.43.0 vtk==9.2.6
+#
+# 3. Qt version mismatch:
+#    Solution: pip install pyvistaqt --upgrade
+
+# Platform-Specific Notes:
+# ------------------------
+# Windows: Requires Python 3.10+ (64-bit) for VTK/PyVista
+# Linux: May require additional OpenGL libraries (libgl1-mesa-glx)
+# macOS: Requires XQuartz for OpenGL support
+
+# Minimum Python Version:
+# -----------------------
+# Python >= 3.10 (64-bit recommended)

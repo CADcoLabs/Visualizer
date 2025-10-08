@@ -1,0 +1,30 @@
+{
+  "ui_tooltips": {
+    "extend_center_pole_checkbox": "Check this box to extend the center pole above the top landing.\nCommonly used for handrail attachment points.\nStandard handrail height is typically 36 inches.",
+    "extend_center_pole_input": "Enter extension length in inches.  The numerical value is usually the same as the handrail height.",
+    "mid_landing_checkbox": "Mid-landings are not required until the overall height exceeds 151\".",
+    "overall_height": "Finished floor-to-finished floor dimension",
+    "overall_height_label": "Finished floor-to-finished floor dimension",
+    "outside_diameter": "Outside diameter of the spiral stair (measured from outer edge to outer edge)",
+    "center_pole_diameter": "Diameter of the center support pole",
+    "total_rotation": "Total degrees of rotation for the complete spiral stair",
+    "csv_export_app_format": "Export UI parameters for import into another Spiral Creator instance",
+    "csv_export_autocad_format": "Export geometry data for AutoCAD import (future feature)",
+    "csv_export_include_descriptions": "Add descriptive text for each parameter",
+    "csv_import_replace_all": "Clear current UI settings and replace with imported values",
+    "csv_import_ignore_unknowns": "Skip parameters not recognized by this app version",
+    "dark_mode_checkbox": "Switch between light and dark themes",
+    "ibc_compliance_monitoring": "Enable real-time monitoring of IBC building code compliance",
+    "ibc_tooltips_enabled": "Show detailed IBC code text when hovering over violations"
+  },
+  "menu_tooltips": {
+    "export_csv": "Export current parameters to CSV file",
+    "import_csv": "Import parameters from CSV file",
+    "export_geometry": "Export generated geometry to AutoCAD format (coming soon)",
+    "preferences": "Open application preferences"
+  },
+  "button_tooltips": {
+    "reset_all_defaults": "Reset all parameters to their default values",
+    "generate_stair": "Generate the spiral stair in AutoCAD with current parameters"
+  }
+}

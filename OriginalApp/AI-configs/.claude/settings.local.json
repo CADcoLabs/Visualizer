@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git remote add:*)",
+      "Bash(git branch:*)",
+      "Bash(git add:*)",
+      "Bash(git config:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(find:*)",
+      "Bash(for:*)",
+      "Bash(grep:*)",
+      "Bash(done)",
+      "Bash(export AUTOCAD_MOCK_MODE=false)",
+      "Bash(python:*)",
+      "Bash(./launch_ui.bat)",
+      "Bash(export AUTOCAD_MOCK_MODE=true)",
+      "Bash(export:*)",
+      "Bash(cmd.exe:*)",
+      "Bash(start launch_spiral_stair_ui.bat)",
+      "Bash(dir:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Read(//mnt/c/Users/barrya/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
