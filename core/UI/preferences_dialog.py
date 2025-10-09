@@ -84,10 +84,10 @@ class PreferencesDialog(QDialog):
         theme_layout.addWidget(self.dark_mode_checkbox)
         
         # Status bar icons visibility checkbox
-        self.status_bar_icons_checkbox = QCheckBox("Show Status Bar Icons")
+        self.status_bar_icons_checkbox = QCheckBox("Disable Status Bar")
         self.status_bar_icons_checkbox.setToolTip(
-            "Show icons and controls on the bottom status bar.\n"
-            "Theme toggle will always remain visible."
+            "Disable all controls on the bottom status bar.\n"
+            "Only the theme toggle will remain visible in the lower-left corner."
         )
         
         theme_layout.addWidget(self.status_bar_icons_checkbox)
@@ -137,6 +137,15 @@ class PreferencesDialog(QDialog):
         
         autocad_layout.addWidget(self.zoom_extents_checkbox)
         autocad_layout.addWidget(self.isometric_view_checkbox)
+        
+        # Disable and deselect AutoCAD-specific controls since this is not an AutoCAD utility
+        self.zoom_extents_checkbox.setChecked(False)  # Deselect by default
+        self.isometric_view_checkbox.setChecked(False)  # Deselect by default
+        self.zoom_extents_checkbox.setEnabled(False)
+        self.isometric_view_checkbox.setEnabled(False)
+        # Make the group box look visually disabled too
+        autocad_group.setEnabled(False)
+        
         layout.addWidget(autocad_group)
         layout.addStretch()  # Push everything to top
 
@@ -183,16 +192,18 @@ class PreferencesDialog(QDialog):
         self.status_bar_icons_checkbox.setChecked(status_bar_icons_enabled)
         self.status_bar_icons_checkbox.blockSignals(False)
         
-        # Load zoom extents setting
+        # Load zoom extents setting (but keep disabled for non-AutoCAD utility)
         zoom_enabled = self.get_zoom_extents_enabled()
         self.zoom_extents_checkbox.blockSignals(True)
-        self.zoom_extents_checkbox.setChecked(zoom_enabled)
+        self.zoom_extents_checkbox.setChecked(False)  # Force unchecked for non-AutoCAD utility
+        self.zoom_extents_checkbox.setEnabled(False)  # Keep disabled
         self.zoom_extents_checkbox.blockSignals(False)
         
-        # Load isometric view setting
+        # Load isometric view setting (but keep disabled for non-AutoCAD utility)
         isometric_enabled = self.get_isometric_view_enabled()
         self.isometric_view_checkbox.blockSignals(True)
-        self.isometric_view_checkbox.setChecked(isometric_enabled)
+        self.isometric_view_checkbox.setChecked(False)  # Force unchecked for non-AutoCAD utility
+        self.isometric_view_checkbox.setEnabled(False)  # Keep disabled
         self.isometric_view_checkbox.blockSignals(False)
 
     def apply_settings(self):
@@ -222,13 +233,10 @@ class PreferencesDialog(QDialog):
         if status_bar_icons_enabled != old_status_bar_icons_enabled:
             self.status_bar_icons_changed.emit(status_bar_icons_enabled)
         
-        # Apply zoom extents setting
-        zoom_enabled = self.zoom_extents_checkbox.isChecked()
-        self.set_zoom_extents_enabled(zoom_enabled)
-        
-        # Apply isometric view setting
-        isometric_enabled = self.isometric_view_checkbox.isChecked()
-        self.set_isometric_view_enabled(isometric_enabled)
+        # Do not apply AutoCAD-specific settings since this is a non-AutoCAD utility
+        # Keep these settings disabled and unchecked
+        self.set_zoom_extents_enabled(False)  # Always disable for non-AutoCAD utility
+        self.set_isometric_view_enabled(False)  # Always disable for non-AutoCAD utility
 
         # Update original settings so cancel won't revert these changes
         self.original_is_dark = is_dark

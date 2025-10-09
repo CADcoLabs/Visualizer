@@ -92,7 +92,7 @@ class SpiralStairUI(QMainWindow):
     """
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Mullet's Aluminum Products, inc  -  Spiral Stair Creator v4.0.3f")
+        self.setWindowTitle("Mullet's Aluminum Products, INC  -  Spiral Stair Spec Calculator v1.0.6b")
         self.setFixedSize(1000, 700)  # Fixed size matching Tkinter geometry
         
         # Create a single orchestrator instance to be reused
@@ -111,6 +111,10 @@ class SpiralStairUI(QMainWindow):
         
         self.setup_ui()
         self.connect_tab_signals()
+        
+        # Apply the saved theme after UI is initialized
+        is_dark = ThemeManager.is_dark_mode()
+        self.on_theme_changed(is_dark)
     
     def setup_ui(self):
         """Setup the main UI structure."""
@@ -645,11 +649,11 @@ class SpiralStairUI(QMainWindow):
 
     def show_about_dialog(self):
         """Display the About dialog with application information."""
-        about_text = """<div style="padding: 9px;">
-<h2>Spiral Stair Creator</h2>
-<p><b>Version 4.0.3f</b></p>
+        about_text = """<div style=\"padding: 9px;\">
+<h2>Spiral Stair Spec Calculator</h2>
+<p><b>Version 1.0.6b</b></p>
 
-<p>This software is a companion for AutoCAD for generating 3d spiral stairs intended for aluminum fabrication and welding.</p>
+<p>This software is a companion viewer for Mullet's Aluminum staff for 3d spiral stair design intended for aluminum fabrication and welding.</p>
 
 <p><b>Features:</b></p>
 <ul>
@@ -661,7 +665,7 @@ class SpiralStairUI(QMainWindow):
 
 <p>A Python system consisting of a PySide6 UI with fault-isolated and independent modular architecture for reliable output.</p>
 
-<p style="margin-top: 48px; text-align: center;"><i>...by  Barry Adams  2025</i></p>
+<p style=\"margin-top: 48px; text-align: left; margin-left: 72px;\"><i>...by  Barry Adams  2025</i></p>
 </div>"""
 
         QMessageBox.about(self, "Mullet's Aluminum Products, INC", about_text)

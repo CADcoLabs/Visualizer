@@ -178,4 +178,5 @@ dmypy.json
 # Keep these folders but ignore contents
 logs/.gitkeep
 test_output/.gitkeep
+nul
 screenshots/.gitkeep

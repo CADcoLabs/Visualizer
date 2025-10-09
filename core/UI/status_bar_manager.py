@@ -355,11 +355,24 @@ class StatusBarWidget(QStatusBar):
                 self.update_connection_display()
     
     def set_icons_visibility(self, visible: bool):
-        """Show or hide all icons except the theme toggle button."""
+        """Show or hide all icons except the theme toggle button.
+        
+        When visible is False (status bar is disabled), only the theme toggle button
+        remains visible in the lower-left corner. When visible is True (status bar enabled),
+        all icons are shown as normal.
+        """
+        # The theme toggle button should always be visible
+        self.theme_toggle_btn.setVisible(True)
+        
+        # For all other status bar items, use the visibility setting
         self.new_drawing_btn.setVisible(visible)
         self.connection_status_label.setVisible(visible)
         self.test_connection_btn.setVisible(visible)
         self.connection_icon_btn.setVisible(visible)
+        
+        # The spacer visibility should match the other items when they're hidden
+        # For this implementation, we will just control the visibility of the individual widgets
+        # The positioning remains the same as originally designed, but we hide the appropriate widgets
 
     def apply_current_theme(self):
         """Apply current theme to status bar components."""
