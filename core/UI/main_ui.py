@@ -4,6 +4,7 @@ import logging
 from PySide6.QtWidgets import QApplication, QMainWindow, QTabWidget, QWidget, QVBoxLayout, QMenuBar, QMenu, QLabel, QMessageBox, QDialog
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtGui import QFont, QPixmap, QIcon, Qt
+from pathlib import Path
 
 # Import tab components
 from .basic_parameters_tab import BasicParametersTab
@@ -264,14 +265,22 @@ class SpiralStairUI(QMainWindow):
 
     def update_logo(self):
         """Update the logo based on current theme."""
+        # Get the absolute path to the project root
+        # C:\Users\barrya\source\repos\VISUALIZER\core\UI\main_ui.py
+        # Path(__file__) is C:\Users\barrya\source\repos\VISUALIZER\core\UI\main_ui.py
+        # .parent is C:\Users\barrya\source\repos\VISUALIZER\core\UI
+        # .parent.parent is C:\Users\barrya\source\repos\VISUALIZER\core
+        # .parent.parent.parent is C:\Users\barrya\source\repos\VISUALIZER
+        project_root = Path(__file__).parent.parent.parent
+
         # Choose logo based on theme
         if ThemeManager.is_dark_mode():
-            logo_path = "docs/images/Mullets_Logo_2A.png"
+            logo_path = project_root / "docs" / "images" / "Mullets_Logo_2A.png"
         else:
-            logo_path = "docs/images/Mullets_Logo_1F.png"
+            logo_path = project_root / "docs" / "images" / "Mullets_Logo_1F.png"
 
         # Load and set the logo
-        pixmap = QPixmap(logo_path)
+        pixmap = QPixmap(str(logo_path))
         if not pixmap.isNull():
             self.logo_label.setPixmap(pixmap.scaledToWidth(400, Qt.TransformationMode.SmoothTransformation))
         else:
@@ -558,8 +567,8 @@ class SpiralStairUI(QMainWindow):
             # Connect the theme_changed signal to our handler
             preferences_dialog.theme_changed.connect(self.on_theme_changed)
 
-            # Connect the IBC compliance changed signal
-            preferences_dialog.ibc_compliance_changed.connect(self.on_ibc_compliance_changed)
+            # Connect the status bar icons changed signal
+            preferences_dialog.status_bar_icons_changed.connect(self.on_status_bar_icons_changed)
 
             # Log preferences dialog opening
             if self.advanced_tab:
@@ -628,6 +637,11 @@ class SpiralStairUI(QMainWindow):
                 
             except Exception as e:
                 print(f"Failed to synchronize with Advanced Settings tab: {e}")
+
+    def on_status_bar_icons_changed(self, visible):
+        """Handle status bar icons visibility changes from preferences."""
+        if self.status_bar_manager:
+            self.status_bar_manager.toggle_icons_visibility(visible)
 
     def show_about_dialog(self):
         """Display the About dialog with application information."""

@@ -155,8 +155,8 @@ WIDGET_DIMENSIONS = {
         'height': 24
     },
     'text_edit': {
-        'ibc_min_height': 100,
-        'ibc_max_height': 100,
+        'ibc_min_height': 150,
+        'ibc_max_height': 150,
         'ibc_min_width': 750,
         'specs_max_height': 464,
         'build_log_max_height': 250

@@ -354,6 +354,13 @@ class StatusBarWidget(QStatusBar):
             elif self.connection_state in ["connected", "failed"]:
                 self.update_connection_display()
     
+    def set_icons_visibility(self, visible: bool):
+        """Show or hide all icons except the theme toggle button."""
+        self.new_drawing_btn.setVisible(visible)
+        self.connection_status_label.setVisible(visible)
+        self.test_connection_btn.setVisible(visible)
+        self.connection_icon_btn.setVisible(visible)
+
     def apply_current_theme(self):
         """Apply current theme to status bar components."""
         if ThemeManager.is_dark_mode():
@@ -489,7 +496,12 @@ class StatusBarManager(QObject):
             # Set status bar on main window
             self.main_window.setStatusBar(self.status_bar)
             
-            # Apply initial visibility setting
+            # Apply initial visibility setting for icons
+            from .preferences_dialog import PreferencesDialog
+            icons_enabled = PreferencesDialog.get_status_bar_icons_enabled()
+            self.toggle_icons_visibility(icons_enabled)
+
+            # Apply initial visibility setting for the entire bar
             self.update_visibility()
             
         self.logger.info("Status bar created successfully")
@@ -604,6 +616,12 @@ class StatusBarManager(QObject):
         self.is_visible = visible
         self.logger.info(f"Status bar visibility toggled to: {visible}")
         
+    def toggle_icons_visibility(self, visible: bool):
+        """Toggle the visibility of status bar icons."""
+        if self.status_bar:
+            self.status_bar.set_icons_visibility(visible)
+            self.logger.info(f"Status bar icons visibility set to: {visible}")
+
     def on_theme_changed(self, is_dark):
         """Handle theme change events."""
         if self.status_bar:

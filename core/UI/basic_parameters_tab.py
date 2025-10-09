@@ -239,7 +239,6 @@ class BasicParametersTab(QWidget):
         self.center_pole_checkbox = QCheckBox("Center Pole")
         self.center_pole_checkbox.setChecked(True)
         # Add spacing between checkbox and label for Center Pole
-        self.center_pole_checkbox.setStyleSheet("QCheckBox { spacing: 7px; }")
         layout.addWidget(self.center_pole_checkbox)
         layout.addSpacing(3)  # Small spacing after Center Pole
 
@@ -741,10 +740,9 @@ class BasicParametersTab(QWidget):
             # Validate and get report
             result = ibc_module.validate_compliance(config)
 
-            # Update UI with results
-            self.ibc_textbox.setHtml(result['report'].replace('\n', '<br>'))
+                    # Update UI with results
+            self.ibc_textbox.setHtml(f"<style>p {{ margin-bottom: -5px; }}</style>" + "".join([f"<p>{line}</p>" for line in result['report'].split('\n')]))
             return result['compliant']
-
         except Exception as e:
             self.ibc_textbox.setPlainText(f"⚠️ IBC validation error: {str(e)}")
             return False

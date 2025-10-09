@@ -19,6 +19,9 @@ class PreferencesDialog(QDialog):
     # Signal emitted when IBC compliance setting changes
     ibc_compliance_changed = Signal(bool)  # bool = is_enabled
 
+    # Signal emitted when status bar icons visibility changes
+    status_bar_icons_changed = Signal(bool)
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Preferences")
@@ -29,6 +32,7 @@ class PreferencesDialog(QDialog):
         self.original_is_dark = ThemeManager.is_dark_mode()
         self.original_tooltips_enabled = self.get_tooltips_enabled()
         self.original_compliance_enabled = self.get_ibc_compliance_enabled()
+        self.original_status_bar_icons_enabled = self.get_status_bar_icons_enabled()
 
         self.setup_ui()
         self.load_current_settings()
@@ -79,14 +83,14 @@ class PreferencesDialog(QDialog):
 
         theme_layout.addWidget(self.dark_mode_checkbox)
         
-        # Status bar visibility checkbox
-        self.status_bar_checkbox = QCheckBox("Show Bottom Status Bar")
-        self.status_bar_checkbox.setToolTip(
-            "Show bottom status bar with theme toggle, connection status, and AutoCAD controls.\n"
-            "Provides quick access to common functions."
+        # Status bar icons visibility checkbox
+        self.status_bar_icons_checkbox = QCheckBox("Show Status Bar Icons")
+        self.status_bar_icons_checkbox.setToolTip(
+            "Show icons and controls on the bottom status bar.\n"
+            "Theme toggle will always remain visible."
         )
         
-        theme_layout.addWidget(self.status_bar_checkbox)
+        theme_layout.addWidget(self.status_bar_icons_checkbox)
         layout.addWidget(theme_group)
 
         # IBC Features group
@@ -173,11 +177,11 @@ class PreferencesDialog(QDialog):
         self.ibc_tooltips_checkbox.setChecked(tooltips_enabled)
         self.ibc_tooltips_checkbox.blockSignals(False)
         
-        # Load status bar visibility setting
-        status_bar_enabled = self.get_status_bar_enabled()
-        self.status_bar_checkbox.blockSignals(True)
-        self.status_bar_checkbox.setChecked(status_bar_enabled)
-        self.status_bar_checkbox.blockSignals(False)
+        # Load status bar icons visibility setting
+        status_bar_icons_enabled = self.get_status_bar_icons_enabled()
+        self.status_bar_icons_checkbox.blockSignals(True)
+        self.status_bar_icons_checkbox.setChecked(status_bar_icons_enabled)
+        self.status_bar_icons_checkbox.blockSignals(False)
         
         # Load zoom extents setting
         zoom_enabled = self.get_zoom_extents_enabled()
@@ -209,9 +213,14 @@ class PreferencesDialog(QDialog):
         tooltips_enabled = self.ibc_tooltips_checkbox.isChecked()
         self.set_tooltips_enabled(tooltips_enabled)
         
-        # Apply status bar visibility setting
-        status_bar_enabled = self.status_bar_checkbox.isChecked()
-        self.set_status_bar_enabled(status_bar_enabled)
+        # Apply status bar icons visibility setting
+        status_bar_icons_enabled = self.status_bar_icons_checkbox.isChecked()
+        old_status_bar_icons_enabled = self.get_status_bar_icons_enabled()
+        self.set_status_bar_icons_enabled(status_bar_icons_enabled)
+
+        # Emit signal if setting changed
+        if status_bar_icons_enabled != old_status_bar_icons_enabled:
+            self.status_bar_icons_changed.emit(status_bar_icons_enabled)
         
         # Apply zoom extents setting
         zoom_enabled = self.zoom_extents_checkbox.isChecked()
@@ -244,10 +253,11 @@ class PreferencesDialog(QDialog):
         if current_compliance != self.original_compliance_enabled:
             self.set_ibc_compliance_enabled(self.original_compliance_enabled)
 
-        # Revert IBC tooltips setting if changed
-        current_tooltips = self.get_tooltips_enabled()
-        if current_tooltips != self.original_tooltips_enabled:
-            self.set_tooltips_enabled(self.original_tooltips_enabled)
+        # Revert status bar icons setting if changed
+        current_status_bar_icons = self.get_status_bar_icons_enabled()
+        if current_status_bar_icons != self.original_status_bar_icons_enabled:
+            self.set_status_bar_icons_enabled(self.original_status_bar_icons_enabled)
+            self.status_bar_icons_changed.emit(self.original_status_bar_icons_enabled)
 
         self.reject()
 
@@ -276,24 +286,16 @@ class PreferencesDialog(QDialog):
         settings.setValue("ibc_compliance_enabled", enabled)
 
     @staticmethod
-    def get_status_bar_enabled():
-        """Get the current status bar visibility setting."""
+    def get_status_bar_icons_enabled():
+        """Get the current status bar icons visibility setting."""
         settings = QSettings("MulletAluminum", "SpiralStairCreator")
-        return settings.value("ui/show_status_bar", True, type=bool)  # Default enabled
+        return settings.value("ui/show_status_bar_icons", True, type=bool)  # Default enabled
 
     @staticmethod
-    def set_status_bar_enabled(enabled):
-        """Set the status bar visibility setting and apply immediately."""
+    def set_status_bar_icons_enabled(enabled):
+        """Set the status bar icons visibility setting."""
         settings = QSettings("MulletAluminum", "SpiralStairCreator")
-        settings.setValue("ui/show_status_bar", enabled)
-        
-        # Apply immediately to current window if available
-        from PySide6.QtWidgets import QApplication
-        app = QApplication.instance()
-        if app:
-            main_window = app.activeWindow()
-            if hasattr(main_window, 'status_bar_manager') and main_window.status_bar_manager:
-                main_window.status_bar_manager.toggle_visibility(enabled)
+        settings.setValue("ui/show_status_bar_icons", enabled)
 
     @staticmethod
     def get_zoom_extents_enabled():
