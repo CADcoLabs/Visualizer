@@ -1,0 +1,183 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyCharm
+.idea/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Temporary Files
+*.tmp
+*.temp
+~*
+*.bak
+*.swp
+*.swo
+
+# Project-Specific
+
+# CadQuery cache
+.cadquery/
+
+# PyVista cache
+.pyvista/
+
+# Generated 3D models (don't commit test outputs)
+*.stl
+*.obj
+*.ply
+*.step
+*.stp
+
+# Screenshots (don't commit test outputs)
+screenshots/
+test_output/
+*.png
+*.jpg
+*.jpeg
+
+# Configuration overrides (keep defaults, ignore user-specific)
+config/user_config.json
+config/local_*.json
+
+# Build artifacts
+build/
+dist/
+*.exe
+
+# Network deployment (large binary files)
+network_deployment/*.exe
+network_deployment/python/
+network_deployment/git-bash/
+
+# Deleted files archive
+DELETED/
+
+# Large binary artifacts that shouldn't be committed
+*.zip
+*.tar.gz
+*.7z
+
+# OpenCode artifacts
+opencodetmp/
+
+# Web bundles
+web-bundles/
+
+# AI configuration caches
+AI-configs/web-bundles/
+
+# DXF test files (too large for git)
+*.dxf
+*.dwg
+
+# Package lock files (let each environment resolve)
+package-lock.json
+yarn.lock
+
+# Test visualization outputs
+test_screenshots/
+visual_tests/
+
+# Profiling data
+*.prof
+*.lprof
+
+# Documentation builds
+docs/_build/
+docs/.doctrees/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# Pytype static type analyzer
+.pytype/
+
+# Keep these folders but ignore contents
+logs/.gitkeep
+test_output/.gitkeep
+screenshots/.gitkeep

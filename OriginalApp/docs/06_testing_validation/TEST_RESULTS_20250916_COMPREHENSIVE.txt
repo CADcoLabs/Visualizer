@@ -1,0 +1,409 @@
+================================================================================
+COMPREHENSIVE TEST RESULTS
+New_UI Project - Spiral Staircase Generator
+Test Run Date: 2025-09-16 12:59:33
+================================================================================
+
+Running Individual Test Modules:
+--------------------------------------------------
+
+Testing: tests.test_horizontal_picket_calculation_component
+  ✅ PASS - Tests: 1, Failures: 0, Errors: 0
+
+Testing: tests.test_horizontal_picket_compliance_component
+  ✅ PASS - Tests: 2, Failures: 0, Errors: 0
+
+Testing: tests.test_horizontal_picket_geometry_component
+  ✅ PASS - Tests: 1, Failures: 0, Errors: 0
+
+Testing: tests.test_tread_calculation_component
+Mid-landing enabled at tread #9 (user-specified)
+  ✅ PASS - Tests: 4, Failures: 0, Errors: 0
+
+Testing: tests.test_tread_compliance_component
+TreadCompliance: Delegating IBC compliance check to centralized module...
+TreadCompliance: Delegating IBC compliance check to centralized module...
+TreadCompliance: Delegating IBC compliance check to centralized module...
+  ❌ FAIL - Tests: 4, Failures: 2, Errors: 1
+  FAILURES:
+    - test_generate_compliance_report (tests.test_tread_compliance_component.TestTreadComplianceComponent.test_generate_compliance_report)
+    - test_validate_ibc_compliance_compliant (tests.test_tread_compliance_component.TestTreadComplianceComponent.test_validate_ibc_compliance_compliant)
+  ERRORS:
+    - test_validate_ibc_compliance_non_compliant_riser (tests.test_tread_compliance_component.TestTreadComplianceComponent.test_validate_ibc_compliance_non_compliant_riser): Traceback (most recent call last):
+  File "/mnt/c/Users/barrya/source/repos/New_UI/tests/test_tread_compliance_component.py", line 42, in test_validate_ibc_compliance_non_compliant_riser
+    self.assertIn("Riser height of 10.00\" exceeds IBC maximum of 7.75\".", compliance_data.violations[0])
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ComplianceReportData' object has no attribute 'violations'
+
+
+Testing: tests.test_tread_geometry_component
+TreadGeometry: Creating 1 treads
+Direction: CW
+Creating tread 1 at height 7.75
+Arc parameters: center=(0.0, 0.0, 7.75), radius=36.000
+Angles: start=0.0°, end=20.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=7.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 0.0° to 20.0° at Z=7.75
+TreadGeometry: Successfully created 1 treads
+TreadGeometry: Mock AutoCAD cleanup - clearing entity list
+TreadGeometry: Creating 2 treads
+Direction: CW
+Creating tread 1 at height 7.75
+Arc parameters: center=(0.0, 0.0, 7.75), radius=36.000
+Angles: start=0.0°, end=20.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=7.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 0.0° to 20.0° at Z=7.75
+Creating tread 2 at height 15.75
+Arc parameters: center=(0.0, 0.0, 15.75), radius=36.000
+Angles: start=20.0°, end=40.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=15.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 20.0° to 40.0° at Z=15.75
+TreadGeometry: Successfully created 2 treads
+TreadGeometry: Creating 3 treads
+Direction: CW
+Creating tread 1 at height 7.75
+Arc parameters: center=(0.0, 0.0, 7.75), radius=36.000
+Angles: start=0.0°, end=20.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=7.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 0.0° to 20.0° at Z=7.75
+Creating tread 2 at height 15.75
+Arc parameters: center=(0.0, 0.0, 15.75), radius=36.000
+Angles: start=20.0°, end=40.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=15.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 20.0° to 40.0° at Z=15.75
+Creating mid-landing tread 3 at height 23.75
+Arc parameters: center=(0.0, 0.0, 23.75), radius=36.000
+Angles: start=40.0°, end=129.9°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=23.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 40.0° to 129.9° at Z=23.75
+TreadGeometry: Successfully created 3 treads
+  ✅ PASS - Tests: 3, Failures: 0, Errors: 0
+
+Testing: tests.test_tread_management_component
+TreadManagement: Initialized with 3 treads
+TreadManagement: Recalculated angles from index 2
+TreadManagement: Successfully added tread at index 1
+TreadManagement: Initialized with 3 treads
+TreadManagement: Initialized with 3 treads
+TreadManagement: Initialized with 3 treads
+  ❌ FAIL - Tests: 4, Failures: 1, Errors: 1
+  FAILURES:
+    - test_add_tread_at_index (tests.test_tread_management_component.TestTreadManagementComponent.test_add_tread_at_index)
+  ERRORS:
+    - test_remove_tread_at_index (tests.test_tread_management_component.TestTreadManagementComponent.test_remove_tread_at_index): Traceback (most recent call last):
+  File "/mnt/c/Users/barrya/source/repos/New_UI/tests/test_tread_management_component.py", line 58, in test_remove_tread_at_index
+    self.manager.treads[1]["autocad_entity"] = mock_entity
+    ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'TreadManagementComponent' object has no attribute 'treads'
+
+
+Testing: tests.test_tread_module_integration
+TreadModule: Starting coordinated tread generation
+Phase 1: Calculating geometry parameters...
+Calculated 16 treads with 9.00" riser height
+Tread angle: 24.00°, Direction: CW
+Phase 2: Calculating tread angles and positions...
+Phase 3: Creating AutoCAD geometry...
+TreadGeometry: Creating 15 treads
+Direction: CW
+Creating tread 1 at height 8.75
+Arc parameters: center=(0.0, 0.0, 8.75), radius=36.000
+Angles: start=0.0°, end=24.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=8.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 0.0° to 24.0° at Z=8.75
+Creating tread 2 at height 17.75
+Arc parameters: center=(0.0, 0.0, 17.75), radius=36.000
+Angles: start=24.0°, end=48.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=17.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 24.0° to 48.0° at Z=17.75
+Creating tread 3 at height 26.75
+Arc parameters: center=(0.0, 0.0, 26.75), radius=36.000
+Angles: start=48.0°, end=72.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=26.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 48.0° to 72.0° at Z=26.75
+Creating tread 4 at height 35.75
+Arc parameters: center=(0.0, 0.0, 35.75), radius=36.000
+Angles: start=72.0°, end=96.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=35.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 72.0° to 96.0° at Z=35.75
+Creating tread 5 at height 44.75
+Arc parameters: center=(0.0, 0.0, 44.75), radius=36.000
+Angles: start=96.0°, end=120.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=44.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 96.0° to 120.0° at Z=44.75
+Creating tread 6 at height 53.75
+Arc parameters: center=(0.0, 0.0, 53.75), radius=36.000
+Angles: start=120.0°, end=144.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=53.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 120.0° to 144.0° at Z=53.75
+Creating tread 7 at height 62.75
+Arc parameters: center=(0.0, 0.0, 62.75), radius=36.000
+Angles: start=144.0°, end=168.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=62.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 144.0° to 168.0° at Z=62.75
+Creating tread 8 at height 71.75
+Arc parameters: center=(0.0, 0.0, 71.75), radius=36.000
+Angles: start=168.0°, end=192.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=71.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 168.0° to 192.0° at Z=71.75
+Creating tread 9 at height 80.75
+Arc parameters: center=(0.0, 0.0, 80.75), radius=36.000
+Angles: start=192.0°, end=216.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=80.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 192.0° to 216.0° at Z=80.75
+Creating tread 10 at height 89.75
+Arc parameters: center=(0.0, 0.0, 89.75), radius=36.000
+Angles: start=216.0°, end=240.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=89.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 216.0° to 240.0° at Z=89.75
+Creating tread 11 at height 98.75
+Arc parameters: center=(0.0, 0.0, 98.75), radius=36.000
+Angles: start=240.0°, end=264.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=98.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 240.0° to 264.0° at Z=98.75
+Creating tread 12 at height 107.75
+Arc parameters: center=(0.0, 0.0, 107.75), radius=36.000
+Angles: start=264.0°, end=288.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=107.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 264.0° to 288.0° at Z=107.75
+Creating tread 13 at height 116.75
+Arc parameters: center=(0.0, 0.0, 116.75), radius=36.000
+Angles: start=288.0°, end=312.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=116.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 288.0° to 312.0° at Z=116.75
+Creating tread 14 at height 125.75
+Arc parameters: center=(0.0, 0.0, 125.75), radius=36.000
+Angles: start=312.0°, end=336.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=125.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 312.0° to 336.0° at Z=125.75
+Creating tread 15 at height 134.75
+Arc parameters: center=(0.0, 0.0, 134.75), radius=36.000
+Angles: start=336.0°, end=360.0°
+Direction: CW
+Created tread entities: line1, arc, line2 at Z=134.75
+Skipping region creation - AddRegion() causes crashes in this environment
+AutoCAD: Created sector tread entities (arc + lines) from 336.0° to 360.0° at Z=134.75
+TreadGeometry: Successfully created 15 treads
+Phase 4: Initializing management state...
+TreadManagement: Initialized with 15 treads
+Phase 5: Validating IBC compliance...
+TreadCompliance: Delegating IBC compliance check to centralized module...
+TreadCompliance: Validation complete, compliant: True
+Tread design is IBC compliant
+TreadModule: Successfully generated 15 treads
+TreadModule: Starting coordinated tread generation
+Phase 1: Calculating geometry parameters...
+Calculated 16 treads with 9.00" riser height
+Tread angle: 24.00°, Direction: CW
+Phase 2: Calculating tread angles and positions...
+Phase 3: Creating AutoCAD geometry...
+Treads: Coordinated geometry generation failed: AutoCAD Error
+TreadModule: Coordinating cleanup across all components
+  ❌ FAIL - Tests: 2, Failures: 1, Errors: 1
+  FAILURES:
+    - test_generate_geometry_calls_components_in_order (tests.test_tread_module_integration.TestTreadModuleIntegration.test_generate_geometry_calls_components_in_order)
+  ERRORS:
+    - test_generation_failure_triggers_cleanup (tests.test_tread_module_integration.TestTreadModuleIntegration.test_generation_failure_triggers_cleanup): Traceback (most recent call last):
+  File "/mnt/c/Users/barrya/source/repos/New_UI/tests/test_tread_module_integration.py", line 89, in test_generation_failure_triggers_cleanup
+    self.assertIn("AutoCAD Error", self.tread_module.last_error)
+  File "/usr/lib/python3.12/unittest/case.py", line 1149, in assertIn
+    if member not in container:
+       ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not iterable
+
+
+Testing: tests.test_center_pole_geometry
+Center pole created: diameter=4.0", total_height=144.0", extension=0.0", radius=2.0"
+Center pole positioned: bottom Z=0.0", center Z=72.0", top Z=144.0"
+CenterPole: Geometry generation failed: AutoCAD cylinder failed
+  ❌ FAIL - Tests: 2, Failures: 0, Errors: 1
+  ERRORS:
+    - test_generate_geometry_calls_create_cylinder (tests.test_center_pole_geometry.TestCenterPoleGeometry.test_generate_geometry_calls_create_cylinder): Traceback (most recent call last):
+  File "/mnt/c/Users/barrya/source/repos/New_UI/tests/test_center_pole_geometry.py", line 44, in test_generate_geometry_calls_create_cylinder
+    self.assertAlmostEqual(call_kwargs['radius'], expected_radius)
+                           ~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'radius'
+
+
+Testing: tests.test_center_pole_validation
+CenterPole: Parameter validation failed: center_pole_diameter must be > 0
+CenterPole: Parameter validation failed: center_pole_diameter must be <= 24 inches
+CenterPole: Parameter validation failed: center_pole_diameter must be > 0
+CenterPole: Parameter validation failed: overall_height must be > 0
+  ❌ FAIL - Tests: 5, Failures: 4, Errors: 0
+  FAILURES:
+    - test_invalid_diameter_negative (tests.test_center_pole_validation.TestCenterPoleValidation.test_invalid_diameter_negative)
+    - test_invalid_diameter_too_large (tests.test_center_pole_validation.TestCenterPoleValidation.test_invalid_diameter_too_large)
+    - test_invalid_diameter_zero (tests.test_center_pole_validation.TestCenterPoleValidation.test_invalid_diameter_zero)
+    - test_invalid_height_zero (tests.test_center_pole_validation.TestCenterPoleValidation.test_invalid_height_zero)
+
+Testing: tests.test_center_pole_cleanup
+Center pole geometry cleaned up
+Center pole geometry cleaned up
+  ❌ FAIL - Tests: 2, Failures: 1, Errors: 0
+  FAILURES:
+    - test_cleanup_deletes_entity (tests.test_center_pole_cleanup.TestCenterPoleCleanup.test_cleanup_deletes_entity)
+
+Testing: tests.test_handrail_helix_calculation
+  ❌ FAIL - Tests: 1, Failures: 0, Errors: 1
+  ERRORS:
+    - test_create_continuous_handrail_parameters (tests.test_handrail_helix_calculation.TestHandrailHelixCalculation.test_create_continuous_handrail_parameters): Traceback (most recent call last):
+  File "/mnt/c/Users/barrya/source/repos/New_UI/tests/test_handrail_helix_calculation.py", line 33, in test_create_continuous_handrail_parameters
+    self.handrail_module._create_continuous_handrail(self.mock_autocad, self.base_config)
+TypeError: HandrailModule._create_continuous_handrail() missing 3 required positional arguments: 'diameter', 'material', and 'end_treatment'
+
+
+Testing: tests.test_handrail_validation
+Handrails: Parameter validation failed: Center pole diameter must be > 0
+Handrails: Parameter validation failed: Center pole diameter must be > 0
+Handrails: Parameter validation failed: Center pole diameter must be > 0
+Handrails: Parameter validation failed: Center pole diameter must be > 0
+Handrails: Parameter validation failed: Center pole diameter must be > 0
+  ❌ FAIL - Tests: 5, Failures: 3, Errors: 2
+  FAILURES:
+    - test_invalid_diameter (tests.test_handrail_validation.TestHandrailValidation.test_invalid_diameter)
+    - test_invalid_height_too_high (tests.test_handrail_validation.TestHandrailValidation.test_invalid_height_too_high)
+    - test_invalid_height_too_low (tests.test_handrail_validation.TestHandrailValidation.test_invalid_height_too_low)
+  ERRORS:
+    - test_disabled_module (tests.test_handrail_validation.TestHandrailValidation.test_disabled_module): Traceback (most recent call last):
+  File "/mnt/c/Users/barrya/source/repos/New_UI/tests/test_handrail_validation.py", line 29, in test_disabled_module
+    self.assertTrue(self.handrail_module.validate_parameters(self.base_config))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/barrya/source/repos/New_UI/modules/handrail_module.py", line 72, in validate_parameters
+    raise ValueError("Center pole diameter must be > 0")
+ValueError: Center pole diameter must be > 0
+
+    - test_valid_parameters (tests.test_handrail_validation.TestHandrailValidation.test_valid_parameters): Traceback (most recent call last):
+  File "/mnt/c/Users/barrya/source/repos/New_UI/tests/test_handrail_validation.py", line 24, in test_valid_parameters
+    self.assertTrue(self.handrail_module.validate_parameters(self.base_config))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/barrya/source/repos/New_UI/modules/handrail_module.py", line 72, in validate_parameters
+    raise ValueError("Center pole diameter must be > 0")
+ValueError: Center pole diameter must be > 0
+
+
+Testing: tests.test_landing_module
+Generating landings for 17 treads
+Mid-landing required at tread #8
+Mock AutoCAD: Created 3D top landing solid at Z=160.00, extruded up 0.25", angle=450.0°
+Mock AutoCAD: Landing dimensions: 36.0" × 50.0" × 0.25" thick
+Top landing created at height 160.00" and angle 450.0°
+Successfully created 1 landing(s)
+Generating landings for 16 treads
+Mock AutoCAD: Created 3D top landing solid at Z=144.00, extruded up 0.25", angle=-270.0°
+Mock AutoCAD: Landing dimensions: 36.0" × 50.0" × 0.25" thick
+Top landing created at height 144.00" and angle -270.0°
+Successfully created 1 landing(s)
+Generating landings for 16 treads
+Mock AutoCAD: Created 3D top landing solid at Z=144.00, extruded up 0.25", angle=450.0°
+Mock AutoCAD: Landing dimensions: 36.0" × 50.0" × 0.25" thick
+Top landing created at height 144.00" and angle 450.0°
+Successfully created 1 landing(s)
+  ✅ PASS - Tests: 3, Failures: 0, Errors: 0
+
+Testing: tests.test_landing_autocad_path
+Error creating top landing in AutoCAD: 'NoneType' object has no attribute 'client'
+  ❌ FAIL - Tests: 1, Failures: 1, Errors: 0
+  FAILURES:
+    - test_create_rectangular_landing_real_path (tests.test_landing_autocad_path.TestLandingAutoCADPath.test_create_rectangular_landing_real_path)
+
+Testing: tests.test_geometry_2d_management
+  ✅ PASS - Tests: 1, Failures: 0, Errors: 0
+
+Testing: tests.test_configuration
+  ❌ FAIL - Tests: 0, Failures: 0, Errors: 1
+  ERRORS:
+    - Module Import: No module named 'pytest'
+Traceback (most recent call last):
+  File "/mnt/c/Users/barrya/source/repos/New_UI/run_comprehensive_tests.py", line 22, in run_test_module
+    __import__(module_name)
+  File "/mnt/c/Users/barrya/source/repos/New_UI/tests/test_configuration.py", line 5, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+Testing: tests.test_arc_fix
+  ✅ PASS - Tests: 0, Failures: 0, Errors: 0
+
+Testing: tests.test_arc_logic_fix
+  ✅ PASS - Tests: 0, Failures: 0, Errors: 0
+
+Testing: tests.test_orchestrator_fix
+  ✅ PASS - Tests: 0, Failures: 0, Errors: 0
+
+================================================================================
+SUMMARY
+================================================================================
+Total Test Modules: 20
+Total Tests Run: 41
+Total Failures: 13
+Total Errors: 8
+Success Rate: 48.8%
+Passing Modules: 10/20
+
+⚠️  21 issues found across 10 modules
+
+Detailed Results by Module:
+--------------------------------------------------
+tests.test_horizontal_picket_calculation_component PASS
+tests.test_horizontal_picket_compliance_component  PASS
+tests.test_horizontal_picket_geometry_component    PASS
+tests.test_tread_calculation_component             PASS
+tests.test_tread_compliance_component              FAIL
+tests.test_tread_geometry_component                PASS
+tests.test_tread_management_component              FAIL
+tests.test_tread_module_integration                FAIL
+tests.test_center_pole_geometry                    FAIL
+tests.test_center_pole_validation                  FAIL
+tests.test_center_pole_cleanup                     FAIL
+tests.test_handrail_helix_calculation              FAIL
+tests.test_handrail_validation                     FAIL
+tests.test_landing_module                          PASS
+tests.test_landing_autocad_path                    FAIL
+tests.test_geometry_2d_management                  PASS
+tests.test_configuration                           FAIL
+tests.test_arc_fix                                 PASS
+tests.test_arc_logic_fix                           PASS
+tests.test_orchestrator_fix                        PASS
+
+================================================================================
