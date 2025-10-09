@@ -4,7 +4,6 @@ __pycache__/
 *$py.class
 *.so
 .Python
-build/
 develop-eggs/
 dist/
 downloads/
@@ -120,7 +119,6 @@ config/user_config.json
 config/local_*.json
 
 # Build artifacts
-build/
 dist/
 *.exe
 
