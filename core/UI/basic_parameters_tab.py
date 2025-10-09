@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, Signal, QEvent
 
 from modules.ibc_compliance_module import IBCComplianceModule
-from .utils import ParameterValidator, UIHelpers, ExtensionValidator, STATUS_COLORS, STATUS_TEXT, VALIDATION_RANGES, DEFAULT_PARAMETERS, DEFAULT_COMPONENT_STATES, STYLES, LAYOUT_SPACING, WIDGET_DIMENSIONS
+from .utils import ParameterValidator, UIHelpers, ExtensionValidator, STATUS_COLORS, STATUS_TEXT, VALIDATION_RANGES, DEFAULT_PARAMETERS, DEFAULT_COMPONENT_STATES, STYLES, LAYOUT_SPACING, WIDGET_DIMENSIONS, DEFAULT_CENTER_POLE_SIZES
 from .utils.custom_tooltip_manager import tooltip_manager
 from modules.components.ibc_display_widget import IBCDisplayWidget
 from .utils.ui_helpers import CenteredComboBox

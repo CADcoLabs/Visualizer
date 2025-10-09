@@ -13,12 +13,20 @@ from pathlib import Path
 from typing import Optional, Dict, Any
 import json
 
-# Add project root to path
-project_root = Path(__file__).parent
+# Qt imports for ModeSelectionDialog
+try:
+    from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QPushButton
+    from PySide6.QtCore import Qt
+    QT_AVAILABLE = True
+except ImportError:
+    QT_AVAILABLE = False
+
+# Add project root to path (parent of scripts directory)
+project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
 from core.dual_mode_orchestrator import DualModeOrchestrator, OperationMode
-from core.logging_config import setup_logging
+from core.logging_config import get_logger
 from core.config_manager import ConfigManager
 
 
@@ -27,7 +35,7 @@ class DualModeLauncher:
     
     def __init__(self):
         """Initialize the dual-mode launcher."""
-        self.logger = setup_logging("DualModeLauncher")
+        self.logger = get_logger("DualModeLauncher")
         self.config_manager = ConfigManager()
         self.orchestrator = None
         
@@ -101,9 +109,9 @@ class DualModeLauncher:
             
             # Load configuration
             config = self.load_configuration(config_file)
-            
-            # Initialize orchestrator
-            self.orchestrator = DualModeOrchestrator(mode=mode)
+
+            # Initialize orchestrator (convert enum to string)
+            self.orchestrator = DualModeOrchestrator(mode=mode.value)
             
             # Launch appropriate UI
             if mode == OperationMode.PREVIEW:
@@ -123,32 +131,32 @@ class DualModeLauncher:
     def launch_preview_ui(self, config: Dict[str, Any]) -> int:
         """
         Launch the preview mode UI.
-        
+
         Args:
             config: Configuration dictionary
-            
+
         Returns:
             Exit code
         """
         try:
             from PySide6.QtWidgets import QApplication
-            from core.UI.main_visualizer_ui import MainVisualizerUI
-            
+            from core.UI.main_ui import SpiralStairUI
+
             # Create Qt application
             app = QApplication(sys.argv)
             app.setApplicationName("Spiral Stair Visualizer - Preview Mode")
             app.setApplicationVersion("1.0")
-            
-            # Create and show main window
-            window = MainVisualizerUI()
+
+            # Create and show main window (using simplified UI from OriginalApp)
+            window = SpiralStairUI()
             window.show()
-            
-            # Set initial configuration
-            window.load_configuration(config)
-            
+
+            # Note: Configuration loading handled by UI tabs directly
+            # No 3D visualization - focus on input validation and IBC compliance only
+
             # Run the application
             return app.exec()
-            
+
         except Exception as e:
             self.logger.error(f"Failed to launch preview UI: {e}")
             return 1
@@ -252,7 +260,7 @@ class DualModeLauncher:
                 self.logger.warning(f"Failed to load config file {config_file}: {e}")
         
         # Use default configuration
-        return self.config_manager.get_default_config()
+        return self.config_manager._get_default_config()
     
     def show_help(self):
         """Show help information."""
