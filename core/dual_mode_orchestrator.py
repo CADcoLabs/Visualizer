@@ -6,10 +6,11 @@ VISUALIZER preview mode (CadQuery + PyVista) within a unified interface.
 """
 
 import logging
-from typing import Dict, Any, Optional, Tuple
+from typing import Dict, Any, Optional, Tuple, List
 from enum import Enum
 from pathlib import Path
 import sys
+from dataclasses import dataclass
 
 # Add project root to path for imports
 project_root = Path(__file__).parent.parent
@@ -33,6 +34,8 @@ except ImportError:
 # Preview mode imports (VISUALIZER)
 from .preview_orchestrator import PreviewOrchestrator
 from .visualizer_interface import VisualizerInterface
+from .unified_config_manager import UnifiedConfigManager
+from .exceptions import ConfigurationError, GenerationError
 
 
 class OperationMode(Enum):
@@ -42,16 +45,38 @@ class OperationMode(Enum):
     DUAL = "dual"             # Both modes available
 
 
+@dataclass
+class GenerationResult:
+    """Result of stair generation operation."""
+    success: bool
+    mode: str
+    assembly: Optional[Any] = None
+    error_message: Optional[str] = None
+    generation_time: Optional[float] = None
+    component_count: Optional[int] = None
+    metadata: Optional[Dict[str, Any]] = None
+
+
 class DualModeOrchestrator:
     """
-    Dual-mode orchestrator for spiral stair generation and visualization.
+    Enhanced dual-mode orchestrator for spiral stair generation and visualization.
     
     Integrates both production (AutoCAD) and preview (CadQuery/PyVista) modes
-    to provide seamless workflow for design review and production.
+    with unified configuration management and seamless workflow integration.
     """
     
-    def __init__(self):
+    def __init__(self, mode: str = "preview", config_dir: Optional[Path] = None):
+        """
+        Initialize the dual-mode orchestrator.
+        
+        Args:
+            mode: Default operation mode ('preview', 'production', or 'dual')
+            config_dir: Configuration directory path
+        """
         self.logger = logging.getLogger("core.dual_mode_orchestrator")
+        
+        # Initialize unified configuration manager
+        self.config_manager = UnifiedConfigManager(config_dir)
         
         # Initialize orchestrators
         self.preview_orchestrator = PreviewOrchestrator()
@@ -62,6 +87,7 @@ class DualModeOrchestrator:
         self.current_mode = OperationMode.PREVIEW
         self.current_config = None
         self.current_assembly = None
+        self.generation_history: List[GenerationResult] = []
         
         # Check production mode availability
         self.production_available = PRODUCTION_MODE_AVAILABLE
@@ -78,6 +104,9 @@ class DualModeOrchestrator:
             self.available_modes = [OperationMode.PREVIEW, OperationMode.PRODUCTION]
         else:
             self.available_modes = [OperationMode.PREVIEW]
+        
+        # Set default mode
+        self.set_mode(mode)
         
         self.logger.info(f"Dual-mode orchestrator initialized. Available modes: {[mode.value for mode in self.available_modes]}")
     
@@ -347,6 +376,187 @@ class DualModeOrchestrator:
         
         self.current_assembly = None
         self.logger.info("Dual-mode orchestrator cleaned up")
+    
+    def generate_stair_enhanced(self, config: Dict[str, Any], mode: str = None) -> GenerationResult:
+        """
+        Enhanced stair generation with comprehensive result tracking.
+        
+        Args:
+            config: Stair configuration dictionary
+            mode: Generation mode ('preview', 'production', or None for current mode)
+            
+        Returns:
+            GenerationResult object with comprehensive generation information
+        """
+        import time
+        start_time = time.time()
+        
+        # Validate configuration
+        is_valid, validation_errors = self.config_manager.validate_config(config)
+        if not is_valid:
+            error_msg = f"Configuration validation failed: {'; '.join(validation_errors)}"
+            self.logger.error(error_msg)
+            result = GenerationResult(
+                success=False,
+                mode=mode or self.current_mode.value,
+                error_message=error_msg,
+                generation_time=time.time() - start_time
+            )
+            self.generation_history.append(result)
+            return result
+        
+        # Normalize configuration for current mode
+        normalized_config = self.config_manager.get_config(
+            mode or self.current_mode.value, 
+            include_user_overrides=False
+        )
+        normalized_config.update(config)
+        
+        # Set mode if specified
+        target_mode = self.current_mode
+        if mode:
+            if not self.set_mode(mode):
+                error_msg = f"Failed to set mode: {mode}"
+                result = GenerationResult(
+                    success=False,
+                    mode=mode,
+                    error_message=error_msg,
+                    generation_time=time.time() - start_time
+                )
+                self.generation_history.append(result)
+                return result
+            target_mode = OperationMode(mode)
+        
+        # Store configuration
+        self.current_config = normalized_config
+        
+        try:
+            self.logger.info(f"Starting enhanced generation in {target_mode.value} mode")
+            
+            if target_mode == OperationMode.PREVIEW:
+                success, result = self._generate_preview()
+            elif target_mode == OperationMode.PRODUCTION:
+                success, result = self._generate_production()
+            else:
+                error_msg = f"Unsupported mode: {target_mode.value}"
+                result = GenerationResult(
+                    success=False,
+                    mode=target_mode.value,
+                    error_message=error_msg,
+                    generation_time=time.time() - start_time
+                )
+                self.generation_history.append(result)
+                return result
+            
+            generation_time = time.time() - start_time
+            
+            # Create generation result
+            if success:
+                # Get component count
+                component_count = self._get_component_count(result)
+                
+                # Get metadata
+                metadata = self._get_generation_metadata(target_mode, normalized_config)
+                
+                gen_result = GenerationResult(
+                    success=True,
+                    mode=target_mode.value,
+                    assembly=result,
+                    generation_time=generation_time,
+                    component_count=component_count,
+                    metadata=metadata
+                )
+                
+                self.logger.info(f"Enhanced generation completed in {generation_time:.2f} seconds with {component_count} components")
+                
+                # Add to recent configurations
+                self.config_manager.add_recent_config(normalized_config)
+                
+            else:
+                gen_result = GenerationResult(
+                    success=False,
+                    mode=target_mode.value,
+                    error_message=str(result),
+                    generation_time=generation_time
+                )
+                
+                self.logger.error(f"Enhanced generation failed: {result}")
+            
+            self.generation_history.append(gen_result)
+            return gen_result
+                
+        except Exception as e:
+            error_msg = f"Enhanced generation failed with exception: {e}"
+            self.logger.error(error_msg)
+            result = GenerationResult(
+                success=False,
+                mode=target_mode.value,
+                error_message=error_msg,
+                generation_time=time.time() - start_time
+            )
+            self.generation_history.append(result)
+            return result
+    
+    def _get_component_count(self, assembly: Any) -> int:
+        """Get component count from assembly."""
+        try:
+            if hasattr(assembly, 'traverse'):
+                return len(list(assembly.traverse()))
+            elif hasattr(assembly, '__len__'):
+                return len(assembly)
+            else:
+                return 1
+        except Exception:
+            return 0
+    
+    def _get_generation_metadata(self, mode: OperationMode, config: Dict[str, Any]) -> Dict[str, Any]:
+        """Get generation metadata."""
+        import time
+        metadata = {
+            "generation_timestamp": str(time.time()),
+            "mode": mode.value,
+            "config_hash": hash(str(config)),
+            "software_version": "1.0",
+            "basic_parameters": config.get("basic_parameters", {})
+        }
+        
+        if mode == OperationMode.PREVIEW:
+            preview_settings = config.get("preview_settings", {})
+            metadata.update({
+                "lighting_preset": preview_settings.get("lighting_preset", "studio"),
+                "material_preset": preview_settings.get("material_preset", "brushed_aluminum"),
+                "mesh_tolerance": preview_settings.get("mesh_tolerance", 0.1)
+            })
+        elif mode == OperationMode.PRODUCTION:
+            production_settings = config.get("production_settings", {})
+            metadata.update({
+                "layer_name": production_settings.get("layer_name", "SPIRAL_STAIR"),
+                "drawing_units": production_settings.get("drawing_units", "inches"),
+                "autocad_version": production_settings.get("autocad_version", "2025")
+            })
+        
+        return metadata
+    
+    def get_generation_history(self) -> List[GenerationResult]:
+        """Get history of generation results."""
+        return self.generation_history.copy()
+    
+    def clear_generation_history(self) -> None:
+        """Clear generation history."""
+        self.generation_history.clear()
+        self.logger.info("Generation history cleared")
+    
+    def get_recent_configurations(self, mode: Optional[str] = None) -> List[Dict[str, Any]]:
+        """Get recent configurations filtered by mode."""
+        return self.config_manager.get_recent_configs(mode)
+    
+    def load_configuration_from_file(self, file_path: Path) -> Optional[Dict[str, Any]]:
+        """Load configuration from file."""
+        return self.config_manager.import_config(file_path)
+    
+    def save_configuration_to_file(self, config: Dict[str, Any], file_path: Path) -> bool:
+        """Save configuration to file."""
+        return self.config_manager.export_config(config, file_path)
 
 
 # Factory function for easy instantiation
