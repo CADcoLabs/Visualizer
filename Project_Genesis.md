@@ -172,6 +172,43 @@ VISUALIZER/
 5. **`core/visualizer_interface.py`**: CadQuery-to-PyVista conversion and rendering coordination
 6. **New_UI's `Original_UnAltered/`**: Reference for proven geometry algorithms
 
+**Knowledge Base Resources**:
+- **`docs/Build123d_Resources.md`**: Comprehensive collection of build123d libraries, extensions, tutorials, and examples for advanced CadQuery operations
+
+## XV. AI Agent Assistance Strategy
+
+**Available Specialized Agents**:
+The project includes specialized AI agents available in `.claude/agents/` that should be proactively utilized based on task requirements:
+
+**Domain-Specific Experts**:
+- **autocad-specialist-droid**: AutoCAD APIs, .NET, AutoLISP, Python automation, MCP server implementation
+- **multi-droid / super-droid**: Ultimate CadQuery subagents for porting AutoCAD plugins to standalone CadQuery systems
+- **pyside6-expert-droid**: Cross-platform GUIs, Tkinter-to-PySide6 migration, AutoCAD COM integration  
+- **python-pro-droid**: Advanced Python features, async/await, performance optimization, design patterns
+
+**Development Quality Agents**:
+- **code-review**: Thorough code review for functionality, maintainability, security and architecture
+- **run-lint-suite**: Project linters, formatting fixes, codebase style requirements
+
+**When to Use Specialized Agents**:
+- **CadQuery Development**: Use multi-droid/super-droid for complex parametric modeling operations
+- **AutoCAD Integration**: Use autocad-specialist-droid for COM API and AutoCAD-specific challenges
+- **GUI Development**: Use pyside6-expert-droid for PySide6 interface implementation
+- **Python Optimization**: Use python-pro-droid for advanced Python patterns and performance
+- **Code Quality**: Use code-review for thorough validation, run-lint-suite for formatting standards
+
+**Agent Collaboration Patterns**:
+- **multi-droid + pyside6-expert-droid**: CadQuery modeling with PySide6 GUI integration
+- **autocad-specialist-droid + multi-droid**: AutoCAD-to-CadQuery porting workflows
+- **python-pro-droid + code-review**: Advanced Python implementation with quality validation
+- **run-lint-suite + any agent**: Ensure code quality standards are maintained
+
+**Proactive Agent Usage**:
+- Don't wait for problems - use domain specialists preventatively for complex tasks
+- Leverage multi-droid for CadQuery-specific challenges and parametric modeling best practices
+- Use code-review proactively to maintain high code quality throughout development
+- Apply run-lint-suite regularly to ensure consistent formatting and style standards
+
 ## VIII. Development Workflow and Phases
 
 **Phase 1: Extract Geometry Logic**

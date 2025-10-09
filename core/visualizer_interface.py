@@ -14,6 +14,21 @@ import logging
 from typing import Dict, Any, List, Tuple, Optional
 from dataclasses import dataclass
 from pathlib import Path
+from datetime import datetime
+
+# PySide6 imports for Qt integration
+try:
+    from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QComboBox, QSlider, QCheckBox, QGroupBox, QGridLayout, QSpinBox, QDoubleSpinBox, QFileDialog, QMessageBox, QProgressBar
+    from PySide6.QtCore import Qt, Signal, QObject, QThread
+    pyqtSignal = Signal  # Alias for compatibility
+    from PySide6.QtGui import QFont, QPixmap
+    from pyvistaqt import QtInteractor, BackgroundPlotter
+    PYSIDE6_AVAILABLE = True
+except ImportError:
+    PYSIDE6_AVAILABLE = False
+    QWidget = object
+    QtInteractor = object
+    BackgroundPlotter = object
 
 
 @dataclass
@@ -36,7 +51,7 @@ class LightingPreset:
     ambient_intensity: float = 0.3
 
 
-class VisualizerInterface:
+class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
     """
     CadQuery to PyVista conversion and rendering coordinator.
     
@@ -46,13 +61,27 @@ class VisualizerInterface:
     - Lighting preset management
     - Camera positioning and controls
     - Export functionality (screenshots, 3D models)
+    - PySide6 Qt widget integration
     """
     
+    # Qt signals for UI integration
+    if PYSIDE6_AVAILABLE:
+        rendering_started = pyqtSignal()
+        rendering_completed = pyqtSignal(bool)  # success flag
+        screenshot_taken = pyqtSignal(str)  # filename
+        model_exported = pyqtSignal(str, str)  # filename, format
+        status_updated = pyqtSignal(str)  # status message
+    
     def __init__(self):
+        super().__init__() if PYSIDE6_AVAILABLE else None
         self.logger = logging.getLogger("core.visualizer_interface")
         self.plotter = None
         self.mesh_cache = {}
         self.current_assembly = None
+        self.qt_widget = None
+        self.background_plotter = None
+        self.current_lighting = "studio"
+        self.current_material_mapping = {}
         
         # Define material presets
         self.materials = self._create_material_presets()
@@ -60,7 +89,8 @@ class VisualizerInterface:
         # Define lighting presets
         self.lighting_presets = self._create_lighting_presets()
         
-        self.logger.info("Visualizer interface initialized")
+        self.PYSIDE6_AVAILABLE = PYSIDE6_AVAILABLE
+        self.logger.info(f"Visualizer interface initialized - PySide6 {'available' if PYSIDE6_AVAILABLE else 'not available'}")
     
     def _create_material_presets(self) -> Dict[str, MaterialProperties]:
         """Create predefined material presets for stair components."""
@@ -413,33 +443,315 @@ class VisualizerInterface:
         
         return plotter
     
-    def export_screenshot(self, filename: str, width: int = 1920, height: int = 1080) -> bool:
+    def export_screenshot(self, filename: str = None, width: int = 1920, height: int = 1080) -> bool:
         """
         Export current view as screenshot.
         
         Args:
-            filename: Output filename
+            filename: Output filename (auto-generated if None)
             width: Image width in pixels
             height: Image height in pixels
             
         Returns:
             True if successful, False otherwise
         """
-        if self.plotter is None:
-            self.logger.error("No active plotter for screenshot export")
+        if self.background_plotter is None:
+            self.logger.error("No active background plotter for screenshot export")
             return False
         
         try:
-            self.plotter.screenshot(filename, window_size=[width, height])
+            # Generate filename if not provided
+            if filename is None:
+                timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                filename = f"spiral_stair_screenshot_{timestamp}.png"
+            
+            # Use background plotter for screenshot
+            self.background_plotter.screenshot(filename, window_size=[width, height])
             self.logger.info(f"Screenshot exported: {filename}")
+            
+            # Emit signal for Qt integration
+            if PYSIDE6_AVAILABLE:
+                self.screenshot_taken.emit(filename)
+            
             return True
         except Exception as e:
             self.logger.error(f"Failed to export screenshot: {e}")
             return False
     
-    def export_3d_model(self, filename: str, format: str = "stl") -> bool:
+
+    
+    def get_available_materials(self) -> List[str]:
+        """Get list of available material presets."""
+        return list(self.materials.keys())
+    
+    def get_available_lighting_presets(self) -> List[str]:
+        """Get list of available lighting presets."""
+        return list(self.lighting_presets.keys())
+    
+    def cleanup(self) -> None:
+        """Clean up resources."""
+        if self.plotter:
+            self.plotter.close()
+            self.plotter = None
+            
+        if self.background_plotter:
+            self.background_plotter.close()
+            self.background_plotter = None
+            
+        if self.qt_widget:
+            self.qt_widget = None
+        
+        self.current_assembly = None
+        self.mesh_cache.clear()
+        self.logger.info("Visualizer interface cleaned up")
+    
+    # PySide6 Integration Methods
+    
+    def create_qt_widget(self, parent=None) -> 'QWidget':
         """
-        Export current assembly as 3D model file.
+        Create a PySide6 widget with embedded PyVista visualization.
+        
+        Args:
+            parent: Parent QWidget
+            
+        Returns:
+            QWidget with embedded 3D visualization
+        """
+        if not PYSIDE6_AVAILABLE:
+            raise ImportError("PySide6 is not available. Install with: pip install PySide6")
+        
+        self.logger.info("Creating PySide6 widget with embedded PyVista visualization")
+        
+        # Create main widget
+        main_widget = QWidget(parent)
+        layout = QVBoxLayout(main_widget)
+        
+        # Create control panel
+        control_panel = self._create_control_panel()
+        layout.addWidget(control_panel)
+        
+        # Create PyVista Qt interactor
+        self.qt_widget = QtInteractor(main_widget)
+        layout.addWidget(self.qt_widget)
+        
+        # Store reference to background plotter
+        self.background_plotter = self.qt_widget.plotter
+        
+        # Setup initial scene
+        self._setup_default_scene()
+        
+        self.qt_widget.setMinimumSize(800, 600)
+        return main_widget
+    
+    def _create_control_panel(self) -> 'QWidget':
+        """Create control panel for visualization settings."""
+        if not PYSIDE6_AVAILABLE:
+            return None
+            
+        control_group = QGroupBox("Visualization Controls")
+        layout = QGridLayout(control_group)
+        
+        # Lighting controls
+        layout.addWidget(QLabel("Lighting:"), 0, 0)
+        self.lighting_combo = QComboBox()
+        self.lighting_combo.addItems(self.get_available_lighting_presets())
+        self.lighting_combo.setCurrentText(self.current_lighting)
+        self.lighting_combo.currentTextChanged.connect(self._on_lighting_changed)
+        layout.addWidget(self.lighting_combo, 0, 1)
+        
+        # Material presets
+        layout.addWidget(QLabel("Material:"), 0, 2)
+        self.material_combo = QComboBox()
+        self.material_combo.addItems(["Aluminum", "Steel", "Custom"])
+        self.material_combo.currentTextChanged.connect(self._on_material_changed)
+        layout.addWidget(self.material_combo, 0, 3)
+        
+        # Camera presets
+        layout.addWidget(QLabel("View:"), 1, 0)
+        self.camera_combo = QComboBox()
+        self.camera_combo.addItems(["Isometric", "Front", "Side", "Top", "Perspective"])
+        self.camera_combo.currentTextChanged.connect(self._on_camera_changed)
+        layout.addWidget(self.camera_combo, 1, 1)
+        
+        # Export buttons
+        self.screenshot_btn = QPushButton("Screenshot")
+        self.screenshot_btn.clicked.connect(self._take_screenshot)
+        layout.addWidget(self.screenshot_btn, 1, 2)
+        
+        self.export_3d_btn = QPushButton("Export 3D")
+        self.export_3d_btn.clicked.connect(self._export_3d_model)
+        layout.addWidget(self.export_3d_btn, 1, 3)
+        
+        # Status label
+        self.status_label = QLabel("Ready")
+        self.status_label.setStyleSheet("QLabel { color: green; font-weight: bold; }")
+        layout.addWidget(self.status_label, 2, 0, 1, 2)
+        
+        # Progress bar for long operations
+        self.progress_bar = QProgressBar()
+        self.progress_bar.setVisible(False)
+        layout.addWidget(self.progress_bar, 2, 2, 1, 2)
+        
+        return control_group
+    
+    def _setup_default_scene(self) -> None:
+        """Setup default 3D scene with axes and lighting."""
+        if self.background_plotter:
+            self.background_plotter.add_axes()
+            self.background_plotter.add_light(pv.Light(position=(5, 5, 5), intensity=1.0))
+            self.background_plotter.add_light(pv.Light(position=(-3, 5, 3), intensity=0.6))
+            self.background_plotter.set_background("white")
+            self.background_plotter.view_isometric()
+    
+    def visualize_stair_in_widget(self, assembly: cq.Assembly, material_mapping: Dict[str, str] = None) -> None:
+        """
+        Visualize stair assembly in the embedded Qt widget.
+        
+        Args:
+            assembly: CadQuery Assembly
+            material_mapping: Component to material mapping
+        """
+        if not self.background_plotter:
+            self.logger.error("No Qt widget available. Call create_qt_widget() first.")
+            return
+            
+        try:
+            self.status_updated.emit("Generating 3D visualization...")
+            self.rendering_started.emit()
+            
+            # Clear existing scene
+            self.background_plotter.clear()
+            self._setup_default_scene()
+            
+            # Convert and visualize
+            mesh = self.cadquery_to_pyvista(assembly)
+            
+            if material_mapping is None:
+                material_mapping = self._get_default_material_mapping()
+            
+            mesh = self.apply_materials(mesh, material_mapping)
+            
+            # Add mesh to plotter
+            actor = self.background_plotter.add_mesh(
+                mesh,
+                show_edges=False,
+                smooth_shading=True,
+                lighting=True
+            )
+            
+            # Apply lighting preset
+            self.setup_lighting(self.background_plotter, self.current_lighting)
+            
+            # Reset view
+            self.background_plotter.reset_camera()
+            
+            self.current_assembly = assembly
+            self.current_material_mapping = material_mapping
+            
+            self.status_updated.emit("Visualization complete")
+            self.rendering_completed.emit(True)
+            
+        except Exception as e:
+            self.logger.error(f"Failed to visualize stair in widget: {e}")
+            self.status_updated.emit(f"Error: {str(e)}")
+            self.rendering_completed.emit(False)
+    
+    def _get_default_material_mapping(self) -> Dict[str, str]:
+        """Get default material mapping for stair components."""
+        return {
+            "center_pole": "center_pole",
+            "treads": "treads",
+            "handrail_*": "handrails",
+            "picket_*": "pickets",
+            "landing": "landing",
+            "ibc_*": "compliance_good"
+        }
+    
+    # Qt Signal Handlers
+    
+    def _on_lighting_changed(self, lighting_name: str) -> None:
+        """Handle lighting preset change."""
+        self.current_lighting = lighting_name
+        if self.background_plotter and self.current_assembly:
+            self.setup_lighting(self.background_plotter, lighting_name)
+            self.status_updated.emit(f"Lighting: {lighting_name}")
+    
+    def _on_material_changed(self, material_name: str) -> None:
+        """Handle material preset change."""
+        if material_name == "Aluminum":
+            mapping = self._get_default_material_mapping()
+        elif material_name == "Steel":
+            mapping = {
+                "center_pole": "galvanized_steel",
+                "treads": "galvanized_steel",
+                "handrail_*": "galvanized_steel",
+                "picket_*": "galvanized_steel",
+                "landing": "galvanized_steel",
+                "ibc_*": "compliance_good"
+            }
+        else:  # Custom
+            mapping = self.current_material_mapping
+        
+        if self.current_assembly:
+            self.visualize_stair_in_widget(self.current_assembly, mapping)
+        self.status_updated.emit(f"Material: {material_name}")
+    
+    def _on_camera_changed(self, camera_name: str) -> None:
+        """Handle camera preset change."""
+        if not self.background_plotter:
+            return
+            
+        camera_views = {
+            "Isometric": lambda: self.background_plotter.view_isometric(),
+            "Front": lambda: self.background_plotter.view_vector((0, 0, 1), (0, 1, 0)),
+            "Side": lambda: self.background_plotter.view_vector((1, 0, 0), (0, 0, 1)),
+            "Top": lambda: self.background_plotter.view_vector((0, 1, 0), (0, 0, -1)),
+            "Perspective": lambda: self.background_plotter.view_isometric()
+        }
+        
+        if camera_name in camera_views:
+            camera_views[camera_name]()
+            self.status_updated.emit(f"View: {camera_name}")
+    
+    def _take_screenshot(self) -> None:
+        """Take screenshot from Qt widget."""
+        if self.export_screenshot():
+            self.status_updated.emit("Screenshot saved")
+        else:
+            self.status_updated.emit("Screenshot failed")
+    
+    def _export_3d_model(self) -> None:
+        """Export 3D model from Qt widget."""
+        if not PYSIDE6_AVAILABLE:
+            return
+            
+        # File dialog for export
+        filename, selected_filter = QFileDialog.getSaveFileName(
+            None, "Export 3D Model", "", 
+            "STL Files (*.stl);;OBJ Files (*.obj);;PLY Files (*.ply)"
+        )
+        
+        if filename:
+            # Determine format from extension
+            format_map = {
+                ".stl": "stl",
+                ".obj": "obj", 
+                ".ply": "ply"
+            }
+            
+            file_ext = Path(filename).suffix.lower()
+            export_format = format_map.get(file_ext, "stl")
+            
+            if self.export_3d_model_with_format(filename, export_format):
+                self.status_updated.emit(f"3D model exported: {filename}")
+                if PYSIDE6_AVAILABLE:
+                    self.model_exported.emit(filename, export_format)
+            else:
+                self.status_updated.emit("3D export failed")
+    
+    def export_3d_model_with_format(self, filename: str, format: str = "stl") -> bool:
+        """
+        Export current assembly as 3D model file with specified format.
         
         Args:
             filename: Output filename
@@ -460,26 +772,8 @@ class VisualizerInterface:
                 mesh = self.cadquery_to_pyvista(self.current_assembly)
                 mesh.save(filename)
             
-            self.logger.info(f"3D model exported: {filename}")
+            self.logger.info(f"3D model exported: {filename} ({format})")
             return True
         except Exception as e:
             self.logger.error(f"Failed to export 3D model: {e}")
             return False
-    
-    def get_available_materials(self) -> List[str]:
-        """Get list of available material presets."""
-        return list(self.materials.keys())
-    
-    def get_available_lighting_presets(self) -> List[str]:
-        """Get list of available lighting presets."""
-        return list(self.lighting_presets.keys())
-    
-    def cleanup(self) -> None:
-        """Clean up resources."""
-        if self.plotter:
-            self.plotter.close()
-            self.plotter = None
-        
-        self.current_assembly = None
-        self.mesh_cache.clear()
-        self.logger.info("Visualizer interface cleaned up")
