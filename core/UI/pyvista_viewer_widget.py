@@ -67,29 +67,44 @@ class PyVistaViewerWidget(QWidget):
         self.current_actors = []
         self.show_initial_message()
 
-    def update_geometry(self, actors: List[pv.Actor]):
+    def update_geometry(self, meshes: List[pv.PolyData]):
         """
         Update the viewer with new geometry.
 
         Args:
-            actors: List of PyVista actors to display
+            meshes: List of PyVista mesh objects to display
         """
         # Clear existing geometry
         self.plotter.clear()
 
-        # Add new actors
-        for actor in actors:
+        # Add new meshes to the plotter and store the actual actors returned by add_mesh
+        for mesh in meshes:
             # Apply current wireframe mode to new actors
-            mesh_actor = self.plotter.add_mesh(actor)
-            if self.wireframe_mode:
-                mesh_actor.prop.representation = "wireframe"
-                mesh_actor.prop.color = "white"  # White for wireframe
+            # If the mesh already has color data, we may need to override it
+            mesh_actor = self.plotter.add_mesh(
+                mesh,
+                show_edges=False,
+                smooth_shading=True,
+                lighting=True,
+                # Explicitly set color and representation to ensure they are not overridden
+                color="lightgray" if not self.wireframe_mode else "white",
+                style='wireframe' if self.wireframe_mode else 'surface'
+            )
+            # Only set representation property for mesh actors (not text actors)
+            if hasattr(mesh_actor.prop, 'representation'):
+                if self.wireframe_mode:
+                    mesh_actor.prop.representation = "wireframe"
+                    mesh_actor.prop.color = "white"  # White for wireframe
+                else:
+                    mesh_actor.prop.representation = "surface"
+                    # Use a default color if not wireframe
+                    mesh_actor.prop.color = "lightgray"
 
         # Reset camera to show all geometry
         self.plotter.reset_camera()
 
-        # Store actors
-        self.current_actors = actors
+        # Store the actual actors in the plotter renderer (after they've been added)
+        self.current_actors = list(self.plotter.renderer.actors.values())
 
         # Render
         self.plotter.render()
@@ -145,7 +160,7 @@ class PyVistaViewerWidget(QWidget):
         # Apply to all mesh actors (skip text actors)
         for actor in self.plotter.renderer.actors.values():
             # Only apply to mesh actors (not text actors)
-            if hasattr(actor.prop, 'metallic'):
+            if hasattr(actor, 'prop') and hasattr(actor.prop, 'metallic'):
                 actor.prop.color = props["color"]
                 actor.prop.metallic = props["metallic"]
                 actor.prop.roughness = props["roughness"]
@@ -218,7 +233,8 @@ class PyVistaViewerWidget(QWidget):
         # Update all actors (skip text actors)
         for actor in self.plotter.renderer.actors.values():
             # Only apply to mesh actors (not text actors)
-            if hasattr(actor.prop, 'representation'):
+            # Check if actor has a dataset and if it's a mesh (not text)
+            if hasattr(actor, 'prop') and hasattr(actor.prop, 'representation'):
                 if enabled:
                     actor.prop.representation = "wireframe"
                 else:
@@ -246,7 +262,7 @@ class PyVistaViewerWidget(QWidget):
         # Apply color to all mesh actors (skip text actors)
         for actor in self.plotter.renderer.actors.values():
             # Only apply to mesh actors (not text actors)
-            if hasattr(actor.prop, 'color') and hasattr(actor.prop, 'representation'):
+            if hasattr(actor, 'prop') and hasattr(actor.prop, 'color'):
                 actor.prop.color = color
 
         self.plotter.render()

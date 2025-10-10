@@ -48,6 +48,9 @@ class CenterPoleModuleCQ(BaseStairComponent):
         Returns:
             CadQuery Assembly with pole
         """
+        # Reset assembly to prevent duplicate name errors
+        self.assembly = cq.Assembly()
+
         diameter = config['pole_diameter']
         height = config['pole_height']
         radius = diameter / 2.0

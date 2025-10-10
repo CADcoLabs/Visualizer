@@ -275,7 +275,7 @@ class SpiralStairUI(QMainWindow):
             import traceback
             error_msg = f"Error generating default preview: {str(e)}\nTraceback: {traceback.format_exc()}"
             self.status_label.setText(f"Error: {str(e)}")
-            self.logger.error(error_msg)
+            print(error_msg)
     
     def connect_viewer_signals(self):
         """Connect signals from viewer controls and config changes."""
@@ -740,9 +740,9 @@ class SpiralStairUI(QMainWindow):
 
         self.main_splitter.addWidget(right_panel)
 
-        # Set splitter sizes (60/40 ratio initially)
-        # Example: if window is 1400px wide, left=560px, right=840px
-        self.main_splitter.setSizes([560, 840])
+        # Set splitter sizes (55/45 ratio initially to give more space to the 3D viewer)
+        # Example: if window is 1400px wide, left=560px, right=840px -> adjusted to 616px, 784px
+        self.main_splitter.setSizes([500, 900])
 
         # Set minimum sizes
         left_panel.setMinimumWidth(560)  # Current static UI width
@@ -814,6 +814,7 @@ class SpiralStairUI(QMainWindow):
         # Connect parameter change signals
         if self.basic_tab:
             self.basic_tab.parameters_changed.connect(self.on_parameters_changed)
+            self.basic_tab.component_visibility_changed.connect(self.on_component_visibility_changed)
             self.basic_tab.reset_all_defaults.connect(self.on_reset_all_defaults)
 
         if self.pickets_tab:
@@ -838,6 +839,17 @@ class SpiralStairUI(QMainWindow):
         """Handle parameter changes from any tab."""
         # This could update the Generate tab specifications in real-time
         # Specific parameter changes are now logged only when tabs are switched
+
+        # If real-time mode is enabled, trigger viewer update with debouncing
+        if self.realtime_enabled and self.viewer_visible:
+            self.on_config_changed_realtime()
+
+    def on_component_visibility_changed(self):
+        """Handle component visibility changes - always triggers immediate update."""
+        # Component visibility changes always trigger update, regardless of real-time mode
+        # Users expect immediate visual feedback when toggling components on/off
+        if self.viewer_visible:
+            self.on_update_button_clicked()
 
     def on_tab_changed(self, index):
         """

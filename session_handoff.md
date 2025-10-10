@@ -2,29 +2,64 @@
 
 **Last Updated**: October 10, 2025
 **Current Phase**: Phase 4 UI Integration - COMPLETE (Iterating)
-**Overall Status**: 3D visualization UI fully integrated and functional. Iterating on refinements.
+**Overall Status**: 3D visualization UI fully integrated and functional. Core geometry and update mechanisms working.
 
 ---
 
-## Latest Session - October 10, 2025
+## Latest Session - October 10, 2025 (Part 3)
 
-**Bug Fixes & Corrections:**
-1. **Fixed PyVista Launch Error:** Resolved `PyVistaAttributeError` by filtering text actors when applying mesh properties (wireframe, materials, colors). Text actors have `TextProperty`, not `Property`, and don't support mesh-specific attributes.
+**Component Visibility System Completed:**
 
-2. **Corrected Preferences Dialog:** Reverted incorrectly implemented theme dropdown back to simple "Dark Mode" checkbox in Appearance tab.
+1. **Invalid Color Fixed:** Changed `cq.Color("silver")` to `cq.Color("gray")` in 3 modules - CadQuery doesn't recognize "silver" as valid color name.
 
-3. **Added Missing 3D Viewer Options:** Implemented actual viewer preferences in 3D Viewer tab:
-   - Wireframe mode toggle
-   - Background color picker (text input + color dialog)
-   - Mesh color picker (text input + color dialog)
-   - All options properly persist across sessions
+2. **Component Visibility Box Renamed:** Changed "Components" → "Component Visibility" for better clarity.
 
-4. **Default Settings:** Confirmed defaults - background `#2a2a2a` (dark gray), wireframe ON, mesh color white.
+3. **Complete Component Control:** Added visibility toggles for all components:
+   - Center Pole ✓
+   - Treads ✓
+   - Top Landing ✓
+   - Mid Landing ✓
+   - **Handrail ← NEW** (controls standard + mid-landing handrail sections)
+   - **Pickets ← NEW** (controls vertical + horizontal pickets)
+
+4. **Full Integration:** All new toggles properly integrated with signal handlers, change tracking, configuration export, parameter reporting, and reset defaults.
 
 **Files Modified:**
-- `core/UI/pyvista_viewer_widget.py` - Added actor filtering for text vs mesh actors
-- `core/UI/preferences_dialog.py` - Reverted theme system, added viewer color controls
-- `config/user_preferences.json` - Corrected background color default
+- `modules_preview/landing_module_cq.py` - Fixed color from "silver" to "gray"
+- `modules_preview/horizontal_picket_standard_module_cq.py` - Fixed color from "silver" to "gray"
+- `modules_preview/horizontal_picket_midlanding_module_cq.py` - Fixed color from "silver" to "gray"
+- `core/UI/main_ui.py` - Fixed missing logger attribute (changed to print)
+- `core/UI/basic_parameters_tab.py` - Renamed group box, added Handrail and Pickets checkboxes, full signal/tracking integration
+
+**User Feedback:** Component visibility controls working as expected and intuitively located in Basic Parameters tab.
+
+---
+
+## Previous Session - October 10, 2025 (Part 2)
+
+**Critical Fixes:**
+1. **Tread Geometry Corrected:** Rewrote tread generation to create proper pie-shaped wedges with correct arc curvature. All treads now have constant outer/inner radii for proper spiral geometry.
+
+2. **Component Visibility Toggle:** Added `component_visibility_changed` signal to trigger immediate viewer updates when checkboxes are toggled. Component changes now update viewer instantly regardless of real-time mode.
+
+3. **Assembly Reuse Error Fixed:** Added `self.assembly = cq.Assembly()` reset at start of `generate_geometry()` in all modules to prevent "already in assembly" errors on updates.
+
+4. **Missing Parameters Added:**
+   - `center_pole_diameter` to tread configuration
+   - `landing_angle_deg` to landing configuration
+   - Fixed `total_rotation` parameter name (was `tread_angle`)
+
+5. **Preferences Dialog Fix:** Corrected ThemeManager method calls (`set_theme()` instead of non-existent `set_dark_mode()`) in OK/Cancel handlers.
+
+**Files Modified:**
+- `modules_preview/tread_module_cq.py` - Rewrote wedge generation with proper arcs, added assembly reset
+- `modules_preview/center_pole_module_cq.py` - Added assembly reset
+- `modules_preview/landing_module_cq.py` - Added assembly reset
+- `modules_preview/ibc_compliance_module_cq.py` - Added assembly reset
+- `core/preview_orchestrator.py` - Added missing parameters to config extraction
+- `core/UI/basic_parameters_tab.py` - Added component_visibility_changed signal
+- `core/UI/main_ui.py` - Connected component visibility signal to immediate updates
+- `core/UI/preferences_dialog.py` - Fixed ThemeManager method calls
 
 
 ---

@@ -74,77 +74,100 @@ class PreviewOrchestrator:
         main_assembly = cq.Assembly(name="spiral_stair")
         
         try:
-            # Generate center pole
-            self.logger.info("Generating center pole")
-            center_pole_config = self._extract_center_pole_config(config)
-            center_pole_module = self.modules["center_pole"]
+            # Get component settings to determine which components to generate
+            component_settings = config.get("component_settings", {})
+            center_pole_enabled = component_settings.get("center_pole_enabled", True)
+            treads_enabled = component_settings.get("treads_enabled", True)
+            landings_enabled = component_settings.get("landings_enabled", True)
             
-            if center_pole_module.validate_parameters(center_pole_config):
-                center_pole_assembly = center_pole_module.generate_geometry(center_pole_config)
-                self.logger.info(f"Center pole assembly type: {type(center_pole_assembly)}")
-                main_assembly.add(center_pole_assembly, name="center_pole")
+            # Generate center pole if enabled
+            if center_pole_enabled:
+                self.logger.info("Generating center pole")
+                center_pole_config = self._extract_center_pole_config(config)
+                center_pole_module = self.modules["center_pole"]
+                
+                if center_pole_module.validate_parameters(center_pole_config):
+                    center_pole_assembly = center_pole_module.generate_geometry(center_pole_config)
+                    self.logger.info(f"Center pole assembly type: {type(center_pole_assembly)}")
+                    main_assembly.add(center_pole_assembly, name="center_pole")
+                else:
+                    self.logger.warning(f"Center pole validation failed: {center_pole_module.last_error}")
             else:
-                self.logger.warning(f"Center pole validation failed: {center_pole_module.last_error}")
+                self.logger.info("Skipping center pole (disabled by component settings)")
             
-            # Generate treads
-            self.logger.info("Generating treads")
-            tread_config = self._extract_tread_config(config)
-            tread_module = self.modules["treads"]
-            
-            if tread_module.validate_parameters(tread_config):
-                tread_assembly = tread_module.generate_geometry(tread_config)
-                main_assembly.add(tread_assembly, name="treads")
+            # Generate treads if enabled
+            if treads_enabled:
+                self.logger.info("Generating treads")
+                tread_config = self._extract_tread_config(config)
+                tread_module = self.modules["treads"]
+                
+                if tread_module.validate_parameters(tread_config):
+                    tread_assembly = tread_module.generate_geometry(tread_config)
+                    main_assembly.add(tread_assembly, name="treads")
+                else:
+                    self.logger.warning(f"Tread validation failed: {tread_module.last_error}")
             else:
-                self.logger.warning(f"Tread validation failed: {tread_module.last_error}")
+                self.logger.info("Skipping treads (disabled by component settings)")
             
-            # Generate landing
-            self.logger.info("Generating landing")
-            landing_config = self._extract_landing_config(config)
-            landing_module = self.modules["landing"]
-            
-            if landing_module.validate_parameters(landing_config):
-                landing_assembly = landing_module.generate_geometry(landing_config)
-                main_assembly.add(landing_assembly, name="landing")
+            # Generate landing if enabled
+            if landings_enabled:
+                self.logger.info("Generating landing")
+                landing_config = self._extract_landing_config(config)
+                landing_module = self.modules["landing"]
+                
+                if landing_module.validate_parameters(landing_config):
+                    landing_assembly = landing_module.generate_geometry(landing_config)
+                    main_assembly.add(landing_assembly, name="landing")
+                else:
+                    self.logger.warning(f"Landing validation failed: {landing_module.last_error}")
             else:
-                self.logger.warning(f"Landing validation failed: {landing_module.last_error}")
+                self.logger.info("Skipping landing (disabled by component settings)")
             
-            # Generate handrails
-            self.logger.info("Generating handrails")
-            handrail_config = self._extract_handrail_config(config)
+            # Generate handrails (if needed based on settings that may exist)
+            handrail_enabled = component_settings.get("handrails_enabled", False)  # Default to False if not specified
+            if handrail_enabled:
+                self.logger.info("Generating handrails")
+                handrail_config = self._extract_handrail_config(config)
+                
+                # Standard handrail sections
+                handrail_standard_module = self.modules["handrail_standard"]
+                if handrail_standard_module.validate_parameters(handrail_config):
+                    handrail_assembly = handrail_standard_module.generate_geometry(handrail_config)
+                    main_assembly.add(handrail_assembly, name="handrail_standard")
+                
+                # Mid-landing handrail sections
+                handrail_midlanding_module = self.modules["handrail_midlanding"]
+                if handrail_midlanding_module.validate_parameters(handrail_config):
+                    midlanding_assembly = handrail_midlanding_module.generate_geometry(handrail_config)
+                    main_assembly.add(midlanding_assembly, name="handrail_midlanding")
+            else:
+                self.logger.info("Skipping handrails (disabled by component settings)")
             
-            # Standard handrail sections
-            handrail_standard_module = self.modules["handrail_standard"]
-            if handrail_standard_module.validate_parameters(handrail_config):
-                handrail_assembly = handrail_standard_module.generate_geometry(handrail_config)
-                main_assembly.add(handrail_assembly, name="handrail_standard")
-            
-            # Mid-landing handrail sections
-            handrail_midlanding_module = self.modules["handrail_midlanding"]
-            if handrail_midlanding_module.validate_parameters(handrail_config):
-                midlanding_assembly = handrail_midlanding_module.generate_geometry(handrail_config)
-                main_assembly.add(midlanding_assembly, name="handrail_midlanding")
-            
-            # Generate pickets
-            self.logger.info("Generating pickets")
-            picket_config = self._extract_picket_config(config)
-            
-            # Vertical pickets
-            vertical_picket_module = self.modules["vertical_picket"]
-            if vertical_picket_module.validate_parameters(picket_config):
-                vertical_assembly = vertical_picket_module.generate_geometry(picket_config)
-                main_assembly.add(vertical_assembly, name="vertical_pickets")
-            
-            # Horizontal pickets - standard
-            horizontal_standard_module = self.modules["horizontal_picket_standard"]
-            if horizontal_standard_module.validate_parameters(picket_config):
-                horizontal_standard_assembly = horizontal_standard_module.generate_geometry(picket_config)
-                main_assembly.add(horizontal_standard_assembly, name="horizontal_pickets_standard")
-            
-            # Horizontal pickets - mid-landing
-            horizontal_midlanding_module = self.modules["horizontal_picket_midlanding"]
-            if horizontal_midlanding_module.validate_parameters(picket_config):
-                horizontal_midlanding_assembly = horizontal_midlanding_module.generate_geometry(picket_config)
-                main_assembly.add(horizontal_midlanding_assembly, name="horizontal_pickets_midlanding")
+            # Generate pickets (if needed based on settings that may exist)
+            picket_enabled = component_settings.get("pickets_enabled", False)  # Default to False if not specified
+            if picket_enabled:
+                self.logger.info("Generating pickets")
+                picket_config = self._extract_picket_config(config)
+                
+                # Vertical pickets
+                vertical_picket_module = self.modules["vertical_picket"]
+                if vertical_picket_module.validate_parameters(picket_config):
+                    vertical_assembly = vertical_picket_module.generate_geometry(picket_config)
+                    main_assembly.add(vertical_assembly, name="vertical_pickets")
+                
+                # Horizontal pickets - standard
+                horizontal_standard_module = self.modules["horizontal_picket_standard"]
+                if horizontal_standard_module.validate_parameters(picket_config):
+                    horizontal_standard_assembly = horizontal_standard_module.generate_geometry(picket_config)
+                    main_assembly.add(horizontal_standard_assembly, name="horizontal_pickets_standard")
+                
+                # Horizontal pickets - mid-landing
+                horizontal_midlanding_module = self.modules["horizontal_picket_midlanding"]
+                if horizontal_midlanding_module.validate_parameters(picket_config):
+                    horizontal_midlanding_assembly = horizontal_midlanding_module.generate_geometry(picket_config)
+                    main_assembly.add(horizontal_midlanding_assembly, name="horizontal_pickets_midlanding")
+            else:
+                self.logger.info("Skipping pickets (disabled by component settings)")
             
             # Generate IBC compliance indicators
             self.logger.info("Generating IBC compliance indicators")
@@ -177,14 +200,16 @@ class PreviewOrchestrator:
         """Extract tread configuration from main config."""
         basic_params = config.get("basic_parameters", {})
         tread_config = config.get("tread_configuration", {})
-        
+
         return {
             "outside_diameter": basic_params.get("outside_diameter", 72.0),
+            "center_pole_diameter": basic_params.get("center_pole_diameter", 6.0),
             "tread_count": SpiralStairGeometry._calculate_num_treads(basic_params.get("overall_height", 120.0)),
             "tread_width": tread_config.get("width", 48.0),
+            "tread_depth": tread_config.get("depth", 10.0),
             "tread_thickness": tread_config.get("thickness", 1.5),
             "nose_extension": tread_config.get("nose_extension", 1.0),
-            "tread_angle": basic_params.get("total_rotation", 450.0),
+            "total_rotation": basic_params.get("total_rotation", 450.0),
             "overall_height": basic_params.get("overall_height", 120.0),
             "is_clockwise": basic_params.get("is_clockwise", True)
         }
@@ -193,12 +218,14 @@ class PreviewOrchestrator:
         """Extract landing configuration from main config."""
         basic_params = config.get("basic_parameters", {})
         landing_config = config.get("landing_configuration", {})
-        
+
         return {
             "outside_diameter": basic_params.get("outside_diameter", 72.0),
             "inside_diameter": basic_params.get("center_pole_diameter", 6.0),
             "thickness": landing_config.get("thickness", 1.5),
-            "height": basic_params.get("overall_height", 120.0)
+            "height": basic_params.get("overall_height", 120.0),
+            "landing_position_z": basic_params.get("overall_height", 120.0),  # Landing at top of stair
+            "landing_angle_deg": basic_params.get("total_rotation", 450.0)  # Landing at end of rotation
         }
     
     def _extract_handrail_config(self, config: Dict[str, Any]) -> Dict[str, Any]:

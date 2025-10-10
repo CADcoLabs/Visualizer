@@ -52,6 +52,9 @@ class LandingModuleCQ(BaseStairComponent):
         Returns:
             CadQuery Assembly with landing platform
         """
+        # Reset assembly to prevent duplicate name errors
+        self.assembly = cq.Assembly()
+
         outside_radius = config['outside_diameter'] / 2.0
         inside_radius = config['inside_diameter'] / 2.0
         landing_z = config['landing_position_z']
@@ -85,7 +88,7 @@ class LandingModuleCQ(BaseStairComponent):
             landing_ring = landing_ring.rotate((0, 0, 0), (0, 0, 1), landing_angle)
 
         # Add to assembly with name
-        self.assembly.add(landing_ring, name="landing_platform", color=cq.Color("silver"))
+        self.assembly.add(landing_ring, name="landing_platform", color=cq.Color("gray"))
 
         return self.assembly
 

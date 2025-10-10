@@ -96,7 +96,7 @@ class HorizontalPicketStandardModuleCQ(BaseStairComponent):
                 
                 # Add to assembly with unique name
                 picket_name = f"horizontal_picket_{line_idx:02d}_{seg_idx:02d}"
-                self.assembly.add(segment, name=picket_name, color=cq.Color("silver"))
+                self.assembly.add(segment, name=picket_name, color=cq.Color("gray"))
 
         return self.assembly
 

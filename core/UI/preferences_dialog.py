@@ -348,7 +348,11 @@ class PreferencesDialog(QDialog):
         """Apply current settings without closing dialog."""
         # Apply dark mode setting
         is_dark = self.dark_mode_checkbox.isChecked()
-        ThemeManager.set_dark_mode(is_dark)
+        # Use set_theme instead of set_dark_mode
+        if is_dark:
+            ThemeManager.set_theme(ThemeManager.DARK_THEME)
+        else:
+            ThemeManager.set_theme(ThemeManager.LIGHT_THEME)
         self.theme_changed.emit(is_dark)
 
         # Apply IBC compliance setting
@@ -436,7 +440,11 @@ class PreferencesDialog(QDialog):
         # Revert to original dark mode if it was changed
         current_dark_mode = ThemeManager.is_dark_mode()
         if current_dark_mode != self.original_dark_mode:
-            ThemeManager.set_dark_mode(self.original_dark_mode)
+            # Use set_theme instead of set_dark_mode
+            if self.original_dark_mode:
+                ThemeManager.set_theme(ThemeManager.DARK_THEME)
+            else:
+                ThemeManager.set_theme(ThemeManager.LIGHT_THEME)
             self.theme_changed.emit(self.original_dark_mode)
 
         # Revert IBC compliance setting if changed

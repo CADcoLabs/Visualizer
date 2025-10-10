@@ -44,6 +44,9 @@ class TreadModuleCQ(BaseStairComponent):
         Returns:
             CadQuery Assembly with all treads
         """
+        # Reset assembly to prevent duplicate name errors
+        self.assembly = cq.Assembly()
+
         # Normalize config structure for geometry calculator
         if 'basic_parameters' not in config:
             calc_config = {
@@ -67,27 +70,52 @@ class TreadModuleCQ(BaseStairComponent):
         outside_diameter = config.get('outside_diameter', 72.0)
 
         # Calculate tread positioning
-        radius = outside_diameter / 2.0
+        outer_radius = outside_diameter / 2.0
+        inner_radius = config.get('center_pole_diameter', 6.0) / 2.0
+
+        # Calculate angle span per tread (in degrees)
+        total_rotation = config.get('total_rotation', 360.0)
+        tread_count = config.get('tread_count', 12)
+        angle_per_tread = total_rotation / tread_count
 
         for i, tread in enumerate(tread_data):
-            # Calculate center point from geometry data
-            angle_rad = math.radians(tread['start_angle_deg'])
-            x = radius * math.cos(angle_rad)
-            y = radius * math.sin(angle_rad)
             z = tread['z_position']
+            start_angle = tread['start_angle_deg']
 
-            # Create tread solid for this position
-            tread_solid = (
+            # Create pie-shaped wedge tread using simple approach
+            # Build the wedge profile, then extrude and rotate
+
+            # Convert angle to radians for math functions
+            angle_rad = math.radians(angle_per_tread)
+
+            # Create wedge profile at origin, then rotate to position
+            # Start at inner radius on X-axis, sweep to angle_per_tread
+            wedge = (
                 cq.Workplane("XY")
-                .box(tread_width, tread_depth, tread_thickness, centered=(True, False, False))
-                .translate((x, y, z))
-                .rotate((0, 0, 0), (0, 0, 1), tread['start_angle_deg'])
+                .workplane(offset=z)
+                # Create the wedge profile using line segments and arcs
+                .moveTo(inner_radius, 0)  # Start at inner edge
+                .lineTo(outer_radius, 0)  # Line to outer edge
+                # Arc along outer radius (counter-clockwise is positive)
+                .threePointArc(
+                    (outer_radius * math.cos(angle_rad / 2), outer_radius * math.sin(angle_rad / 2)),  # Midpoint
+                    (outer_radius * math.cos(angle_rad), outer_radius * math.sin(angle_rad))  # Endpoint
+                )
+                .lineTo(inner_radius * math.cos(angle_rad), inner_radius * math.sin(angle_rad))  # Back to inner
+                # Arc along inner radius (clockwise is negative, but we go backwards)
+                .threePointArc(
+                    (inner_radius * math.cos(angle_rad / 2), inner_radius * math.sin(angle_rad / 2)),  # Midpoint
+                    (inner_radius, 0)  # Back to start
+                )
+                .close()
+                .extrude(tread_thickness)  # Extrude to create 3D wedge
+                .rotate((0, 0, 0), (0, 0, 1), start_angle)  # Rotate to position
                 .val()
             )
 
             # Add to assembly with unique name
             self.assembly.add(
-                tread_solid,
+                wedge,
                 name=f"tread_{i+1}",
                 color=cq.Color("lightgray")
             )

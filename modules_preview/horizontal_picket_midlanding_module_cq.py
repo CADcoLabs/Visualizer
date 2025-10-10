@@ -110,7 +110,7 @@ class HorizontalPicketMidlandingModuleCQ(BaseStairComponent):
                 
                 # Add to assembly
                 line_name = f"mid_landing_horizontal_{line_idx:02d}"
-                self.assembly.add(horizontal_line, name=line_name, color=cq.Color("silver"))
+                self.assembly.add(horizontal_line, name=line_name, color=cq.Color("gray"))
 
         return self.assembly
 

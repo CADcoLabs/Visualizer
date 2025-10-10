@@ -12,33 +12,33 @@ The VISUALIZER project solves the problem of AutoCAD-dependent design review for
 
 **Primary Goals**:
 - Provide standalone 3D visualization using free/open-source technology stack (zero AutoCAD dependency)
-- Reuse 95% of New_UI's proven geometry calculations and IBC compliance logic
+- Reuse 95% of OriginalApp's proven geometry calculations and IBC compliance logic
 - Generate photorealistic aluminum renderings with interactive rotation/zoom/pan
 - Achieve sub-5 second generation time for typical stair configurations
 - Enable screenshot and 3D model export for documentation and client presentations
 
 **Core Capabilities & Success Criteria**:
-- **Same PySide6 UI**: Familiar interface for users already trained on New_UI
-- **Dual-Mode Architecture**: Seamless coexistence with New_UI's AutoCAD production mode
+- **Same PySide6 UI**: Familiar interface for users already trained on OriginalApp
+- **Dual-Mode Architecture**: Seamless coexistence with OriginalApp's AutoCAD production mode
 - **Photorealistic Rendering**: Metallic aluminum materials with professional lighting presets
 - **Zero Installation Barrier**: Network deployment package requires no Python or dependencies
 - **Export Capabilities**: High-resolution screenshots (PNG/JPEG) and 3D models (STL/OBJ/PLY)
 
 ## II. Guiding Principles and Design Philosophy
 
-The VISUALIZER project inherits and extends New_UI's "simplicity-first, modularity-driven" philosophy while adding visualization-specific principles.
+The VISUALIZER project inherits and extends OriginalApp's "simplicity-first, modularity-driven" philosophy while adding visualization-specific principles.
 
 **Core Philosophies**:
-- **Maximum Code Reuse**: Extract and share geometry calculation logic with New_UI - don't reinvent the math
+- **Maximum Code Reuse**: Extract and share geometry calculation logic with OriginalApp - don't reinvent the math
 - **Technology Appropriateness**: Use CadQuery for parametric CAD operations (helix, sweep, extrude) rather than manual mesh mathematics
 - **Rendering Quality vs. Performance**: Balance visual fidelity with generation speed - target sub-5 second renders
-- **Proven Patterns Over Innovation**: Follow New_UI's successful architectural patterns (modular independence, mock-first development)
+- **Proven Patterns Over Innovation**: Follow OriginalApp's successful architectural patterns (modular independence, mock-first development)
 - **Function Over Form**: Prioritize working visualization over architectural perfection
 
 **Core Principles for Development**:
 - **EXTRACT, DON'T DUPLICATE** - Pull pure mathematical geometry calculations into shared modules
-- **CREATE PARALLEL MODULES** - Mirror New_UI's 9 modules with CadQuery equivalents
-- **MINIMIZE NEW_UI MODIFICATIONS** - Only modify New_UI to extract shared geometry logic
+- **CREATE PARALLEL MODULES** - Mirror OriginalApp's 9 modules with CadQuery equivalents
+- **MINIMIZE OriginalApp MODIFICATIONS** - Only modify OriginalApp to extract shared geometry logic
 - **TEST VISUAL OUTPUT** - Validate rendering quality with screenshot comparisons
 - **MAINTAIN INDEPENDENCE** - VISUALIZER can function standalone if needed
 
@@ -52,11 +52,11 @@ The VISUALIZER project inherits and extends New_UI's "simplicity-first, modulari
 
 ## III. Static Architectural Overview
 
-The architecture parallels New_UI's structure but replaces AutoCAD COM API with CadQuery + PyVista rendering pipeline.
+The architecture parallels OriginalApp's structure but replaces AutoCAD COM API with CadQuery + PyVista rendering pipeline.
 
 **Primary Components and Responsibilities**:
 - **Shared Geometry Layer** (`shared/`): Pure Python mathematical calculations (helix points, tread positions, IBC compliance) with ZERO dependencies on AutoCAD or CadQuery
-- **UI Layer** (`core/UI/`): PySide6 desktop interface (potentially shared with New_UI or standalone)
+- **UI Layer** (`core/UI/`): PySide6 desktop interface (potentially shared with OriginalApp or standalone)
 - **CadQuery Module Layer** (`modules_preview/`): 9 independent modules generating CadQuery solid geometry instead of AutoCAD entities
 - **Visualizer Interface** (`core/visualizer_interface.py`): CadQuery-to-PyVista conversion, lighting, materials, camera control
 - **Rendering Layer**: PyVista + pyvistaqt for 3D mesh display within Qt widgets
@@ -67,18 +67,18 @@ The architecture parallels New_UI's structure but replaces AutoCAD COM API with 
 - User interaction → Camera/lighting adjustments → Screenshot/model export
 
 **Modular Independence**:
-- Each CadQuery module operates autonomously (same as New_UI's AutoCAD modules)
+- Each CadQuery module operates autonomously (same as OriginalApp's AutoCAD modules)
 - Modules use shared geometry calculator for math, return CadQuery Assembly objects
 - Visualizer interface coordinates rendering but modules remain decoupled
 
 ## IV. The Unchanging Technology Stack
 
-- **Python 3.10+**: Core scripting language (same as New_UI)
-- **PySide6 (Qt6)**: Cross-platform desktop UI framework (shared with New_UI)
+- **Python 3.10+**: Core scripting language (same as OriginalApp)
+- **PySide6 (Qt6)**: Cross-platform desktop UI framework (shared with OriginalApp)
 - **CadQuery 2.4+**: Parametric CAD modeling (helix, sweep, extrude operations)
 - **PyVista 0.43+**: 3D mesh rendering with lighting and materials
 - **pyvistaqt 0.11+**: PyVista embedding within PySide6 Qt widgets
-- **JSON**: Configuration and parameter schemas (same as New_UI)
+- **JSON**: Configuration and parameter schemas (same as OriginalApp)
 
 **Critical Dependencies**:
 - `pythonocc-core`: OpenCASCADE CAD kernel (auto-installed with CadQuery)
@@ -87,7 +87,7 @@ The architecture parallels New_UI's structure but replaces AutoCAD COM API with 
 
 ## V. Critical Data Structures and Models
 
-**Shared Data Models** (with New_UI):
+**Shared Data Models** (with OriginalApp):
 - **Configuration DTO**: Nested dictionary of user-defined stair parameters (outside_diameter, tread_count, total_rotation, etc.)
 - **IBC Compliance Rules**: Constants and validation functions (4-inch sphere rule, tread depth minimums, riser height maximums)
 
@@ -100,11 +100,11 @@ The architecture parallels New_UI's structure but replaces AutoCAD COM API with 
 ## VI. Hard System Constraints and Non-Negotiable Requirements
 
 - **Zero AutoCAD Dependency**: Must function without any AutoCAD installation or COM API access
-- **Geometry Accuracy**: Shared geometry calculations must produce identical results to New_UI's AutoCAD mode
+- **Geometry Accuracy**: Shared geometry calculations must produce identical results to OriginalApp's AutoCAD mode
 - **Visual Quality**: Rendered output must be presentation-quality for client meetings
 - **Performance Target**: Sub-5 second generation for typical 12-tread stairs
-- **Code Reuse Minimum**: 95% reuse of New_UI's configuration, validation, and geometry logic
-- **Modular Independence**: Zero cross-module runtime dependencies (same as New_UI)
+- **Code Reuse Minimum**: 95% reuse of OriginalApp's configuration, validation, and geometry logic
+- **Modular Independence**: Zero cross-module runtime dependencies (same as OriginalApp)
 - **File Organization**: No Python files in the root directory; use appropriate subdirectories
 - **Discarded Files**: Move to `DELETED/` directory, never delete
 - **Truth and Transparency**: Absolute honesty in all communications and documentation
@@ -147,7 +147,7 @@ VISUALIZER/
 │   ├── horizontal_picket_standard_module_cq.py
 │   ├── horizontal_picket_midlanding_module_cq.py
 │   └── ibc_compliance_module_cq.py
-├── shared/                         # Shared with New_UI
+├── shared/                         # Shared with OriginalApp
 │   ├── geometry_calculator.py      # Pure math functions
 │   └── stair_model.py              # Abstract stair representation
 ├── tests/                          # Test suite
@@ -166,11 +166,11 @@ VISUALIZER/
 
 **Critical Modules and Documents to Study First**:
 1. **`../visualizer.md`** (parent directory): Complete implementation guide with all phases
-2. **`shared/geometry_calculator.py`**: Pure mathematical calculations extracted from New_UI
+2. **`shared/geometry_calculator.py`**: Pure mathematical calculations extracted from OriginalApp
 3. **`modules_preview/center_pole_module_cq.py`**: Simplest CadQuery module to understand the pattern
 4. **`modules_preview/handrail_standard_module_cq.py`**: Complex example using CadQuery's helix and sweep operations
 5. **`core/visualizer_interface.py`**: CadQuery-to-PyVista conversion and rendering coordination
-6. **New_UI's `Original_UnAltered/`**: Reference for proven geometry algorithms
+6. **OriginalApp's `Original_UnAltered/`**: Reference for proven geometry algorithms
 
 **Knowledge Base Resources**:
 - **`docs/Build123d_Resources.md`**: Comprehensive collection of build123d libraries, extensions, tutorials, and examples for advanced CadQuery operations
@@ -213,11 +213,11 @@ The project includes specialized AI agents available in `.claude/agents/` that s
 
 **Phase 1: Extract Geometry Logic**
 - Create `shared/geometry_calculator.py` with pure mathematical functions
-- Extract helix calculations, tread positioning, IBC compliance from New_UI
+- Extract helix calculations, tread positioning, IBC compliance from OriginalApp
 - Unit test all extracted geometry functions
 
 **Phase 2: Create CadQuery Modules**
-- Implement 9 modules mirroring New_UI's structure
+- Implement 9 modules mirroring OriginalApp's structure
 - Use CadQuery operations (circle, extrude, helix, sweep, box)
 - Return CadQuery Assembly objects instead of modifying AutoCAD document
 
@@ -232,7 +232,7 @@ The project includes specialized AI agents available in `.claude/agents/` that s
 - Implement camera controls and screenshot export
 
 **Phase 5: Dual-Mode System**
-- Integrate with New_UI's orchestrator for mode switching
+- Integrate with OriginalApp's orchestrator for mode switching
 - Create launcher scripts for standalone and integrated modes
 - Network deployment package
 
@@ -252,7 +252,7 @@ The project includes specialized AI agents available in `.claude/agents/` that s
 - Performance benchmarks (sub-5 second target)
 
 **Regression Tests**:
-- Compare geometry calculator output to New_UI's AutoCAD mode
+- Compare geometry calculator output to OriginalApp's AutoCAD mode
 - Validate IBC compliance calculations match exactly
 
 ## X. Deployment and Distribution
@@ -264,7 +264,7 @@ The project includes specialized AI agents available in `.claude/agents/` that s
 **Network Deployment**:
 - PyInstaller packaging with all dependencies bundled
 - Zero-installation launcher scripts
-- Shared network drive distribution (similar to New_UI)
+- Shared network drive distribution (similar to OriginalApp)
 
 **User Documentation**:
 - Quick start guide for estimators, project managers, sales team
@@ -274,7 +274,7 @@ The project includes specialized AI agents available in `.claude/agents/` that s
 
 ## XI. Critical Success Factors
 
-1. **Geometry Accuracy**: Shared calculations must produce identical results to New_UI
+1. **Geometry Accuracy**: Shared calculations must produce identical results to OriginalApp
 2. **Visual Quality**: Renderings must be client-presentation ready
 3. **Performance**: Sub-5 second generation for typical stairs
 4. **Ease of Use**: Non-CAD users can operate without training

@@ -7,8 +7,8 @@
     "maximized": false
   },
   "splitter": {
-    "ui_panel_width": 876,
-    "viewer_panel_width": 773
+    "ui_panel_width": 875,
+    "viewer_panel_width": 772
   },
   "viewer": {
     "visible": true,
@@ -17,8 +17,8 @@
     "lighting": "Studio",
     "camera_view": "Isometric",
     "wireframe_mode": true,
-    "background_color": "#2a2a2a",
-    "mesh_color": "white"
+    "background_color": "black",
+    "mesh_color": "gray"
   },
   "appearance": {
     "dark_mode": false

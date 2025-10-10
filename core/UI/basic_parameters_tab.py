@@ -22,6 +22,7 @@ class BasicParametersTab(QWidget):
     
     # Signals for communicating with main UI
     parameters_changed = Signal()  # Emitted when any parameter changes
+    component_visibility_changed = Signal()  # Emitted when component checkboxes change (always triggers update)
     reset_all_defaults = Signal()  # Emitted when reset all defaults is requested
     
     def __init__(self, parent=None):
@@ -43,6 +44,8 @@ class BasicParametersTab(QWidget):
             'treads_component': DEFAULT_COMPONENT_STATES['treads_enabled'],
             'top_landing_component': DEFAULT_COMPONENT_STATES['landings_enabled'],
             'mid_landing_component': DEFAULT_COMPONENT_STATES['mid_landing_enabled'],
+            'handrail_component': False,
+            'pickets_component': False,
             'mid_landing_position': DEFAULT_PARAMETERS['mid_landing_position']
         }
 
@@ -227,8 +230,8 @@ class BasicParametersTab(QWidget):
         return group
     
     def _create_components_group(self):
-        """Create the Components group box."""
-        group = QGroupBox("Components")
+        """Create the Component Visibility group box."""
+        group = QGroupBox("Component Visibility")
         layout = QVBoxLayout()
         layout.setContentsMargins(15, 10, 15, 10)
 
@@ -238,7 +241,6 @@ class BasicParametersTab(QWidget):
         # Component checkboxes
         self.center_pole_checkbox = QCheckBox("Center Pole")
         self.center_pole_checkbox.setChecked(True)
-        # Add spacing between checkbox and label for Center Pole
         layout.addWidget(self.center_pole_checkbox)
         layout.addSpacing(3)  # Small spacing after Center Pole
 
@@ -260,6 +262,18 @@ class BasicParametersTab(QWidget):
             self.mid_landing_checkbox.setToolTip("Mid-landings are not required until the overall height exceeds 151\".")
         layout.addWidget(self.mid_landing_checkbox)
         layout.addSpacing(3)  # Small spacing after Mid Landing
+
+        self.handrail_checkbox = QCheckBox("Handrail")
+        self.handrail_checkbox.setChecked(False)
+        self.handrail_checkbox.setToolTip("Enable handrail system (standard and mid-landing sections)")
+        layout.addWidget(self.handrail_checkbox)
+        layout.addSpacing(3)  # Small spacing after Handrail
+
+        self.pickets_checkbox = QCheckBox("Pickets")
+        self.pickets_checkbox.setChecked(False)
+        self.pickets_checkbox.setToolTip("Enable picket system (vertical and horizontal pickets)")
+        layout.addWidget(self.pickets_checkbox)
+        layout.addSpacing(3)  # Small spacing after Pickets
         
         # Mid-landing position configuration
         mid_landing_config_layout = QFormLayout()
@@ -328,14 +342,17 @@ class BasicParametersTab(QWidget):
         self.center_pole_checkbox.stateChanged.connect(self.on_center_pole_component_changed)
         self.treads_checkbox.stateChanged.connect(self.on_treads_component_changed)
         self.top_landing_checkbox.stateChanged.connect(self.on_top_landing_component_changed)
-        
+
         self.mid_landing_checkbox.stateChanged.connect(
             self._on_mid_landing_changed
         )
         self.mid_landing_checkbox.stateChanged.connect(
             self.on_mid_landing_component_changed
         )
-        
+
+        self.handrail_checkbox.stateChanged.connect(self.on_handrail_component_changed)
+        self.pickets_checkbox.stateChanged.connect(self.on_pickets_component_changed)
+
         self.mid_landing_position_edit.textChanged.connect(self.on_mid_landing_position_changed)
 
         # Reset button
@@ -416,6 +433,7 @@ class BasicParametersTab(QWidget):
         except ImportError:
             pass
         self.parameters_changed.emit()
+        self.component_visibility_changed.emit()  # Always trigger immediate update
 
     def on_treads_component_changed(self):
         """Handle treads component checkbox changes with logging."""
@@ -430,6 +448,7 @@ class BasicParametersTab(QWidget):
         except ImportError:
             pass
         self.parameters_changed.emit()
+        self.component_visibility_changed.emit()  # Always trigger immediate update
 
     def on_top_landing_component_changed(self):
         """Handle top landing component checkbox changes with logging."""
@@ -444,6 +463,7 @@ class BasicParametersTab(QWidget):
         except ImportError:
             pass
         self.parameters_changed.emit()
+        self.component_visibility_changed.emit()  # Always trigger immediate update
 
     def on_mid_landing_component_changed(self):
         """Handle mid landing component checkbox changes with logging."""
@@ -458,6 +478,37 @@ class BasicParametersTab(QWidget):
         except ImportError:
             pass
         self.parameters_changed.emit()
+        self.component_visibility_changed.emit()  # Always trigger immediate update
+
+    def on_handrail_component_changed(self):
+        """Handle handrail component checkbox changes with logging."""
+        enabled = self.handrail_checkbox.isChecked()
+        status = "enabled" if enabled else "disabled"
+        print(f"Handrail component {status}")
+        try:
+            from .advanced_settings_tab import AdvancedSettingsTab
+            AdvancedSettingsTab.log_system_event(
+                f"Handrail component {status}", "PARAMETER"
+            )
+        except ImportError:
+            pass
+        self.parameters_changed.emit()
+        self.component_visibility_changed.emit()  # Always trigger immediate update
+
+    def on_pickets_component_changed(self):
+        """Handle pickets component checkbox changes with logging."""
+        enabled = self.pickets_checkbox.isChecked()
+        status = "enabled" if enabled else "disabled"
+        print(f"Pickets component {status}")
+        try:
+            from .advanced_settings_tab import AdvancedSettingsTab
+            AdvancedSettingsTab.log_system_event(
+                f"Pickets component {status}", "PARAMETER"
+            )
+        except ImportError:
+            pass
+        self.parameters_changed.emit()
+        self.component_visibility_changed.emit()  # Always trigger immediate update
 
     def on_mid_landing_position_changed(self):
         """Handle mid landing position changes."""
@@ -476,6 +527,8 @@ class BasicParametersTab(QWidget):
         self.current_values['treads_component'] = self.treads_checkbox.isChecked()
         self.current_values['top_landing_component'] = self.top_landing_checkbox.isChecked()
         self.current_values['mid_landing_component'] = self.mid_landing_checkbox.isChecked()
+        self.current_values['handrail_component'] = self.handrail_checkbox.isChecked()
+        self.current_values['pickets_component'] = self.pickets_checkbox.isChecked()
         self.current_values['mid_landing_position'] = self.mid_landing_position_edit.text()
 
     def report_parameter_changes(self):
@@ -492,6 +545,8 @@ class BasicParametersTab(QWidget):
         new_treads_component = self.treads_checkbox.isChecked()
         new_top_landing_component = self.top_landing_checkbox.isChecked()
         new_mid_landing_component = self.mid_landing_checkbox.isChecked()
+        new_handrail_component = self.handrail_checkbox.isChecked()
+        new_pickets_component = self.pickets_checkbox.isChecked()
         new_mid_landing_position = self.mid_landing_position_edit.text()
 
         # Check for changes and report them
@@ -532,6 +587,14 @@ class BasicParametersTab(QWidget):
         if new_mid_landing_component != self.current_values['mid_landing_component']:
             status = "enabled" if new_mid_landing_component else "disabled"
             self._log_parameter_change(f"Mid Landing component {status}")
+
+        if new_handrail_component != self.current_values['handrail_component']:
+            status = "enabled" if new_handrail_component else "disabled"
+            self._log_parameter_change(f"Handrail component {status}")
+
+        if new_pickets_component != self.current_values['pickets_component']:
+            status = "enabled" if new_pickets_component else "disabled"
+            self._log_parameter_change(f"Pickets component {status}")
 
         if new_mid_landing_component and new_mid_landing_position != self.current_values['mid_landing_position']:
             self._log_parameter_change(f"Mid Landing position changed to step {new_mid_landing_position}")
@@ -601,7 +664,9 @@ class BasicParametersTab(QWidget):
             component_settings = {
                 "center_pole_enabled": self.center_pole_checkbox.isChecked(),
                 "treads_enabled": self.treads_checkbox.isChecked(),
-                "landings_enabled": self.top_landing_checkbox.isChecked()
+                "landings_enabled": self.top_landing_checkbox.isChecked(),
+                "handrails_enabled": self.handrail_checkbox.isChecked(),
+                "pickets_enabled": self.pickets_checkbox.isChecked()
             }
             
             # CRITICAL FIX: Always include mid-landing position for heights > 151"
@@ -772,6 +837,8 @@ class BasicParametersTab(QWidget):
         self.treads_checkbox.setChecked(DEFAULT_COMPONENT_STATES['treads_enabled'])
         self.top_landing_checkbox.setChecked(DEFAULT_COMPONENT_STATES['landings_enabled'])
         self.mid_landing_checkbox.setChecked(DEFAULT_COMPONENT_STATES['mid_landing_enabled'])
+        self.handrail_checkbox.setChecked(False)  # Handrail disabled by default
+        self.pickets_checkbox.setChecked(False)  # Pickets disabled by default
 
         # Mid-landing configuration
         self.mid_landing_position_edit.setText(DEFAULT_PARAMETERS['mid_landing_position'])

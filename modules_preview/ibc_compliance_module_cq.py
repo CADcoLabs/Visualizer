@@ -43,6 +43,9 @@ class IBCComplianceModuleCQ(BaseStairComponent):
         Returns:
             CadQuery Assembly with compliance indicators
         """
+        # Reset assembly to prevent duplicate name errors
+        self.assembly = cq.Assembly()
+
         # Normalize config for geometry calculator
         if 'basic_parameters' not in config:
             calc_config = {
