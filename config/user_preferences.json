@@ -1,21 +1,24 @@
 {
   "window": {
-    "width": 1920,
-    "height": 1009,
-    "x": 0,
-    "y": -8,
-    "maximized": true
+    "width": 1684,
+    "height": 913,
+    "x": -1714,
+    "y": 64,
+    "maximized": false
   },
   "splitter": {
-    "ui_panel_width": 1000,
-    "viewer_panel_width": 883
+    "ui_panel_width": 876,
+    "viewer_panel_width": 773
   },
   "viewer": {
     "visible": true,
-    "realtime_updates": false,
+    "realtime_updates": true,
     "material": "Brushed Aluminum",
     "lighting": "Studio",
-    "camera_view": "Isometric"
+    "camera_view": "Isometric",
+    "wireframe_mode": true,
+    "background_color": "#2a2a2a",
+    "mesh_color": "white"
   },
   "appearance": {
     "dark_mode": false

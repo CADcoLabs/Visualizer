@@ -13,6 +13,8 @@ class ThemeManager:
     THEME_KEY = "ui_theme"
     LIGHT_THEME = "light"
     DARK_THEME = "dark"
+    GRADIENT_BLUE_PINK_THEME = "gradient_blue_pink"
+    GRADIENT_PURPLE_THEME = "gradient_purple"
 
     # Light theme stylesheet (current theme from main_ui.py)
     LIGHT_STYLESHEET = """
@@ -968,6 +970,316 @@ class ThemeManager:
         }
     """
 
+    # Gradient Blue-Pink Theme - Black/Blue to Red/Pink gradient
+    GRADIENT_BLUE_PINK_STYLESHEET = """
+        /* Gradient Theme: Black/Blue to Red/Pink */
+
+        /* Main application font */
+        QMainWindow, QWidget {
+            font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+            font-size: 9pt;
+            font-weight: normal;
+        }
+
+        /* Main window background - gradient */
+        QMainWindow {
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #0a0a1f, stop:0.5 #1a0a2f, stop:1 #3f0a1f);
+        }
+
+        /* Tab content areas - gradient background */
+        QTabWidget QWidget {
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #0a0a1f, stop:0.5 #1a0a2f, stop:1 #3f0a1f);
+            color: #ffffff;
+        }
+
+        /* GroupBox styling - gradient theme */
+        QGroupBox {
+            font-weight: bold;
+            font-size: 9pt;
+            color: #e0b0d5;
+            border: 1px solid #8060a0;
+            border-radius: 3px;
+            margin-top: 1ex;
+            padding-top: 12px;
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #1a0a2f, stop:1 #2a0a2f);
+        }
+        QGroupBox::title {
+            subcontrol-origin: margin;
+            left: 8px;
+            padding: 0 4px 0 4px;
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #1a0a2f, stop:1 #2a0a2f);
+            color: #e0b0d5;
+            font-weight: bold;
+        }
+
+        /* Labels */
+        QLabel {
+            font-size: 9pt;
+            font-weight: normal;
+            color: #e0b0d5;
+            background-color: transparent;
+        }
+
+        /* Input fields */
+        QLineEdit {
+            padding: 3px 5px;
+            border: 1px solid #8060a0;
+            border-radius: 2px;
+            background-color: #2a1a3a;
+            color: #ffffff;
+            font-size: 9pt;
+        }
+        QComboBox {
+            padding: 3px 5px;
+            border: 1px solid #8060a0;
+            border-radius: 2px;
+            background-color: #2a1a3a;
+            color: #e0b0d5;
+            font-size: 9pt;
+        }
+
+        /* Buttons */
+        QPushButton {
+            padding: 6px 12px;
+            border: 1px solid #8060a0;
+            border-radius: 3px;
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #3a1a4a, stop:1 #2a0a3a);
+            color: #ffffff;
+            font-size: 9pt;
+        }
+        QPushButton:hover {
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #4a2a5a, stop:1 #3a1a4a);
+        }
+
+        /* Tab styling */
+        QTabWidget::pane {
+            border: 1px solid #8060a0;
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #0a0a1f, stop:1 #2a0a2f);
+        }
+
+        QTabBar::tab {
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #2a1a3a, stop:1 #1a0a2a);
+            color: #b090c0;
+            border: 1px solid #8060a0;
+            padding: 8px 16px;
+            margin-right: 2px;
+            font-size: 9pt;
+            font-weight: bold;
+        }
+
+        QTabBar::tab:selected {
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #0a0a1f, stop:1 #2a0a2f);
+            color: #ffffff;
+            border: 1px solid #a070b0;
+            border-bottom: none;
+        }
+
+        /* Checkbox */
+        QCheckBox {
+            color: #e0b0d5;
+        }
+        QCheckBox::indicator:unchecked {
+            background-color: #2a1a3a;
+            border: 1px solid #8060a0;
+        }
+        QCheckBox::indicator:checked {
+            background-color: #2a1a3a;
+            border: 1px solid #8060a0;
+            image: url(core/UI/icons/checkmark_dark.png);
+        }
+
+        /* Text Edit */
+        QTextEdit {
+            background-color: #2a1a3a;
+            color: #e0b0d5;
+            border: 1px solid #8060a0;
+            border-radius: 2px;
+        }
+
+        /* Menu Bar */
+        QMenuBar {
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #0a0a1f, stop:1 #1a0a2f);
+            color: #ffffff;
+            border-bottom: 1px solid #8060a0;
+        }
+        QMenuBar::item:selected {
+            background-color: #a060c0;
+        }
+        QMenu {
+            background-color: #2a1a3a;
+            color: #ffffff;
+            border: 1px solid #8060a0;
+        }
+        QMenu::item:selected {
+            background-color: #a060c0;
+        }
+    """
+
+    # Gradient Purple Theme - Black to Purple gradient
+    GRADIENT_PURPLE_STYLESHEET = """
+        /* Gradient Theme: Black to Purple */
+
+        /* Main application font */
+        QMainWindow, QWidget {
+            font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+            font-size: 9pt;
+            font-weight: normal;
+        }
+
+        /* Main window background - gradient */
+        QMainWindow {
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #000000, stop:0.5 #1a0a2a, stop:1 #2d1450);
+        }
+
+        /* Tab content areas - gradient background */
+        QTabWidget QWidget {
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #000000, stop:0.5 #1a0a2a, stop:1 #2d1450);
+            color: #ffffff;
+        }
+
+        /* GroupBox styling - gradient theme */
+        QGroupBox {
+            font-weight: bold;
+            font-size: 9pt;
+            color: #c9a0dc;
+            border: 1px solid #6a4a8a;
+            border-radius: 3px;
+            margin-top: 1ex;
+            padding-top: 12px;
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #1a0a2a, stop:1 #2a1a3a);
+        }
+        QGroupBox::title {
+            subcontrol-origin: margin;
+            left: 8px;
+            padding: 0 4px 0 4px;
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #1a0a2a, stop:1 #2a1a3a);
+            color: #c9a0dc;
+            font-weight: bold;
+        }
+
+        /* Labels */
+        QLabel {
+            font-size: 9pt;
+            font-weight: normal;
+            color: #c9a0dc;
+            background-color: transparent;
+        }
+
+        /* Input fields */
+        QLineEdit {
+            padding: 3px 5px;
+            border: 1px solid #6a4a8a;
+            border-radius: 2px;
+            background-color: #1a0a2a;
+            color: #ffffff;
+            font-size: 9pt;
+        }
+        QComboBox {
+            padding: 3px 5px;
+            border: 1px solid #6a4a8a;
+            border-radius: 2px;
+            background-color: #1a0a2a;
+            color: #c9a0dc;
+            font-size: 9pt;
+        }
+
+        /* Buttons */
+        QPushButton {
+            padding: 6px 12px;
+            border: 1px solid #6a4a8a;
+            border-radius: 3px;
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #2a1a3a, stop:1 #1a0a2a);
+            color: #ffffff;
+            font-size: 9pt;
+        }
+        QPushButton:hover {
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #3a2a4a, stop:1 #2a1a3a);
+        }
+
+        /* Tab styling */
+        QTabWidget::pane {
+            border: 1px solid #6a4a8a;
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #000000, stop:1 #1a0a2a);
+        }
+
+        QTabBar::tab {
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #2a1a3a, stop:1 #1a0a2a);
+            color: #9a7aaa;
+            border: 1px solid #6a4a8a;
+            padding: 8px 16px;
+            margin-right: 2px;
+            font-size: 9pt;
+            font-weight: bold;
+        }
+
+        QTabBar::tab:selected {
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #000000, stop:1 #1a0a2a);
+            color: #ffffff;
+            border: 1px solid #8a5aaa;
+            border-bottom: none;
+        }
+
+        /* Checkbox */
+        QCheckBox {
+            color: #c9a0dc;
+        }
+        QCheckBox::indicator:unchecked {
+            background-color: #1a0a2a;
+            border: 1px solid #6a4a8a;
+        }
+        QCheckBox::indicator:checked {
+            background-color: #1a0a2a;
+            border: 1px solid #6a4a8a;
+            image: url(core/UI/icons/checkmark_dark.png);
+        }
+
+        /* Text Edit */
+        QTextEdit {
+            background-color: #1a0a2a;
+            color: #c9a0dc;
+            border: 1px solid #6a4a8a;
+            border-radius: 2px;
+        }
+
+        /* Menu Bar */
+        QMenuBar {
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #000000, stop:1 #1a0a2a);
+            color: #ffffff;
+            border-bottom: 1px solid #6a4a8a;
+        }
+        QMenuBar::item:selected {
+            background-color: #7a4a9a;
+        }
+        QMenu {
+            background-color: #1a0a2a;
+            color: #ffffff;
+            border: 1px solid #6a4a8a;
+        }
+        QMenu::item:selected {
+            background-color: #7a4a9a;
+        }
+    """
+
     @classmethod
     def get_current_theme(cls):
         """Get the current theme from persistent settings."""
@@ -1001,6 +1313,18 @@ class ThemeManager:
             checkmark_path = cls._get_icon_path("checkmark_dark.png")
             stylesheet = stylesheet.replace("core/UI/icons/checkmark_dark.png", checkmark_path)
             return stylesheet
+        elif theme == cls.GRADIENT_BLUE_PINK_THEME:
+            stylesheet = cls.GRADIENT_BLUE_PINK_STYLESHEET
+            # Replace relative path with absolute path
+            checkmark_path = cls._get_icon_path("checkmark_dark.png")
+            stylesheet = stylesheet.replace("core/UI/icons/checkmark_dark.png", checkmark_path)
+            return stylesheet
+        elif theme == cls.GRADIENT_PURPLE_THEME:
+            stylesheet = cls.GRADIENT_PURPLE_STYLESHEET
+            # Replace relative path with absolute path
+            checkmark_path = cls._get_icon_path("checkmark_dark.png")
+            stylesheet = stylesheet.replace("core/UI/icons/checkmark_dark.png", checkmark_path)
+            return stylesheet
         else:
             stylesheet = cls.LIGHT_STYLESHEET
             # Replace relative path with absolute path
@@ -1010,8 +1334,9 @@ class ThemeManager:
 
     @classmethod
     def is_dark_mode(cls):
-        """Check if dark mode is currently active."""
-        return cls.get_current_theme() == cls.DARK_THEME
+        """Check if dark mode or gradient themes are currently active."""
+        current_theme = cls.get_current_theme()
+        return current_theme in [cls.DARK_THEME, cls.GRADIENT_BLUE_PINK_THEME, cls.GRADIENT_PURPLE_THEME]
 
     @classmethod
     def toggle_theme(cls):
@@ -1020,3 +1345,13 @@ class ThemeManager:
         new_theme = cls.LIGHT_THEME if current_theme == cls.DARK_THEME else cls.DARK_THEME
         cls.set_theme(new_theme)
         return new_theme
+
+    @classmethod
+    def get_available_themes(cls):
+        """Get list of all available theme names."""
+        return {
+            cls.LIGHT_THEME: "Light Theme",
+            cls.DARK_THEME: "Dark Theme",
+            cls.GRADIENT_BLUE_PINK_THEME: "Gradient Blue-Pink",
+            cls.GRADIENT_PURPLE_THEME: "Gradient Purple"
+        }

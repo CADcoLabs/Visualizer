@@ -140,11 +140,14 @@ class SpiralStairUI(QMainWindow):
         
         # Load user preferences and apply
         self.load_preferences()
-        
+
         # Apply the saved theme after UI is initialized
         is_dark = ThemeManager.is_dark_mode()
         self.on_theme_changed(is_dark)
-        
+
+        # Load and apply viewer options
+        self.load_viewer_options()
+
         # Generate initial default preview if viewer is visible
         if self.viewer_visible:
             # Use a QTimer to delay the default preview generation until UI is fully loaded
@@ -278,11 +281,14 @@ class SpiralStairUI(QMainWindow):
         """Connect signals from viewer controls and config changes."""
 
         # Viewer controls signals
-        self.viewer_controls.camera_changed.connect(self.on_camera_changed)
+        self.viewer_controls.view_changed.connect(self.on_view_changed)
         self.viewer_controls.material_changed.connect(self.on_material_changed)
         self.viewer_controls.lighting_changed.connect(self.on_lighting_changed)
         self.viewer_controls.screenshot_requested.connect(self.on_screenshot_requested)
-        self.viewer_controls.reset_camera_requested.connect(self.on_reset_camera_requested)
+        self.viewer_controls.reset_view_requested.connect(self.on_reset_view_requested)
+        self.viewer_controls.wireframe_toggled.connect(self.on_wireframe_toggled)
+        self.viewer_controls.background_color_changed.connect(self.on_background_color_changed)
+        self.viewer_controls.mesh_color_changed.connect(self.on_mesh_color_changed)
 
         # Config change signal (if real-time mode enabled)
         # Assuming you have a config manager that emits a signal when config changes
@@ -449,6 +455,50 @@ class SpiralStairUI(QMainWindow):
                 self.realtime_toggle_button.setText("⚙ Real-time: OFF")
                 self.update_button.setEnabled(True)
     
+    def load_viewer_options(self):
+        """Load and apply viewer options from preferences."""
+        # Load wireframe mode
+        wireframe_mode = self.preferences_manager.get_preference("viewer.wireframe_mode", True)  # Default to True
+        self.viewer_widget.set_wireframe_mode(wireframe_mode)
+        self.viewer_controls.wireframe_checkbox.setChecked(wireframe_mode)
+
+        # Load background color
+        bg_color = self.preferences_manager.get_preference("viewer.background_color", "#2a2a2a")  # Dark gray default
+        self.viewer_widget.set_background_color(bg_color)
+        # Set combo to match (need to map color back to name)
+        self._set_bg_combo_from_color(bg_color)
+
+        # Load mesh color
+        mesh_color = self.preferences_manager.get_preference("viewer.mesh_color", "white")  # White default for wireframe
+        self.viewer_widget.set_mesh_color(mesh_color)
+        # Set combo to match
+        self._set_mesh_combo_from_color(mesh_color)
+
+    def _set_bg_combo_from_color(self, color):
+        """Helper to set background combo based on color value."""
+        color_map = {
+            "lightgray": "Light Gray",
+            "darkgray": "Dark Gray",
+            "#2a2a2a": "Dark Gray",  # Very dark gray maps to Dark Gray option
+            "white": "White",
+            "black": "Black",
+            "#000080": "Navy Blue"
+        }
+        display_name = color_map.get(color, "Dark Gray")
+        self.viewer_controls.bg_color_combo.setCurrentText(display_name)
+
+    def _set_mesh_combo_from_color(self, color):
+        """Helper to set mesh combo based on color value."""
+        color_map = {
+            "silver": "Silver",
+            "white": "White",
+            "gray": "Gray",
+            "#FFD700": "Gold",
+            "#CD7F32": "Bronze"
+        }
+        display_name = color_map.get(color, "White")
+        self.viewer_controls.mesh_color_combo.setCurrentText(display_name)
+
     def save_preferences(self):
         """Save current UI state to preferences."""
 
@@ -468,6 +518,10 @@ class SpiralStairUI(QMainWindow):
         # Viewer settings
         self.preferences_manager.set_preference("viewer.visible", self.viewer_visible)
         self.preferences_manager.set_preference("viewer.realtime_updates", self.realtime_enabled)
+
+        # Viewer options
+        self.preferences_manager.set_preference("viewer.wireframe_mode", self.viewer_widget.wireframe_mode)
+        # Note: background and mesh colors are saved when changed
 
         # Write to file
         self.preferences_manager.save_preferences()
@@ -526,38 +580,59 @@ class SpiralStairUI(QMainWindow):
 
         print("Application reset to fresh state successfully")
     
-    def on_camera_changed(self, camera_view):
-        """Handle camera view change from viewer controls."""
-        self.viewer_widget.set_camera_view(camera_view)
-    
+    def on_view_changed(self, view):
+        """Handle view change from viewer controls."""
+        self.viewer_widget.set_view(view)
+
     def on_material_changed(self, material):
         """Handle material change from viewer controls."""
         self.viewer_widget.set_material(material)
-    
+
     def on_lighting_changed(self, lighting_preset):
         """Handle lighting preset change from viewer controls."""
         self.viewer_widget.set_lighting_preset(lighting_preset)
-    
+
     def on_screenshot_requested(self):
         """Handle screenshot request from viewer controls."""
         from PySide6.QtWidgets import QFileDialog
         from datetime import datetime
-        
+
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         filepath, _ = QFileDialog.getSaveFileName(
-            self, 
-            "Save Screenshot", 
+            self,
+            "Save Screenshot",
             f"spiral_stair_preview_{timestamp}.png",
             "PNG Images (*.png);;JPEG Images (*.jpg *.jpeg)"
         )
-        
+
         if filepath:
             self.viewer_widget.save_screenshot(filepath)
-    
-    def on_reset_camera_requested(self):
-        """Handle reset camera request from viewer controls."""
-        self.viewer_widget.reset_camera()
-    
+
+    def on_reset_view_requested(self):
+        """Handle reset view request from viewer controls."""
+        self.viewer_widget.reset_view()
+
+    def on_wireframe_toggled(self, enabled: bool):
+        """Handle wireframe mode toggle from viewer controls."""
+        self.viewer_widget.set_wireframe_mode(enabled)
+        # Save preference
+        self.preferences_manager.set_preference("viewer.wireframe_mode", enabled)
+        self.preferences_manager.save_preferences()
+
+    def on_background_color_changed(self, color: str):
+        """Handle background color change from viewer controls."""
+        self.viewer_widget.set_background_color(color)
+        # Save preference
+        self.preferences_manager.set_preference("viewer.background_color", color)
+        self.preferences_manager.save_preferences()
+
+    def on_mesh_color_changed(self, color: str):
+        """Handle mesh color change from viewer controls."""
+        self.viewer_widget.set_mesh_color(color)
+        # Save preference
+        self.preferences_manager.set_preference("viewer.mesh_color", color)
+        self.preferences_manager.save_preferences()
+
     def on_export_screenshot(self):
         """Handle export screenshot menu action."""
         from PySide6.QtWidgets import QFileDialog

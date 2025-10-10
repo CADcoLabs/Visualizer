@@ -4,9 +4,10 @@ Handles user preferences including appearance settings with theme management.
 """
 from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QTabWidget,
                                QWidget, QGroupBox, QCheckBox, QPushButton,
-                               QDialogButtonBox, QLabel)
+                               QDialogButtonBox, QLabel, QComboBox, QLineEdit,
+                               QColorDialog)
 from PySide6.QtCore import Qt, Signal, QSettings
-from PySide6.QtGui import QFont
+from PySide6.QtGui import QFont, QColor
 from .theme_manager import ThemeManager
 
 
@@ -29,7 +30,7 @@ class PreferencesDialog(QDialog):
         self.setMinimumSize(600, 500)  # MUCH larger than before
 
         # Store original settings for cancel functionality
-        self.original_is_dark = ThemeManager.is_dark_mode()
+        self.original_dark_mode = ThemeManager.is_dark_mode()
         self.original_tooltips_enabled = self.get_tooltips_enabled()
         self.original_compliance_enabled = self.get_ibc_compliance_enabled()
         self.original_status_bar_icons_enabled = self.get_status_bar_icons_enabled()
@@ -87,11 +88,8 @@ class PreferencesDialog(QDialog):
 
         # Dark mode checkbox
         self.dark_mode_checkbox = QCheckBox("Dark Mode")
-        self.dark_mode_checkbox.setToolTip("Switch between light and dark themes")
-
-        # Connect checkbox to preview functionality
-        self.dark_mode_checkbox.toggled.connect(self.on_theme_preview)
-
+        self.dark_mode_checkbox.setToolTip("Enable dark theme for the application")
+        self.dark_mode_checkbox.toggled.connect(self.on_dark_mode_toggled)
         theme_layout.addWidget(self.dark_mode_checkbox)
         
         # Status bar icons visibility checkbox
@@ -184,10 +182,38 @@ class PreferencesDialog(QDialog):
         self.show_viewer_checkbox.setToolTip("Display 3D viewer when application opens")
         viewer_layout.addWidget(self.show_viewer_checkbox)
 
-        # Placeholder for future settings
-        future_label = QLabel("(More settings to be added later)")
-        future_label.setStyleSheet("color: gray; font-style: italic")
-        viewer_layout.addWidget(future_label)
+        # Wireframe mode checkbox
+        self.wireframe_checkbox = QCheckBox("Wireframe mode")
+        self.wireframe_checkbox.setToolTip("Display geometry in wireframe mode instead of solid")
+        viewer_layout.addWidget(self.wireframe_checkbox)
+
+        # Background color setting
+        bg_color_layout = QHBoxLayout()
+        bg_color_layout.addWidget(QLabel("Background Color:"))
+        self.bg_color_input = QLineEdit()
+        self.bg_color_input.setToolTip("Background color (color name or hex code, e.g., '#2a2a2a')")
+        self.bg_color_input.setMaximumWidth(150)
+        bg_color_layout.addWidget(self.bg_color_input)
+        self.bg_color_button = QPushButton("Choose...")
+        self.bg_color_button.setMaximumWidth(100)
+        self.bg_color_button.clicked.connect(self.choose_background_color)
+        bg_color_layout.addWidget(self.bg_color_button)
+        bg_color_layout.addStretch()
+        viewer_layout.addLayout(bg_color_layout)
+
+        # Mesh color setting
+        mesh_color_layout = QHBoxLayout()
+        mesh_color_layout.addWidget(QLabel("Mesh Color:"))
+        self.mesh_color_input = QLineEdit()
+        self.mesh_color_input.setToolTip("Mesh/drawing color (color name or hex code, e.g., 'white')")
+        self.mesh_color_input.setMaximumWidth(150)
+        mesh_color_layout.addWidget(self.mesh_color_input)
+        self.mesh_color_button = QPushButton("Choose...")
+        self.mesh_color_button.setMaximumWidth(100)
+        self.mesh_color_button.clicked.connect(self.choose_mesh_color)
+        mesh_color_layout.addWidget(self.mesh_color_button)
+        mesh_color_layout.addStretch()
+        viewer_layout.addLayout(mesh_color_layout)
 
         layout.addWidget(viewer_group)
         layout.addStretch()  # Push everything to top
@@ -216,25 +242,37 @@ class PreferencesDialog(QDialog):
 
         return tab
 
-    def on_theme_preview(self, is_dark):
-        """Handle theme preview when checkbox is toggled."""
-        # Apply theme immediately for preview
-        self.apply_theme_change(is_dark)
+    def on_dark_mode_toggled(self, checked):
+        """Handle dark mode checkbox toggle."""
+        # Emit signal for live preview
+        self.theme_changed.emit(checked)
 
-    def apply_theme_change(self, is_dark):
-        """Apply the theme change and emit signal."""
-        # Save theme setting
-        ThemeManager.set_theme(ThemeManager.DARK_THEME if is_dark else ThemeManager.LIGHT_THEME)
+    def choose_background_color(self):
+        """Open color picker for background color."""
+        # Get current color from input
+        current_color_str = self.bg_color_input.text()
+        current_color = QColor(current_color_str) if current_color_str else QColor("#2a2a2a")
 
-        # Emit signal for main UI to apply theme
-        self.theme_changed.emit(is_dark)
+        # Open color picker
+        color = QColorDialog.getColor(current_color, self, "Choose Background Color")
+        if color.isValid():
+            self.bg_color_input.setText(color.name())
+
+    def choose_mesh_color(self):
+        """Open color picker for mesh color."""
+        # Get current color from input
+        current_color_str = self.mesh_color_input.text()
+        current_color = QColor(current_color_str) if current_color_str else QColor("white")
+
+        # Open color picker
+        color = QColorDialog.getColor(current_color, self, "Choose Mesh Color")
+        if color.isValid():
+            self.mesh_color_input.setText(color.name())
 
     def load_current_settings(self):
         """Load current settings and initialize UI controls."""
-        # Load theme setting
+        # Load dark mode setting
         is_dark = ThemeManager.is_dark_mode()
-
-        # Set checkbox state without triggering signal during initialization
         self.dark_mode_checkbox.blockSignals(True)
         self.dark_mode_checkbox.setChecked(is_dark)
         self.dark_mode_checkbox.blockSignals(False)
@@ -277,17 +315,41 @@ class PreferencesDialog(QDialog):
             self.realtime_checkbox.blockSignals(True)
             self.realtime_checkbox.setChecked(realtime_enabled)
             self.realtime_checkbox.blockSignals(False)
-            
+
         if self.parent() and hasattr(self.parent(), 'viewer_visible'):
             show_viewer_startup = self.parent().viewer_visible
             self.show_viewer_checkbox.blockSignals(True)
             self.show_viewer_checkbox.setChecked(show_viewer_startup)
             self.show_viewer_checkbox.blockSignals(False)
 
+        # Load viewer options (wireframe, colors) from preferences
+        if self.parent() and hasattr(self.parent(), 'preferences_manager'):
+            prefs = self.parent().preferences_manager
+
+            # Wireframe mode
+            wireframe_mode = prefs.get_preference("viewer.wireframe_mode", True)  # Default ON
+            self.wireframe_checkbox.blockSignals(True)
+            self.wireframe_checkbox.setChecked(wireframe_mode)
+            self.wireframe_checkbox.blockSignals(False)
+
+            # Background color
+            bg_color = prefs.get_preference("viewer.background_color", "#2a2a2a")  # Default dark gray
+            self.bg_color_input.blockSignals(True)
+            self.bg_color_input.setText(bg_color)
+            self.bg_color_input.blockSignals(False)
+
+            # Mesh color
+            mesh_color = prefs.get_preference("viewer.mesh_color", "white")  # Default white
+            self.mesh_color_input.blockSignals(True)
+            self.mesh_color_input.setText(mesh_color)
+            self.mesh_color_input.blockSignals(False)
+
     def apply_settings(self):
         """Apply current settings without closing dialog."""
+        # Apply dark mode setting
         is_dark = self.dark_mode_checkbox.isChecked()
-        self.apply_theme_change(is_dark)
+        ThemeManager.set_dark_mode(is_dark)
+        self.theme_changed.emit(is_dark)
 
         # Apply IBC compliance setting
         compliance_enabled = self.ibc_compliance_checkbox.isChecked()
@@ -322,30 +384,44 @@ class PreferencesDialog(QDialog):
             # Update real-time setting on parent
             realtime_enabled = self.realtime_checkbox.isChecked()
             self.parent().realtime_enabled = realtime_enabled
-            
+
             # Update viewer visibility on parent
             show_viewer_on_startup = self.show_viewer_checkbox.isChecked()
             # Don't change visibility immediately, just update the setting
             # The actual visibility will be handled by the parent's logic
-            
+
             # Update the toggle buttons to reflect the changes
             self.parent().realtime_toggle_button.setChecked(realtime_enabled)
             self.parent().realtime_toggle_button.setText(f"⚙ Real-time: {'ON' if realtime_enabled else 'OFF'}")
             self.parent().update_button.setEnabled(not realtime_enabled)
-            
+
             # Update viewer visibility toggle
             self.parent().viewer_toggle_button.setChecked(show_viewer_on_startup)
             self.parent().viewer_toggle_button.setText(f"👁 Viewer: {'ON' if show_viewer_on_startup else 'OFF'}")
             self.parent().main_splitter.widget(1).setVisible(show_viewer_on_startup)
-            
-            # Save the preferences to file
+
+            # Apply viewer options (wireframe, colors)
+            wireframe_mode = self.wireframe_checkbox.isChecked()
+            bg_color = self.bg_color_input.text()
+            mesh_color = self.mesh_color_input.text()
+
+            # Update viewer widget with new settings
+            if hasattr(self.parent(), 'viewer_widget'):
+                self.parent().viewer_widget.set_wireframe_mode(wireframe_mode)
+                self.parent().viewer_widget.set_background_color(bg_color)
+                self.parent().viewer_widget.set_mesh_color(mesh_color)
+
+            # Save all preferences to file
             if hasattr(self.parent(), 'preferences_manager'):
                 self.parent().preferences_manager.set_preference("viewer.realtime_updates", realtime_enabled)
                 self.parent().preferences_manager.set_preference("viewer.visible", show_viewer_on_startup)
+                self.parent().preferences_manager.set_preference("viewer.wireframe_mode", wireframe_mode)
+                self.parent().preferences_manager.set_preference("viewer.background_color", bg_color)
+                self.parent().preferences_manager.set_preference("viewer.mesh_color", mesh_color)
                 self.parent().preferences_manager.save_preferences()
 
         # Update original settings so cancel won't revert these changes
-        self.original_is_dark = is_dark
+        self.original_dark_mode = is_dark
         self.original_compliance_enabled = compliance_enabled
         self.original_tooltips_enabled = tooltips_enabled
         # Status bar and zoom settings don't need to be stored as original since they're applied immediately
@@ -357,10 +433,11 @@ class PreferencesDialog(QDialog):
 
     def cancel_settings(self):
         """Cancel changes and revert to original settings."""
-        # Revert to original theme if it was changed
-        current_is_dark = ThemeManager.is_dark_mode()
-        if current_is_dark != self.original_is_dark:
-            self.apply_theme_change(self.original_is_dark)
+        # Revert to original dark mode if it was changed
+        current_dark_mode = ThemeManager.is_dark_mode()
+        if current_dark_mode != self.original_dark_mode:
+            ThemeManager.set_dark_mode(self.original_dark_mode)
+            self.theme_changed.emit(self.original_dark_mode)
 
         # Revert IBC compliance setting if changed
         current_compliance = self.get_ibc_compliance_enabled()

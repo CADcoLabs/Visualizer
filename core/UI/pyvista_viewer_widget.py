@@ -35,17 +35,20 @@ class PyVistaViewerWidget(QWidget):
         layout.addWidget(self.plotter.interactor)
 
         # Configure plotter
-        self.plotter.set_background("lightgray")
+        self.plotter.set_background("#2a2a2a")  # Very dark gray default
         self.plotter.enable_anti_aliasing()
 
-        # Set default camera view (isometric)
-        self.set_camera_view("isometric")
+        # Set default view (isometric)
+        self.set_view("isometric")
 
         # Add default lighting
         self.set_lighting_preset("studio")
 
         # Store current actors for updates
         self.current_actors = []
+
+        # Store current rendering mode - default to wireframe ON
+        self.wireframe_mode = True
 
         # Setup right-click context menu
         self.setup_context_menu()
@@ -76,7 +79,11 @@ class PyVistaViewerWidget(QWidget):
 
         # Add new actors
         for actor in actors:
-            self.plotter.add_mesh(actor)
+            # Apply current wireframe mode to new actors
+            mesh_actor = self.plotter.add_mesh(actor)
+            if self.wireframe_mode:
+                mesh_actor.prop.representation = "wireframe"
+                mesh_actor.prop.color = "white"  # White for wireframe
 
         # Reset camera to show all geometry
         self.plotter.reset_camera()
@@ -87,12 +94,12 @@ class PyVistaViewerWidget(QWidget):
         # Render
         self.plotter.render()
 
-    def set_camera_view(self, view: str):
+    def set_view(self, view: str):
         """
-        Set camera to a preset view.
+        Set viewer to a preset view.
 
         Args:
-            view: Camera view name ("top", "front", "side", "isometric")
+            view: View name ("top", "front", "side", "isometric")
         """
         view = view.lower()
 
@@ -105,14 +112,14 @@ class PyVistaViewerWidget(QWidget):
         elif view == "isometric":
             self.plotter.view_isometric()
         else:
-            print(f"Unknown camera view: {view}")
+            print(f"Unknown view: {view}")
 
         self.plotter.render()
 
-    def reset_camera(self):
-        """Reset camera to default isometric view."""
+    def reset_view(self):
+        """Reset view to default isometric."""
         self.plotter.reset_camera()
-        self.set_camera_view("isometric")
+        self.set_view("isometric")
 
     def set_material(self, material: str):
         """
@@ -135,11 +142,13 @@ class PyVistaViewerWidget(QWidget):
 
         props = materials[material]
 
-        # Apply to all actors
+        # Apply to all mesh actors (skip text actors)
         for actor in self.plotter.renderer.actors.values():
-            actor.prop.color = props["color"]
-            actor.prop.metallic = props["metallic"]
-            actor.prop.roughness = props["roughness"]
+            # Only apply to mesh actors (not text actors)
+            if hasattr(actor.prop, 'metallic'):
+                actor.prop.color = props["color"]
+                actor.prop.metallic = props["metallic"]
+                actor.prop.roughness = props["roughness"]
 
         self.plotter.render()
 
@@ -196,6 +205,51 @@ class PyVistaViewerWidget(QWidget):
         except Exception as e:
             print(f"Error saving screenshot: {e}")
             return False
+
+    def set_wireframe_mode(self, enabled: bool):
+        """
+        Toggle wireframe rendering mode.
+
+        Args:
+            enabled: True for wireframe, False for solid
+        """
+        self.wireframe_mode = enabled
+
+        # Update all actors (skip text actors)
+        for actor in self.plotter.renderer.actors.values():
+            # Only apply to mesh actors (not text actors)
+            if hasattr(actor.prop, 'representation'):
+                if enabled:
+                    actor.prop.representation = "wireframe"
+                else:
+                    actor.prop.representation = "surface"
+
+        self.plotter.render()
+
+    def set_background_color(self, color: str):
+        """
+        Set viewer background color.
+
+        Args:
+            color: Color name or hex code (e.g., "lightgray", "#f0f0f0")
+        """
+        self.plotter.set_background(color)
+        self.plotter.render()
+
+    def set_mesh_color(self, color: str):
+        """
+        Set drawing/mesh color for all actors.
+
+        Args:
+            color: Color name or hex code (e.g., "silver", "#c0c0c0")
+        """
+        # Apply color to all mesh actors (skip text actors)
+        for actor in self.plotter.renderer.actors.values():
+            # Only apply to mesh actors (not text actors)
+            if hasattr(actor.prop, 'color') and hasattr(actor.prop, 'representation'):
+                actor.prop.color = color
+
+        self.plotter.render()
 
     def export_model(self, filepath: str, format: str = "stl") -> bool:
         """
@@ -257,18 +311,18 @@ class PyVistaViewerWidget(QWidget):
         screenshot_action = menu.addAction("📷 Screenshot")
         screenshot_action.triggered.connect(self.request_screenshot)
 
-        # Reset camera action
-        reset_action = menu.addAction("🔄 Reset Camera")
-        reset_action.triggered.connect(self.reset_camera)
+        # Reset view action
+        reset_action = menu.addAction("🔄 Reset View")
+        reset_action.triggered.connect(self.reset_view)
 
         menu.addSeparator()
 
-        # Camera view submenu
-        camera_menu = menu.addMenu("Camera View")
-        camera_menu.addAction("Top").triggered.connect(lambda: self.set_camera_view("top"))
-        camera_menu.addAction("Front").triggered.connect(lambda: self.set_camera_view("front"))
-        camera_menu.addAction("Side").triggered.connect(lambda: self.set_camera_view("side"))
-        camera_menu.addAction("Isometric").triggered.connect(lambda: self.set_camera_view("isometric"))
+        # View submenu
+        view_menu = menu.addMenu("View")
+        view_menu.addAction("Top").triggered.connect(lambda: self.set_view("top"))
+        view_menu.addAction("Front").triggered.connect(lambda: self.set_view("front"))
+        view_menu.addAction("Side").triggered.connect(lambda: self.set_view("side"))
+        view_menu.addAction("Isometric").triggered.connect(lambda: self.set_view("isometric"))
 
         # Show menu at cursor
         menu.exec_(self.plotter.interactor.mapToGlobal(position))

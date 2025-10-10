@@ -14,7 +14,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Achieve sub-5 second generation time for typical stair configurations
 - Enable screenshot and 3D model export (STL/OBJ/PLY)
 
-## Project Status: Phase 3 - Complete
+## Project Status: Phase 4 - Complete (Iterating)
 
 ### Current Phase Status
 
@@ -24,16 +24,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Zero dependencies on AutoCAD or CadQuery
 
 **Phase 2: Create CadQuery Modules** - [OK] COMPLETE
-- All 9 modules implemented and tested.
+- All 9 modules implemented and tested
 
-**Phase 3: Integrate PyVista Rendering** - [OK] PROTOTYPE COMPLETE
+**Phase 3: Integrate PyVista Rendering** - [OK] COMPLETE
 - [OK] `core/cq_to_pyvista_converter.py` - CadQuery to PyVista mesh conversion
 - [OK] Standalone viewer prototypes tested and working
 - [OK] pyvistaqt Qt embedding verified
-- [>>] Ready for main UI integration (QSplitter layout)
 
-**Phases 4-5**: Not yet started
-- Phase 4: Embed in PySide6 UI
+**Phase 4: Embed in PySide6 UI** - [OK] COMPLETE (Iterating)
+- [OK] QSplitter layout implemented (UI left, viewer right)
+- [OK] Viewer controls panel with View/Material/Lighting controls
+- [OK] Bottom bar controls (Update, Viewer toggle, Real-time toggle)
+- [OK] State persistence (preferences) implemented
+- [OK] Preferences dialog with theme selector and 3D viewer settings
+- [OK] Export functions (screenshots, 3D models)
+- [>>] Currently iterating on UI polish and user experience improvements
+
+**Phase 5**: Not yet started
 - Phase 5: Dual-Mode System & Deployment
 
 ## Common Commands
@@ -112,13 +119,21 @@ pytest tests/ --cov=shared --cov=modules_preview -v
 - `config_manager.py` - JSON configuration with schema validation
 - `exceptions.py` - Custom exception hierarchy
 - `logging_config.py` - Centralized logging configuration
-- `UI/` - PySide6 user interface components (future)
+- `user_preferences_manager.py` - State persistence across sessions
+- `UI/` - PySide6 user interface components
 
-**Visualizer Interface** (future `core/visualizer_interface.py`):
+**UI Components** (`core/UI/`):
+- `main_ui.py` - Main application window with QSplitter layout
+- `pyvista_viewer_widget.py` - PyVista 3D viewer widget
+- `viewer_controls_panel.py` - View/material/lighting controls
+- `preferences_dialog.py` - Application preferences with theme selector
+- `theme_manager.py` - Theme application and management
+
+**Visualizer Interface** (`core/visualizer_interface.py`):
 - CadQuery-to-PyVista conversion pipeline
 - Material presets (brushed aluminum, anodized, painted, galvanized steel)
 - Lighting presets (studio, outdoor, presentation)
-- Camera control and screenshot/model export
+- View control and screenshot/model export
 
 ## Directory Structure
 
@@ -132,10 +147,7 @@ VISUALIZER/
 │   ├── config_manager.py           # Configuration validation
 │   ├── exceptions.py               # Custom exceptions
 │   └── logging_config.py           # Logging configuration
-├── modules_preview/                # CadQuery geometry modules
-│   ├── center_pole_module_cq.py    # ✅ Complete
-│   ├── tread_module_cq.py          # 🔴 BLOCKED
-│   └── (7 more modules pending)
+├── modules_preview/                # CadQuery geometry modules (all complete)
 ├── shared/                         # Shared geometry calculations
 │   └── geometry_calculator.py      # Pure math functions
 ├── reference_modules/              # Reference AutoCAD modules
@@ -145,9 +157,9 @@ VISUALIZER/
 ├── OriginalApp/                    # Original AutoCAD application
 │   └── (complete original codebase for reference)
 ├── tests/                          # Test suite
-│   ├── test_geometry_calculator.py # ✅ Passing
-│   ├── test_cadquery_modules.py    # 🔴 Failing (tread test)
-│   └── test_visualizer_deps.py     # Dependency verification
+│   ├── test_geometry_calculator.py
+│   ├── test_cadquery_modules.py
+│   └── test_visualizer_deps.py
 ├── docs/                           # Documentation
 │   └── (implementation guides)
 ├── config/                         # Configuration files
@@ -184,105 +196,15 @@ VISUALIZER/
 - Keep root directory clean with only documentation and requirements.txt
 - Place Python files in: `core/`, `modules_preview/`, `shared/`, `tests/`, etc.
 
-## Working with CadQuery Modules
+## Launch Application
 
-### Module Template Structure
+```bash
+# Primary launch method
+Launch_Visualizer.bat
 
-All CadQuery modules follow this pattern:
-
-```python
-import cadquery as cq
-from typing import Dict, Any
-from core.base_component import BaseStairComponent
-from shared.geometry_calculator import SpiralStairGeometry
-
-class ComponentModuleCQ(BaseStairComponent):
-    """CadQuery-based component generator."""
-
-    def __init__(self, config: Dict[str, Any]):
-        super().__init__(config)
-        self.assembly = cq.Assembly()
-
-    def validate_parameters(self, config: Dict[str, Any]) -> bool:
-        """Validate configuration parameters."""
-        # Validation logic
-        return True
-
-    def generate_geometry(self, config: Dict[str, Any]) -> cq.Assembly:
-        """Generate CadQuery geometry."""
-        # Use shared/geometry_calculator.py for calculations
-        # Build CadQuery solids
-        # Add to self.assembly
-        return self.assembly
-
-    def get_required_parameters(self) -> list:
-        """Return list of required config keys."""
-        return ['param1', 'param2']
-
-    def cleanup(self) -> None:
-        """Cleanup resources."""
-        self.assembly = cq.Assembly()
+# Development launch
+python scripts\simple_launch.py
 ```
-
-### CadQuery Best Practices
-
-**Helix Creation:**
-```python
-handrail = (
-    cq.Workplane("XY")
-    .helix(pitch=144, height=180, radius=36, angle=360)
-    .circle(0.75)  # Tube radius
-    .sweep()  # Sweep circle along helix
-)
-```
-
-**Box/Cylinder Creation:**
-```python
-pole = cq.Workplane("XY").circle(3.0).extrude(120.0)
-tread = cq.Workplane("XY").box(30, 10, 0.25)
-```
-
-**Assembly Usage:**
-```python
-assembly = cq.Assembly()
-assembly.add(solid, name="component_name", color=cq.Color("silver"))
-```
-
-## Resolved Issues
-
-### ✅ RESOLVED: tread_module_cq.py Data Structure Issue (October 8, 2025)
-
-**Root Cause**: Data structure mismatch between `shared/geometry_calculator.py` and `tread_module_cq.py`
-
-**Problem Details**:
-- Module was accessing non-existent keys: `tread['center_point']`, `tread['rotation_angle']`, `tread['tread_number']`
-- Actual keys returned: `z_position`, `start_angle_deg`, `end_angle_deg`, `index`, `is_mid_landing`, `riser_height`, `tread_angle_deg`
-- Geometry calculator expects nested `basic_parameters` config, but test passed flat dictionary
-
-**Solution Implemented**:
-1. Added config normalization to handle both flat and nested formats
-2. Updated module to use correct dictionary keys from geometry calculator
-3. Calculate position (x, y, z) from `start_angle_deg`, `z_position`, and `outside_diameter`
-4. Create individual CadQuery solids at calculated positions
-
-**Verification**: Created `tests/test_tread_logic.py` - all tests pass without CadQuery dependency
-
-**Status**: Module is ready for CadQuery integration testing once dependencies are installed
-
-## Testing Strategy
-
-### Unit Tests
-- Geometry calculator functions (helix points, tread positions, IBC compliance)
-- Individual CadQuery module validation and generation
-
-### Integration Tests (Future)
-- Full stair generation through orchestrator
-- CadQuery Assembly completeness validation
-
-### Visual Tests (Future)
-- Off-screen rendering to validate screenshot generation
-- Material and lighting preset verification
-- Performance benchmarks (sub-5 second target)
 
 ## Integration Notes
 
@@ -335,43 +257,51 @@ Expected output:
 - `reference_modules/` - Simplified AutoCAD modules for pattern reference
 - `OriginalApp/modules/` - Complete original AutoCAD modules
 
-## Development Workflow
+## Recent Work
+
+### October 10, 2025 - Phase 4 UI Polish Iteration
+
+Implemented comprehensive UI improvements and refinements:
+
+**1. Camera → View Terminology Update**
+- Changed all "Camera" references to "View" throughout the application
+- Updated viewer controls panel group from "Camera" to "View"
+- Renamed methods: `set_camera_view()` → `set_view()`, `reset_camera()` → `reset_view()`
+- Updated signals: `camera_changed` → `view_changed`, `reset_camera_requested` → `reset_view_requested`
+- Updated context menu items to use "View" terminology
+
+**2. Theme Selector in Preferences**
+- Replaced simple "Dark Mode" checkbox with comprehensive theme dropdown
+- Location: Help > Preferences > Appearance tab
+- Available themes: Light Theme, Dark Theme, Gradient Blue-Pink, Gradient Purple
+- Live preview functionality with cancel button reverting to original theme
+
+**3. View Options Persistence**
+- Wireframe mode state saved and restored across sessions
+- Background color preference persisted
+- Mesh color preference persisted
+- All viewer settings stored in user preferences file
+
+**4. New Default Settings**
+- Background: Very dark gray (#2a2a2a)
+- Wireframe mode: ON by default
+- Mesh color: White (for optimal wireframe visibility)
+
+### October 9, 2025 - Phase 4 Main Implementation
+
+- Completed Phase 4 UI Integration with QSplitter layout
+- Embedded PyVista 3D viewer into main application window
+- Implemented viewer controls panel (View, Material, Lighting)
+- Added bottom bar controls (Update, Viewer toggle, Real-time toggle)
+- Implemented state persistence with user preferences manager
+- Added export functionality (screenshots and 3D models)
+- Expanded preferences dialog with 3D viewer settings section
 
 ### Current Priority
 
-1. **RESOLVE BLOCKER**: Fix `tread_module_cq.py` Assembly issue
-2. Implement remaining 7 CadQuery modules (landing, handrails, pickets)
-3. Proceed to Phase 3: PyVista rendering integration
-4. Phase 4: PySide6 UI embedding
-5. Phase 5: Dual-mode system and deployment
-
-### When Adding New Modules
-
-1. Inherit from `BaseStairComponent`
-2. Use `shared/geometry_calculator.py` for ALL mathematical calculations
-3. Return `cq.Assembly` objects with named components
-4. Add comprehensive error handling and cleanup
-5. Write unit tests before marking complete
-6. Update this file and `session_handoff.md` with progress
-
-## Memory Context
-
-### Recent Work (October 8, 2025)
-
-1. Phase 1 completed successfully with full geometry calculator implementation
-2. `center_pole_module_cq.py` implemented and all tests passing
-3. `tread_module_cq.py` blocker identified as data structure mismatch (not CadQuery issue)
-4. Fixed tread module to use correct dictionary keys from geometry calculator
-5. Added config normalization for both flat and nested formats
-6. Created standalone logic test (`tests/test_tread_logic.py`) - all tests pass
-7. Documentation updated to reflect blocker resolution
-
-### Next Session Priorities
-
-1. Install CadQuery dependencies: `pip install cadquery pyvista pyvistaqt`
-2. Run full integration test: `pytest tests/test_cadquery_modules.py::TestTreadModuleCQ -v`
-3. Implement remaining 7 CadQuery modules using established pattern
-4. Continue Phase 2 development toward completion
+- User testing and validation of integrated 3D visualization workflow
+- Iterative UI refinements based on user feedback
+- Phase 5 planning: Dual-mode system and deployment preparation
 
 ## Important Instruction Reminders
 
@@ -384,6 +314,6 @@ Expected output:
 
 ---
 
-**Document Version**: 1.0
+**Document Version**: 1.1
 **Created**: October 8, 2025
-**Last Updated**: October 8, 2025
+**Last Updated**: October 10, 2025

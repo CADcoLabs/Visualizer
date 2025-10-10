@@ -4,7 +4,7 @@ Widget containing camera presets, material selection, lighting presets, and expo
 """
 
 from PySide6.QtWidgets import (QWidget, QHBoxLayout, QVBoxLayout, QPushButton,
-                               QComboBox, QLabel, QGroupBox)
+                               QComboBox, QLabel, QGroupBox, QCheckBox)
 from PySide6.QtCore import Signal
 
 
@@ -17,11 +17,14 @@ class ViewerControlsPanel(QWidget):
     """
 
     # Signals
-    camera_changed = Signal(str)  # Emits camera view name
+    view_changed = Signal(str)  # Emits view name
     material_changed = Signal(str)  # Emits material name
     lighting_changed = Signal(str)  # Emits lighting preset name
     screenshot_requested = Signal()
-    reset_camera_requested = Signal()
+    reset_view_requested = Signal()
+    wireframe_toggled = Signal(bool)  # Emits True for wireframe, False for solid
+    background_color_changed = Signal(str)  # Emits color name
+    mesh_color_changed = Signal(str)  # Emits color name
 
     def __init__(self, parent=None):
         """Initialize the viewer controls panel."""
@@ -36,32 +39,32 @@ class ViewerControlsPanel(QWidget):
         main_layout = QHBoxLayout(self)
         main_layout.setContentsMargins(5, 5, 5, 5)
 
-        # CAMERA CONTROLS
-        camera_group = QGroupBox("Camera")
-        camera_layout = QHBoxLayout()
+        # VIEW CONTROLS
+        view_group = QGroupBox("View")
+        view_layout = QHBoxLayout()
 
         self.top_button = QPushButton("Top")
         self.top_button.setToolTip("View from top")
-        self.top_button.clicked.connect(lambda: self.camera_changed.emit("top"))
-        camera_layout.addWidget(self.top_button)
+        self.top_button.clicked.connect(lambda: self.view_changed.emit("top"))
+        view_layout.addWidget(self.top_button)
 
         self.front_button = QPushButton("Front")
         self.front_button.setToolTip("View from front")
-        self.front_button.clicked.connect(lambda: self.camera_changed.emit("front"))
-        camera_layout.addWidget(self.front_button)
+        self.front_button.clicked.connect(lambda: self.view_changed.emit("front"))
+        view_layout.addWidget(self.front_button)
 
         self.side_button = QPushButton("Side")
         self.side_button.setToolTip("View from side")
-        self.side_button.clicked.connect(lambda: self.camera_changed.emit("side"))
-        camera_layout.addWidget(self.side_button)
+        self.side_button.clicked.connect(lambda: self.view_changed.emit("side"))
+        view_layout.addWidget(self.side_button)
 
         self.iso_button = QPushButton("Iso")
         self.iso_button.setToolTip("Isometric view (default)")
-        self.iso_button.clicked.connect(lambda: self.camera_changed.emit("isometric"))
-        camera_layout.addWidget(self.iso_button)
+        self.iso_button.clicked.connect(lambda: self.view_changed.emit("isometric"))
+        view_layout.addWidget(self.iso_button)
 
-        camera_group.setLayout(camera_layout)
-        main_layout.addWidget(camera_group)
+        view_group.setLayout(view_layout)
+        main_layout.addWidget(view_group)
 
         # MATERIAL SELECTION
         material_group = QGroupBox("Material")
@@ -98,6 +101,53 @@ class ViewerControlsPanel(QWidget):
         lighting_group.setLayout(lighting_layout)
         main_layout.addWidget(lighting_group)
 
+        # VIEW OPTIONS
+        options_group = QGroupBox("View Options")
+        options_layout = QVBoxLayout()
+
+        # Wireframe toggle
+        self.wireframe_checkbox = QCheckBox("Wireframe Mode")
+        self.wireframe_checkbox.setToolTip("Toggle wireframe rendering")
+        self.wireframe_checkbox.stateChanged.connect(lambda state: self.wireframe_toggled.emit(state == 2))
+        options_layout.addWidget(self.wireframe_checkbox)
+
+        # Background color selection
+        bg_color_layout = QHBoxLayout()
+        bg_color_layout.addWidget(QLabel("Background:"))
+        self.bg_color_combo = QComboBox()
+        self.bg_color_combo.addItems([
+            "Light Gray",
+            "Dark Gray",
+            "White",
+            "Black",
+            "Navy Blue",
+            "Custom"
+        ])
+        self.bg_color_combo.setToolTip("Select viewer background color")
+        self.bg_color_combo.currentTextChanged.connect(self._on_bg_color_changed)
+        bg_color_layout.addWidget(self.bg_color_combo)
+        options_layout.addLayout(bg_color_layout)
+
+        # Mesh/Drawing color selection
+        mesh_color_layout = QHBoxLayout()
+        mesh_color_layout.addWidget(QLabel("Mesh Color:"))
+        self.mesh_color_combo = QComboBox()
+        self.mesh_color_combo.addItems([
+            "Silver",
+            "White",
+            "Gray",
+            "Gold",
+            "Bronze",
+            "Custom"
+        ])
+        self.mesh_color_combo.setToolTip("Select mesh/drawing color")
+        self.mesh_color_combo.currentTextChanged.connect(self._on_mesh_color_changed)
+        mesh_color_layout.addWidget(self.mesh_color_combo)
+        options_layout.addLayout(mesh_color_layout)
+
+        options_group.setLayout(options_layout)
+        main_layout.addWidget(options_group)
+
         # ACTION BUTTONS
         actions_group = QGroupBox("Actions")
         actions_layout = QHBoxLayout()
@@ -107,9 +157,9 @@ class ViewerControlsPanel(QWidget):
         self.screenshot_button.clicked.connect(self.screenshot_requested.emit)
         actions_layout.addWidget(self.screenshot_button)
 
-        self.reset_button = QPushButton("🔄 Reset Camera")
-        self.reset_button.setToolTip("Reset camera to default isometric view")
-        self.reset_button.clicked.connect(self.reset_camera_requested.emit)
+        self.reset_button = QPushButton("🔄 Reset View")
+        self.reset_button.setToolTip("Reset view to default isometric")
+        self.reset_button.clicked.connect(self.reset_view_requested.emit)
         actions_layout.addWidget(self.reset_button)
 
         actions_group.setLayout(actions_layout)
@@ -118,8 +168,41 @@ class ViewerControlsPanel(QWidget):
         # Add stretch to push everything to the left
         main_layout.addStretch()
 
+    def _on_bg_color_changed(self, color_name: str):
+        """Handle background color selection change."""
+        # Map user-friendly names to actual color values
+        color_map = {
+            "Light Gray": "lightgray",
+            "Dark Gray": "darkgray",
+            "White": "white",
+            "Black": "black",
+            "Navy Blue": "#000080",
+            "Custom": "lightgray"  # Default for now
+        }
+
+        actual_color = color_map.get(color_name, "lightgray")
+        self.background_color_changed.emit(actual_color)
+
+    def _on_mesh_color_changed(self, color_name: str):
+        """Handle mesh color selection change."""
+        # Map user-friendly names to actual color values
+        color_map = {
+            "Silver": "silver",
+            "White": "white",
+            "Gray": "gray",
+            "Gold": "#FFD700",
+            "Bronze": "#CD7F32",
+            "Custom": "silver"  # Default for now
+        }
+
+        actual_color = color_map.get(color_name, "silver")
+        self.mesh_color_changed.emit(actual_color)
+
     def reset_to_defaults(self):
         """Reset all controls to default values."""
         self.material_combo.setCurrentText("Brushed Aluminum")
         self.lighting_combo.setCurrentText("Studio")
-        self.reset_camera_requested.emit()
+        self.wireframe_checkbox.setChecked(True)  # Default to wireframe ON
+        self.bg_color_combo.setCurrentText("Dark Gray")  # Default to dark gray
+        self.mesh_color_combo.setCurrentText("White")  # Default to white wireframe
+        self.reset_view_requested.emit()
