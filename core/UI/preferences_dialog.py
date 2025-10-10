@@ -26,13 +26,16 @@ class PreferencesDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle("Preferences")
         self.setModal(True)
-        self.setFixedSize(500, 500)
+        self.setMinimumSize(600, 500)  # MUCH larger than before
 
         # Store original settings for cancel functionality
         self.original_is_dark = ThemeManager.is_dark_mode()
         self.original_tooltips_enabled = self.get_tooltips_enabled()
         self.original_compliance_enabled = self.get_ibc_compliance_enabled()
         self.original_status_bar_icons_enabled = self.get_status_bar_icons_enabled()
+        # For viewer settings, we need to access parent to get viewer settings
+        self.original_realtime_updates = getattr(parent, 'realtime_enabled', False) if parent else False
+        self.original_show_viewer_startup = getattr(parent, 'viewer_visible', True) if parent else True
 
         self.setup_ui()
         self.load_current_settings()
@@ -47,6 +50,14 @@ class PreferencesDialog(QDialog):
         # Setup appearance tab
         appearance_tab = self.setup_appearance_tab()
         self.tab_widget.addTab(appearance_tab, "Appearance")
+
+        # Setup 3D Viewer tab
+        viewer_tab = self.setup_viewer_tab()
+        self.tab_widget.addTab(viewer_tab, "3D Viewer")
+
+        # Setup other settings tab
+        other_tab = self.setup_other_tab()
+        self.tab_widget.addTab(other_tab, "Other")
 
         layout.addWidget(self.tab_widget)
 
@@ -150,6 +161,60 @@ class PreferencesDialog(QDialog):
         layout.addStretch()  # Push everything to top
 
         return tab
+    
+    def setup_viewer_tab(self):
+        """Setup the 3D viewer preferences tab."""
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setSpacing(15)  # Add spacing between groups
+        layout.setContentsMargins(20, 20, 20, 20)  # Add margins
+
+        # 3D Viewer Settings group
+        viewer_group = QGroupBox("3D Viewer Settings")
+        viewer_layout = QVBoxLayout(viewer_group)
+        viewer_layout.setSpacing(10)
+
+        # Real-time updates checkbox
+        self.realtime_checkbox = QCheckBox("Enable real-time viewer updates")
+        self.realtime_checkbox.setToolTip("Automatically update viewer when parameters change")
+        viewer_layout.addWidget(self.realtime_checkbox)
+
+        # Show viewer on startup checkbox
+        self.show_viewer_checkbox = QCheckBox("Show viewer panel on startup")
+        self.show_viewer_checkbox.setToolTip("Display 3D viewer when application opens")
+        viewer_layout.addWidget(self.show_viewer_checkbox)
+
+        # Placeholder for future settings
+        future_label = QLabel("(More settings to be added later)")
+        future_label.setStyleSheet("color: gray; font-style: italic")
+        viewer_layout.addWidget(future_label)
+
+        layout.addWidget(viewer_group)
+        layout.addStretch()  # Push everything to top
+
+        return tab
+    
+    def setup_other_tab(self):
+        """Setup the other preferences tab."""
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setSpacing(15)  # Add spacing between groups
+        layout.setContentsMargins(20, 20, 20, 20)  # Add margins
+
+        # Other Settings group
+        other_group = QGroupBox("Other Settings")
+        other_layout = QVBoxLayout(other_group)
+        other_layout.setSpacing(10)
+
+        # Placeholder for future settings
+        future_label2 = QLabel("(Future settings go here)")
+        future_label2.setStyleSheet("color: gray; font-style: italic")
+        other_layout.addWidget(future_label2)
+
+        layout.addWidget(other_group)
+        layout.addStretch()  # Push everything to top
+
+        return tab
 
     def on_theme_preview(self, is_dark):
         """Handle theme preview when checkbox is toggled."""
@@ -205,6 +270,19 @@ class PreferencesDialog(QDialog):
         self.isometric_view_checkbox.setChecked(False)  # Force unchecked for non-AutoCAD utility
         self.isometric_view_checkbox.setEnabled(False)  # Keep disabled
         self.isometric_view_checkbox.blockSignals(False)
+        
+        # Load viewer settings
+        if self.parent() and hasattr(self.parent(), 'realtime_enabled'):
+            realtime_enabled = self.parent().realtime_enabled
+            self.realtime_checkbox.blockSignals(True)
+            self.realtime_checkbox.setChecked(realtime_enabled)
+            self.realtime_checkbox.blockSignals(False)
+            
+        if self.parent() and hasattr(self.parent(), 'viewer_visible'):
+            show_viewer_startup = self.parent().viewer_visible
+            self.show_viewer_checkbox.blockSignals(True)
+            self.show_viewer_checkbox.setChecked(show_viewer_startup)
+            self.show_viewer_checkbox.blockSignals(False)
 
     def apply_settings(self):
         """Apply current settings without closing dialog."""
@@ -237,6 +315,34 @@ class PreferencesDialog(QDialog):
         # Keep these settings disabled and unchecked
         self.set_zoom_extents_enabled(False)  # Always disable for non-AutoCAD utility
         self.set_isometric_view_enabled(False)  # Always disable for non-AutoCAD utility
+        
+        # Apply viewer settings
+        # Get parent window to update its settings
+        if self.parent():
+            # Update real-time setting on parent
+            realtime_enabled = self.realtime_checkbox.isChecked()
+            self.parent().realtime_enabled = realtime_enabled
+            
+            # Update viewer visibility on parent
+            show_viewer_on_startup = self.show_viewer_checkbox.isChecked()
+            # Don't change visibility immediately, just update the setting
+            # The actual visibility will be handled by the parent's logic
+            
+            # Update the toggle buttons to reflect the changes
+            self.parent().realtime_toggle_button.setChecked(realtime_enabled)
+            self.parent().realtime_toggle_button.setText(f"⚙ Real-time: {'ON' if realtime_enabled else 'OFF'}")
+            self.parent().update_button.setEnabled(not realtime_enabled)
+            
+            # Update viewer visibility toggle
+            self.parent().viewer_toggle_button.setChecked(show_viewer_on_startup)
+            self.parent().viewer_toggle_button.setText(f"👁 Viewer: {'ON' if show_viewer_on_startup else 'OFF'}")
+            self.parent().main_splitter.widget(1).setVisible(show_viewer_on_startup)
+            
+            # Save the preferences to file
+            if hasattr(self.parent(), 'preferences_manager'):
+                self.parent().preferences_manager.set_preference("viewer.realtime_updates", realtime_enabled)
+                self.parent().preferences_manager.set_preference("viewer.visible", show_viewer_on_startup)
+                self.parent().preferences_manager.save_preferences()
 
         # Update original settings so cancel won't revert these changes
         self.original_is_dark = is_dark

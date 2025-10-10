@@ -1,0 +1,283 @@
+"""
+PyVista Viewer Widget
+Wrapper around pyvistaqt QtInteractor for 3D visualization in Qt applications.
+"""
+
+from typing import List, Optional
+import pyvista as pv
+from pyvistaqt import QtInteractor
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QMenu
+from PySide6.QtCore import Signal, Qt
+
+
+class PyVistaViewerWidget(QWidget):
+    """
+    Qt widget containing a PyVista 3D viewer.
+
+    Provides methods to update geometry, change camera views, apply materials,
+    and export screenshots/models.
+    """
+
+    # Signals
+    screenshot_saved = Signal(str)  # Emits filepath when screenshot saved
+    export_completed = Signal(str)  # Emits filepath when export completed
+
+    def __init__(self, parent=None):
+        """Initialize the PyVista viewer widget."""
+        super().__init__(parent)
+
+        # Create layout
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+
+        # Create PyVista plotter (QtInteractor from pyvistaqt)
+        self.plotter = QtInteractor(self)
+        layout.addWidget(self.plotter.interactor)
+
+        # Configure plotter
+        self.plotter.set_background("lightgray")
+        self.plotter.enable_anti_aliasing()
+
+        # Set default camera view (isometric)
+        self.set_camera_view("isometric")
+
+        # Add default lighting
+        self.set_lighting_preset("studio")
+
+        # Store current actors for updates
+        self.current_actors = []
+
+        # Setup right-click context menu
+        self.setup_context_menu()
+
+        # Show instructional text initially
+        self.show_initial_message()
+
+    def show_initial_message(self):
+        """Display instructional text before first geometry is loaded."""
+        text = "Click 'Update' to generate 3D preview"
+        self.plotter.add_text(text, position='upper_edge', font_size=14, color='black')
+
+    def clear(self):
+        """Clear all geometry from the viewer."""
+        self.plotter.clear()
+        self.current_actors = []
+        self.show_initial_message()
+
+    def update_geometry(self, actors: List[pv.Actor]):
+        """
+        Update the viewer with new geometry.
+
+        Args:
+            actors: List of PyVista actors to display
+        """
+        # Clear existing geometry
+        self.plotter.clear()
+
+        # Add new actors
+        for actor in actors:
+            self.plotter.add_mesh(actor)
+
+        # Reset camera to show all geometry
+        self.plotter.reset_camera()
+
+        # Store actors
+        self.current_actors = actors
+
+        # Render
+        self.plotter.render()
+
+    def set_camera_view(self, view: str):
+        """
+        Set camera to a preset view.
+
+        Args:
+            view: Camera view name ("top", "front", "side", "isometric")
+        """
+        view = view.lower()
+
+        if view == "top":
+            self.plotter.view_xy()
+        elif view == "front":
+            self.plotter.view_xz()
+        elif view == "side":
+            self.plotter.view_yz()
+        elif view == "isometric":
+            self.plotter.view_isometric()
+        else:
+            print(f"Unknown camera view: {view}")
+
+        self.plotter.render()
+
+    def reset_camera(self):
+        """Reset camera to default isometric view."""
+        self.plotter.reset_camera()
+        self.set_camera_view("isometric")
+
+    def set_material(self, material: str):
+        """
+        Apply material properties to all meshes.
+
+        Args:
+            material: Material name ("Brushed Aluminum", "Anodized", "Painted", "Galvanized Steel")
+        """
+        # Material properties (color, metallic, roughness)
+        materials = {
+            "Brushed Aluminum": {"color": "silver", "metallic": 0.8, "roughness": 0.3},
+            "Anodized": {"color": "lightgray", "metallic": 0.6, "roughness": 0.4},
+            "Painted": {"color": "white", "metallic": 0.1, "roughness": 0.6},
+            "Galvanized Steel": {"color": "darkgray", "metallic": 0.7, "roughness": 0.5}
+        }
+
+        if material not in materials:
+            print(f"Unknown material: {material}")
+            return
+
+        props = materials[material]
+
+        # Apply to all actors
+        for actor in self.plotter.renderer.actors.values():
+            actor.prop.color = props["color"]
+            actor.prop.metallic = props["metallic"]
+            actor.prop.roughness = props["roughness"]
+
+        self.plotter.render()
+
+    def set_lighting_preset(self, preset: str):
+        """
+        Apply lighting preset.
+
+        Args:
+            preset: Lighting preset name ("studio", "outdoor", "presentation")
+        """
+        preset = preset.lower()
+
+        # Remove existing lights
+        self.plotter.remove_all_lights()
+
+        if preset == "studio":
+            # Three-point studio lighting
+            light1 = pv.Light(position=(10, 10, 10), intensity=0.8)
+            light2 = pv.Light(position=(-10, -10, 10), intensity=0.4)
+            light3 = pv.Light(position=(0, 10, -10), intensity=0.3)
+            self.plotter.add_light(light1)
+            self.plotter.add_light(light2)
+            self.plotter.add_light(light3)
+
+        elif preset == "outdoor":
+            # Outdoor sunlight simulation
+            light = pv.Light(position=(10, 10, 20), intensity=1.0)
+            self.plotter.add_light(light)
+
+        elif preset == "presentation":
+            # Front-facing presentation lighting
+            light = pv.Light(position=(0, 0, 10), intensity=1.0)
+            self.plotter.add_light(light)
+
+        else:
+            print(f"Unknown lighting preset: {preset}")
+
+        self.plotter.render()
+
+    def save_screenshot(self, filepath: str) -> bool:
+        """
+        Save a screenshot of the current view.
+
+        Args:
+            filepath: Output file path (PNG or JPEG)
+
+        Returns:
+            True if successful, False otherwise
+        """
+        try:
+            self.plotter.screenshot(filepath)
+            self.screenshot_saved.emit(filepath)
+            return True
+        except Exception as e:
+            print(f"Error saving screenshot: {e}")
+            return False
+
+    def export_model(self, filepath: str, format: str = "stl") -> bool:
+        """
+        Export current geometry to 3D model file.
+
+        Args:
+            filepath: Output file path
+            format: Export format ("stl", "obj", "ply")
+
+        Returns:
+            True if successful, False otherwise
+        """
+        try:
+            # NOTE: This is a simplified implementation
+            # In production, you'd export the original CadQuery Assembly
+            # For now, export the current PyVista meshes
+
+            # Combine all meshes
+            combined = pv.MultiBlock()
+            for actor in self.current_actors:
+                combined.append(actor)
+
+            # Export based on format
+            format = format.lower()
+            if format == "stl":
+                combined.save(filepath)
+            elif format == "obj":
+                combined.save(filepath)
+            elif format == "ply":
+                combined.save(filepath)
+            else:
+                print(f"Unknown export format: {format}")
+                return False
+
+            self.export_completed.emit(filepath)
+            return True
+
+        except Exception as e:
+            print(f"Error exporting model: {e}")
+            return False
+
+    def setup_context_menu(self):
+        """Setup right-click context menu in viewer."""
+
+        # Override the interactor's context menu
+        self.plotter.interactor.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.plotter.interactor.customContextMenuRequested.connect(self.show_context_menu)
+
+    def show_context_menu(self, position):
+        """
+        Show context menu at cursor position.
+
+        Args:
+            position: Cursor position
+        """
+        menu = QMenu(self)
+
+        # Screenshot action
+        screenshot_action = menu.addAction("📷 Screenshot")
+        screenshot_action.triggered.connect(self.request_screenshot)
+
+        # Reset camera action
+        reset_action = menu.addAction("🔄 Reset Camera")
+        reset_action.triggered.connect(self.reset_camera)
+
+        menu.addSeparator()
+
+        # Camera view submenu
+        camera_menu = menu.addMenu("Camera View")
+        camera_menu.addAction("Top").triggered.connect(lambda: self.set_camera_view("top"))
+        camera_menu.addAction("Front").triggered.connect(lambda: self.set_camera_view("front"))
+        camera_menu.addAction("Side").triggered.connect(lambda: self.set_camera_view("side"))
+        camera_menu.addAction("Isometric").triggered.connect(lambda: self.set_camera_view("isometric"))
+
+        # Show menu at cursor
+        menu.exec_(self.plotter.interactor.mapToGlobal(position))
+
+    def request_screenshot(self):
+        """Request screenshot (will be handled by parent with file dialog)."""
+        # Emit signal for parent to handle file dialog
+        # For now, save to default location
+        from datetime import datetime
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        filepath = f"spiral_stair_preview_{timestamp}.png"
+        self.save_screenshot(filepath)

@@ -1,8 +1,8 @@
 import sys
 import os
 import logging
-from PySide6.QtWidgets import QApplication, QMainWindow, QTabWidget, QWidget, QVBoxLayout, QMenuBar, QMenu, QLabel, QMessageBox, QDialog
-from PySide6.QtCore import QCoreApplication
+from PySide6.QtWidgets import QApplication, QMainWindow, QTabWidget, QWidget, QVBoxLayout, QHBoxLayout, QMenuBar, QMenu, QLabel, QMessageBox, QDialog, QSplitter, QPushButton, QSizePolicy
+from PySide6.QtCore import QCoreApplication, Signal, QTimer
 from PySide6.QtGui import QFont, QPixmap, QIcon, Qt
 from pathlib import Path
 
@@ -22,6 +22,12 @@ from .preferences_dialog import PreferencesDialog
 
 # Import Status Bar Manager
 from .status_bar_manager import StatusBarManager
+
+# Import viewer components
+from .pyvista_viewer_widget import PyVistaViewerWidget
+from .viewer_controls_panel import ViewerControlsPanel
+from core.user_preferences_manager import UserPreferencesManager
+from core.preview_orchestrator import PreviewOrchestrator
 
 # Conditionally import handrail_tab
 try:
@@ -93,11 +99,18 @@ class SpiralStairUI(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Mullet's Aluminum Products, INC  -  Spiral Stair Spec Calculator v1.0.6b")
-        self.setFixedSize(1000, 700)  # Fixed size matching Tkinter geometry
+        self.setMinimumSize(1200, 800)  # Changed to allow resizing
         
         # Create a single orchestrator instance to be reused
         from core.orchestrator import MasterStairOrchestrator
         self.orchestrator = MasterStairOrchestrator()
+        
+        # Create viewer orchestrator for 3D visualization
+        self.viewer_orchestrator = PreviewOrchestrator()
+        
+        # Create visualizer interface for 3D rendering
+        from core.visualizer_interface import VisualizerInterface
+        self.visualizer_interface = VisualizerInterface()
 
         # Tab components
         self.basic_tab = None
@@ -109,37 +122,568 @@ class SpiralStairUI(QMainWindow):
         # Status bar manager
         self.status_bar_manager = None
         
+        # Viewer components
+        self.preferences_manager = UserPreferencesManager()
+        self.realtime_enabled = False
+        self.viewer_visible = True
+        self.update_button = None
+        self.viewer_toggle_button = None
+        self.realtime_toggle_button = None
+        self.status_label = None
+        self.main_splitter = None
+        self.viewer_widget = None
+        self.viewer_controls = None
+        
         self.setup_ui()
         self.connect_tab_signals()
+        self.connect_viewer_signals()
+        
+        # Load user preferences and apply
+        self.load_preferences()
         
         # Apply the saved theme after UI is initialized
         is_dark = ThemeManager.is_dark_mode()
         self.on_theme_changed(is_dark)
+        
+        # Generate initial default preview if viewer is visible
+        if self.viewer_visible:
+            # Use a QTimer to delay the default preview generation until UI is fully loaded
+            QTimer.singleShot(100, self.generate_default_preview)
+    
+    def create_existing_ui_panel(self):
+        """Create the existing UI panel with tabs."""
+        # Create widget for the left panel containing existing UI
+        left_panel = QWidget()
+        left_layout = QVBoxLayout(left_panel)
+        left_layout.setContentsMargins(0, 0, 0, 0)  # Remove extra margins
+        
+        # Tab widget
+        self.tabs = QTabWidget()
+        # Allow the tab widget to expand both horizontally and vertically
+        self.tabs.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        # Tab styling is handled by ThemeManager - no hardcoded styles
+        left_layout.addWidget(self.tabs, 1)  # Expand to fill remaining space
+        self.setup_tab_components()
+        
+        return left_panel
+
+    def create_bottom_bar(self) -> QWidget:
+        """Create the bottom bar with Update button, toggles, and status."""
+
+        bottom_bar = QWidget()
+        bottom_layout = QHBoxLayout(bottom_bar)
+        bottom_layout.setContentsMargins(5, 5, 5, 5)
+
+        # Create a container for the centered buttons
+        buttons_container = QWidget()
+        buttons_layout = QHBoxLayout(buttons_container)
+        buttons_layout.setContentsMargins(0, 0, 0, 0)  # No extra margins around the button container
+        
+        # Update button (triggers manual preview generation)
+        self.update_button = QPushButton("Update")
+        self.update_button.setToolTip("Generate 3D preview with current parameters")
+        self.update_button.clicked.connect(self.on_update_button_clicked)
+        buttons_layout.addWidget(self.update_button)
+
+        # Add small spacing between buttons
+        buttons_layout.addSpacing(10)
+
+        # Viewer visibility toggle
+        self.viewer_toggle_button = QPushButton("Viewer: ON")
+        self.viewer_toggle_button.setCheckable(True)
+        self.viewer_toggle_button.setChecked(True)
+        self.viewer_toggle_button.setToolTip("Show/hide 3D viewer panel")
+        self.viewer_toggle_button.clicked.connect(self.on_viewer_toggle_clicked)
+        buttons_layout.addWidget(self.viewer_toggle_button)
+
+        # Add small spacing between buttons
+        buttons_layout.addSpacing(10)
+
+        # Real-time update toggle
+        self.realtime_toggle_button = QPushButton("Real-time: OFF")
+        self.realtime_toggle_button.setCheckable(True)
+        self.realtime_toggle_button.setChecked(False)
+        self.realtime_toggle_button.setToolTip("Enable/disable automatic viewer updates")
+        self.realtime_toggle_button.clicked.connect(self.on_realtime_toggle_clicked)
+        buttons_layout.addWidget(self.realtime_toggle_button)
+
+        # Add stretch to push the buttons container to the center
+        bottom_layout.addStretch()
+        bottom_layout.addWidget(buttons_container)
+        bottom_layout.addStretch()
+
+        # Status label - pushed to the far right
+        bottom_layout.addStretch()  # This pushes the status label to the right edge
+        self.status_label = QLabel("Ready")
+        bottom_layout.addWidget(self.status_label)
+
+        return bottom_bar
+    
+    def generate_default_preview(self):
+        """Generate a default preview when the application starts."""
+        try:
+            # Create a default configuration with basic parameters
+            default_config = {
+                "basic_parameters": {
+                    "center_pole_diameter": 6.0,
+                    "center_pole_extension": 0.0,
+                    "overall_height": 144.0,
+                    "outside_diameter": 72.0,
+                    "total_rotation": 450.0,
+                    "direction": "clockwise",
+                    "is_clockwise": True,
+                    "mid_landing_enabled": False,
+                    "mid_landing_tread_index": -1,
+                    "mid_landing_position": 8
+                },
+                "component_settings": {
+                    "center_pole_enabled": True,
+                    "treads_enabled": True,
+                    "landings_enabled": True,
+                    "mid_landing_enabled": False
+                },
+                "mid_landing_position": 8,
+                "vertical_picket_configuration": {"enabled": False},
+                "horizontal_picket_configuration": {"enabled": False},
+                "handrail_configuration": {"enabled": False}
+            }
+            
+            # Add any additional modules that might be expected
+            default_config["post_configuration"] = {"enabled": False}
+            
+            # Generate geometry using orchestrator
+            assembly = self.viewer_orchestrator.generate_complete_stair(default_config)
+            mesh = self.visualizer_interface.cadquery_to_pyvista(assembly)
+            
+            # Apply materials
+            material_mapping = self.visualizer_interface._get_default_material_mapping()
+            mesh = self.visualizer_interface.apply_materials(mesh, material_mapping)
+            
+            # Create actors list for the viewer
+            actors = [mesh]
+            
+            # Update viewer
+            self.viewer_widget.update_geometry(actors)
+            
+            # Update status
+            self.status_label.setText("Default preview loaded")
+            
+        except Exception as e:
+            import traceback
+            error_msg = f"Error generating default preview: {str(e)}\nTraceback: {traceback.format_exc()}"
+            self.status_label.setText(f"Error: {str(e)}")
+            self.logger.error(error_msg)
+    
+    def connect_viewer_signals(self):
+        """Connect signals from viewer controls and config changes."""
+
+        # Viewer controls signals
+        self.viewer_controls.camera_changed.connect(self.on_camera_changed)
+        self.viewer_controls.material_changed.connect(self.on_material_changed)
+        self.viewer_controls.lighting_changed.connect(self.on_lighting_changed)
+        self.viewer_controls.screenshot_requested.connect(self.on_screenshot_requested)
+        self.viewer_controls.reset_camera_requested.connect(self.on_reset_camera_requested)
+
+        # Config change signal (if real-time mode enabled)
+        # Assuming you have a config manager that emits a signal when config changes
+        # self.config_manager.config_changed.connect(self.on_config_changed)
+    
+    def on_update_button_clicked(self):
+        """Handle Update button click - generate and display preview."""
+
+        try:
+            # Update status
+            self.status_label.setText("Generating preview...")
+            QApplication.processEvents()  # Force UI update
+
+            # Get current configuration from all tabs
+            config = self.get_full_configuration()
+
+            # Add any missing parameters that the viewer orchestrator expects
+            # Ensure basic parameters are in the right format
+            if 'basic_parameters' not in config:
+                config['basic_parameters'] = {}
+                
+            # Make sure required parameters are present with reasonable defaults
+            basic_params = config.get('basic_parameters', {})
+            if 'total_rotation' not in basic_params:
+                basic_params['total_rotation'] = 450.0
+            if 'overall_height' not in basic_params:
+                basic_params['overall_height'] = 144.0
+            if 'outside_diameter' not in basic_params:
+                basic_params['outside_diameter'] = 72.0
+            if 'center_pole_diameter' not in basic_params:
+                basic_params['center_pole_diameter'] = 6.0
+            if 'is_clockwise' not in basic_params:
+                basic_params['is_clockwise'] = True
+            config['basic_parameters'] = basic_params
+
+            # Generate geometry using orchestrator
+            assembly = self.viewer_orchestrator.generate_complete_stair(config)
+            mesh = self.visualizer_interface.cadquery_to_pyvista(assembly)
+            
+            # For now, just use a basic material mapping
+            material_mapping = self.visualizer_interface._get_default_material_mapping()
+            mesh = self.visualizer_interface.apply_materials(mesh, material_mapping)
+            
+            # Create actors list for the viewer
+            actors = [mesh]
+            
+            # Update viewer
+            self.viewer_widget.update_geometry(actors)
+
+            # Update status
+            self.status_label.setText("Preview updated")
+
+        except Exception as e:
+            import traceback
+            error_msg = f"Error: {str(e)}\nTraceback: {traceback.format_exc()}"
+            self.status_label.setText(f"Error: {str(e)}")
+            # Show error dialog
+            QMessageBox.critical(self, "Preview Generation Error",
+                               f"Failed to generate preview:\n{str(e)}")
+    
+    def on_viewer_toggle_clicked(self, checked: bool):
+        """Handle viewer visibility toggle."""
+
+        self.viewer_visible = checked
+
+        if checked:
+            # Show viewer
+            self.viewer_toggle_button.setText("Viewer: ON")
+            self.main_splitter.widget(1).setVisible(True)
+            # Restore last splitter position
+            # self.restore_splitter_position()
+        else:
+            # Hide viewer
+            self.viewer_toggle_button.setText("Viewer: OFF")
+            self.main_splitter.widget(1).setVisible(False)
+
+        # Save preference
+        self.preferences_manager.set_preference("viewer.visible", checked)
+        self.preferences_manager.save_preferences()
+    
+    def on_realtime_toggle_clicked(self, checked: bool):
+        """Handle real-time update mode toggle."""
+
+        self.realtime_enabled = checked
+
+        if checked:
+            # Enable real-time mode
+            self.realtime_toggle_button.setText("Real-time: ON")
+            self.update_button.setEnabled(False)  # Disable manual update button
+            # Connect config change signal to auto-update
+            # self.config_manager.config_changed.connect(self.on_config_changed_realtime)
+        else:
+            # Disable real-time mode
+            self.realtime_toggle_button.setText("Real-time: OFF")
+            self.update_button.setEnabled(True)  # Enable manual update button
+            # Disconnect config change signal
+            # try:
+            #     self.config_manager.config_changed.disconnect(self.on_config_changed_realtime)
+            # except:
+            #     pass
+
+        # Save preference
+        self.preferences_manager.set_preference("viewer.realtime_updates", checked)
+        self.preferences_manager.save_preferences()
+
+        # Update preferences dialog if open
+        # (Signal to preferences dialog to update checkbox)
+    
+    def on_config_changed_realtime(self):
+        """Handle config changes in real-time mode - auto-update viewer."""
+
+        if self.realtime_enabled:
+            # Use a QTimer to debounce rapid changes (wait 500ms after last change)
+            if hasattr(self, '_realtime_timer'):
+                self._realtime_timer.stop()
+            else:
+                self._realtime_timer = QTimer()
+                self._realtime_timer.setSingleShot(True)
+                self._realtime_timer.timeout.connect(self.on_update_button_clicked)
+
+            self._realtime_timer.start(500)  # 500ms debounce
+    
+    def load_preferences(self):
+        """Load user preferences and apply to UI."""
+
+        prefs = self.preferences_manager.load_preferences()
+
+        # Window geometry
+        if "window" in prefs:
+            w = prefs["window"]
+            if "width" in w and "height" in w:
+                self.resize(w["width"], w["height"])
+            if "x" in w and "y" in w:
+                self.move(w["x"], w["y"])
+            if w.get("maximized", False):
+                self.showMaximized()
+
+        # Splitter position
+        if "splitter" in prefs:
+            s = prefs["splitter"]
+            if "ui_panel_width" in s and "viewer_panel_width" in s:
+                self.main_splitter.setSizes([s["ui_panel_width"], s["viewer_panel_width"]])
+
+        # Viewer visibility
+        if "viewer" in prefs:
+            v = prefs["viewer"]
+            visible = v.get("visible", True)
+            self.viewer_visible = visible
+            self.viewer_toggle_button.setChecked(visible)
+            self.main_splitter.widget(1).setVisible(visible)
+            if visible:
+                self.viewer_toggle_button.setText("👁 Viewer: ON")
+            else:
+                self.viewer_toggle_button.setText("👁 Viewer: OFF")
+
+            # Real-time mode
+            realtime = v.get("realtime_updates", False)
+            self.realtime_enabled = realtime
+            self.realtime_toggle_button.setChecked(realtime)
+            if realtime:
+                self.realtime_toggle_button.setText("⚙ Real-time: ON")
+                self.update_button.setEnabled(False)
+            else:
+                self.realtime_toggle_button.setText("⚙ Real-time: OFF")
+                self.update_button.setEnabled(True)
+    
+    def save_preferences(self):
+        """Save current UI state to preferences."""
+
+        # Window geometry
+        self.preferences_manager.set_preference("window.width", self.width())
+        self.preferences_manager.set_preference("window.height", self.height())
+        self.preferences_manager.set_preference("window.x", self.x())
+        self.preferences_manager.set_preference("window.y", self.y())
+        self.preferences_manager.set_preference("window.maximized", self.isMaximized())
+
+        # Splitter position
+        sizes = self.main_splitter.sizes()
+        if len(sizes) == 2:
+            self.preferences_manager.set_preference("splitter.ui_panel_width", sizes[0])
+            self.preferences_manager.set_preference("splitter.viewer_panel_width", sizes[1])
+
+        # Viewer settings
+        self.preferences_manager.set_preference("viewer.visible", self.viewer_visible)
+        self.preferences_manager.set_preference("viewer.realtime_updates", self.realtime_enabled)
+
+        # Write to file
+        self.preferences_manager.save_preferences()
+    
+    def closeEvent(self, event):
+        """Handle application close - save preferences."""
+
+        self.save_preferences()
+        event.accept()
+    
+    def on_reset_all_defaults(self):
+        """
+        Handle reset all defaults request from Basic Parameters tab.
+        This resets the entire application to a fresh state - parameters, UI state,
+        logs, progress bars, and all generation artifacts.
+        """
+        # Log reset operation
+        if self.advanced_tab:
+            self.advanced_tab.add_system_log("Reset all defaults requested - resetting to fresh application state", "PARAMETER")
+
+        print("Resetting all defaults to fresh application state...")
+
+        # Reset all parameter tabs to their default values
+        if self.basic_tab:
+            self.basic_tab.reset_to_defaults()
+
+        if self.pickets_tab:
+            self.pickets_tab.reset_to_defaults()
+
+        if self.handrail_tab:
+            self.handrail_tab.reset_to_defaults()
+
+        if self.advanced_tab:
+            self.advanced_tab.reset_to_defaults()
+
+        # Reset Generate tab UI state (progress bar, logs, specifications)
+        if self.generate_tab:
+            self.generate_tab.reset_to_defaults()
+
+        # Clear Advanced Settings logs for a truly fresh start
+        if self.advanced_tab:
+            self.advanced_tab.clear_details()
+
+        # Clear viewer
+        self.viewer_widget.clear()
+
+        # Reset viewer settings to defaults
+        self.viewer_controls.reset_to_defaults()
+        
+        # Update status to indicate viewer is cleared
+        self.status_label.setText("Viewer cleared - ready for new design")
+
+        # Log completion of reset
+        if self.advanced_tab:
+            self.advanced_tab.add_system_log("Application reset to fresh state - all defaults restored", "PARAMETER")
+
+        print("Application reset to fresh state successfully")
+    
+    def on_camera_changed(self, camera_view):
+        """Handle camera view change from viewer controls."""
+        self.viewer_widget.set_camera_view(camera_view)
+    
+    def on_material_changed(self, material):
+        """Handle material change from viewer controls."""
+        self.viewer_widget.set_material(material)
+    
+    def on_lighting_changed(self, lighting_preset):
+        """Handle lighting preset change from viewer controls."""
+        self.viewer_widget.set_lighting_preset(lighting_preset)
+    
+    def on_screenshot_requested(self):
+        """Handle screenshot request from viewer controls."""
+        from PySide6.QtWidgets import QFileDialog
+        from datetime import datetime
+        
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        filepath, _ = QFileDialog.getSaveFileName(
+            self, 
+            "Save Screenshot", 
+            f"spiral_stair_preview_{timestamp}.png",
+            "PNG Images (*.png);;JPEG Images (*.jpg *.jpeg)"
+        )
+        
+        if filepath:
+            self.viewer_widget.save_screenshot(filepath)
+    
+    def on_reset_camera_requested(self):
+        """Handle reset camera request from viewer controls."""
+        self.viewer_widget.reset_camera()
+    
+    def on_export_screenshot(self):
+        """Handle export screenshot menu action."""
+        from PySide6.QtWidgets import QFileDialog
+        from datetime import datetime
+        
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        filepath, _ = QFileDialog.getSaveFileName(
+            self, 
+            "Export Screenshot", 
+            f"spiral_stair_preview_{timestamp}.png",
+            "PNG Images (*.png);;JPEG Images (*.jpg *.jpeg)"
+        )
+        
+        if filepath:
+            success = self.viewer_widget.save_screenshot(filepath)
+            if success:
+                self.status_label.setText(f"Screenshot saved: {filepath}")
+            else:
+                self.status_label.setText("Screenshot failed")
+                QMessageBox.critical(self, "Export Error", f"Failed to save screenshot:\n{filepath}")
+    
+    def on_export_3d_model(self, format_type):
+        """Handle export 3D model menu action."""
+        from PySide6.QtWidgets import QFileDialog
+        from datetime import datetime
+        
+        # Get the current configuration
+        config = self.get_full_configuration()
+        
+        # Generate assembly
+        try:
+            assembly = self.viewer_orchestrator.generate_complete_stair(config)
+        except Exception as e:
+            QMessageBox.critical(self, "Export Error", f"Failed to generate model for export:\n{str(e)}")
+            return
+        
+        # Create file dialog with appropriate filter
+        format_filters = {
+            "stl": "STL Files (*.stl)",
+            "obj": "OBJ Files (*.obj)",
+            "ply": "PLY Files (*.ply)"
+        }
+        
+        default_filter = format_filters.get(format_type, "STL Files (*.stl)")
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        
+        filepath, _ = QFileDialog.getSaveFileName(
+            self,
+            f"Export 3D Model ({format_type.upper()})",
+            f"spiral_stair_model_{timestamp}.{format_type}",
+            f"{format_filters[format_type]};;All Files (*)"
+        )
+        
+        if filepath:
+            try:
+                # Use cadquery to export
+                import cadquery as cq
+                cq.exporters.export(assembly, filepath)
+                
+                self.status_label.setText(f"3D model exported: {filepath}")
+                QMessageBox.information(self, "Export Success", f"3D model exported successfully:\n{filepath}")
+            except Exception as e:
+                self.status_label.setText("3D export failed")
+                QMessageBox.critical(self, "Export Error", f"Failed to export 3D model:\n{str(e)}")
     
     def setup_ui(self):
-        """Setup the main UI structure."""
+        """Setup the main UI structure with QSplitter."""
         # Central widget and main layout
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
         main_layout = QVBoxLayout(central_widget)
         main_layout.setContentsMargins(15, 0, 15, 2)  # Add minimal bottom margin for status bar
+        
+        # Add spacing above logo (0.125" = 12px at 96 DPI)
+        main_layout.addSpacing(12)
+        
         # Logo - positioned tight to menu bar
         self.logo_label = QLabel()
         self.update_logo()  # Set initial logo based on current theme
         self.logo_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         main_layout.addWidget(self.logo_label)
 
-        # Add small breathing room below logo (approximately 1-2mm or 0.0625")
-        main_layout.addSpacing(5)
+        # Add spacing below logo (0.125" = 12px at 96 DPI)
+        main_layout.addSpacing(12)
 
-        # Tab widget
-        self.tabs = QTabWidget()
-        # Tab styling is handled by ThemeManager - no hardcoded styles
-        main_layout.addWidget(self.tabs, 1)  # Expand to fill remaining space
-        self.setup_tab_components()
+        # Create horizontal splitter
+        self.main_splitter = QSplitter(Qt.Horizontal)
+
+        # LEFT PANEL: Existing UI (all current tabs, inputs, IBC box)
+        left_panel = self.create_existing_ui_panel()  # Your existing UI creation code
+        self.main_splitter.addWidget(left_panel)
+
+        # RIGHT PANEL: New 3D viewer area
+        right_panel = QWidget()
+        right_layout = QVBoxLayout(right_panel)
+        right_layout.setContentsMargins(5, 5, 5, 5)
+
+        # Viewer controls panel (camera, material, lighting buttons)
+        self.viewer_controls = ViewerControlsPanel()
+        right_layout.addWidget(self.viewer_controls)
+
+        # PyVista viewer widget
+        self.viewer_widget = PyVistaViewerWidget()
+        right_layout.addWidget(self.viewer_widget)
+
+        self.main_splitter.addWidget(right_panel)
+
+        # Set splitter sizes (60/40 ratio initially)
+        # Example: if window is 1400px wide, left=560px, right=840px
+        self.main_splitter.setSizes([560, 840])
+
+        # Set minimum sizes
+        left_panel.setMinimumWidth(560)  # Current static UI width
+        left_panel.setMinimumHeight(600)  # Minimum height to prevent smashed layout
+        right_panel.setMinimumWidth(400)  # Minimum viewer width
+        right_panel.setMinimumHeight(600)  # Minimum viewer height
+
+        # Add splitter to main layout with stretch to allow expansion
+        main_layout.addWidget(self.main_splitter, 1)  # Give it stretch factor
 
         # Menu bar
         self.setup_menu()
+        
+        # BOTTOM BAR: Update button, toggles, status
+        bottom_bar = self.create_bottom_bar()
+        main_layout.addWidget(bottom_bar, 0)  # Don't expand this widget
         
         # Status bar
         self.setup_status_bar()
@@ -406,6 +950,29 @@ class SpiralStairUI(QMainWindow):
         self.import_csv_action = file_menu.addAction("Import from CSV...")
         self.import_csv_action.setToolTip("Import parameters from CSV file")
         self.import_csv_action.triggered.connect(self.on_import_csv)
+
+        file_menu.addSeparator()
+
+        # Export submenu for 3D content
+        export_submenu = file_menu.addMenu("Export")
+        
+        screenshot_action = export_submenu.addAction("Export Screenshot...")
+        screenshot_action.setToolTip("Export current viewer screenshot (PNG/JPEG)")
+        screenshot_action.triggered.connect(self.on_export_screenshot)
+        
+        export_submenu.addSeparator()
+        
+        export_stl_action = export_submenu.addAction("Export 3D Model (STL)...")
+        export_stl_action.setToolTip("Export current stair model as STL file")
+        export_stl_action.triggered.connect(lambda: self.on_export_3d_model("stl"))
+        
+        export_obj_action = export_submenu.addAction("Export 3D Model (OBJ)...")
+        export_obj_action.setToolTip("Export current stair model as OBJ file")
+        export_obj_action.triggered.connect(lambda: self.on_export_3d_model("obj"))
+        
+        export_ply_action = export_submenu.addAction("Export 3D Model (PLY)...")
+        export_ply_action.setToolTip("Export current stair model as PLY file")
+        export_ply_action.triggered.connect(lambda: self.on_export_3d_model("ply"))
 
         file_menu.addSeparator()
 

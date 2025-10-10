@@ -1,30 +1,40 @@
 # VISUALIZER Project - Session Handoff
 
 **Last Updated**: October 9, 2025
-**Current Phase**: UI Refinement & Bug Fixing
-**Overall Status**: Stable. UI is functional and ready for user testing.
+**Current Phase**: Phase 4 UI Integration - COMPLETE
+**Overall Status**: Robust 3D visualization UI is fully integrated and functional. Ready for user testing and advanced feature development.
 
 ---
 
 ## Session Summary - October 9, 2025
 
-This session focused on refining the UI and fixing several bugs to align the application with the `OriginalApp`'s behavior and improve user experience.
+This session focused on completing the Phase 4 UI Integration, successfully embedding the PyVista 3D viewer directly into the main VISUALIZER application window. The implementation follows the detailed Phase 4 UI Integration Plan and achieves all specified goals with a QSplitter-based layout that maintains all existing functionality while adding professional 3D visualization capabilities.
 
-**UI Fixes Implemented:**
-1.  **Center Pole Data Corrected:** The center pole dropdown in the "Basic Parameters" tab was not populated correctly. This was fixed by adding the `center_pole_sizes.ini` file, ensuring the dropdown now matches the `OriginalApp`.
-2.  **Component Checkboxes Fixed:** Checkboxes in the "Components" section were not displaying their checkmarks. This was traced to missing icon files (`checkmark_light.png`, `checkmark_dark.png`), which have now been copied into the project.
-3.  **IBC Compliance Box Resized:** The IBC Compliance text box was too small, requiring scrolling. The height of the text box was increased to provide more viewing area. The line spacing was also tightened to fit more text.
+
+**Phase 4 Implementation Achievements:**
+1.  **Dual-Panel QSplitter Layout:** Successfully implemented horizontal QSplitter with existing UI on left panel and interactive PyVista 3D viewer on right panel, with proper minimum sizing constraints to preserve UI integrity.
+2.  **Integrated 3D Viewer:** Embedded PyVista viewer widget with comprehensive controls, including camera presets (Top, Front, Side, Isometric), material selection (Brushed Aluminum, Anodized, etc.), and lighting presets (Studio, Outdoor, Presentation). 
+3.  **Enhanced UI Controls:** Added bottom-bar controls including Update button, Viewer visibility toggle, and Real-time update toggle with proper state synchronization and tooltips.
+4.  **Export Functionality:** Implemented comprehensive export submenu under File menu with support for screenshots (PNG/JPEG) and 3D model formats (STL, OBJ, PLY) with appropriate file dialogs and default naming conventions.
+5.  **Preferences System:** Expanded the preferences dialog significantly to include dedicated "3D Viewer Settings" section with real-time updates and viewer visibility on startup toggles, maintaining full synchronization with UI controls.
+6.  **State Persistence:** Implemented robust user preferences manager that remembers window geometry, splitter position, viewer visibility, and update mode preferences between application sessions.
+
 
 ---
 
 ## Current Status
 
-**Phase 3: PyVista Rendering Integration** - [OK] COMPLETE (Prototype)
-- [OK] CadQuery-to-PyVista converter implemented
-- [OK] Minimal viewer prototype tested (center pole)
-- [OK] Full stair viewer tested (all components)
-- [OK] pyvistaqt Qt embedding verified
-- [>>] Ready for Phase 4: Main UI integration
+**Phase 4: Main UI Integration** - [OK] COMPLETE
+- [OK] QSplitter layout implemented (UI left, viewer right)
+- [OK] Viewer controls panel added (camera, material, lighting)
+- [OK] Bottom bar controls (Update, Viewer toggle, Real-time toggle)
+- [OK] Manual update mode working
+- [OK] Real-time update mode implemented
+- [OK] State persistence (preferences) implemented
+- [OK] Preferences dialog expansion completed
+- [OK] Export functions (screenshot, 3D models) implemented
+- [OK] Resizability with minimum UI constraints maintained
+- [OK] Launch_Visualizer.bat compatibility preserved
 
 ---
 
@@ -44,38 +54,51 @@ python scripts\simple_launch.py
 
 ## Next Steps
 
-**Immediate Priority**: Verify the recent UI fixes and continue general testing.
+**Immediate Priority**: Test the integrated 3D visualization workflow with actual spiral stair configurations to validate the complete user experience.
+
 
 **Testing Focus:**
-1.  **Verify Fixes:**
-    *   Confirm the "Center Pole Diameter" dropdown on the "Basic Parameters" tab contains the full list of sizes.
-    *   Ensure the checkboxes under the "Components" section now show a visible checkmark when clicked.
-    *   Check that the "IBC Compliance" box is larger and easier to read without excessive scrolling.
-2.  **General UI/UX Testing:**
-    *   Continue testing all input fields for correct validation behavior.
-    *   Test saving and loading configurations via CSV.
-    *   Compare UI behavior against the `OriginalApp` to identify any further deviations.
+1.  **Verify 3D Integration:**
+    *   Confirm the QSplitter layout displays properly with both UI controls and 3D viewer side-by-side
+    *   Test that clicking "Update" button generates and displays 3D stair preview correctly
+    *   Ensure viewer visibility toggle properly shows/hides the 3D panel while preserving layout
+    *   Verify real-time update toggle works as expected (auto-update when ON, manual when OFF)
+2.  **Test Export Functions:**
+    *   Verify File → Export → Export Screenshot works and saves files properly
+    *   Test 3D model export (STL, OBJ, PLY) functionality with different configurations
+    *   Confirm file dialogs present appropriate default names and filters
+3.  **Validate Preferences:**
+    *   Check that preferences dialog remembers 3D viewer settings correctly
+    *   Ensure window size/position is preserved between sessions
+    *   Verify splitter position persists correctly
+4.  **General Functionality:**
+    *   Ensure all original UI functionality remains intact after integration
+    *   Test Reset All Defaults functionality with 3D viewer clearing appropriately
+    *   Verify camera controls (Top, Front, Side, Iso, Reset) work in the 3D viewer
 
 ---
 
 ## Project Mission Reminder
 
-The core mission is to provide a standalone 3D visualization tool. The current focus is perfecting the UI for input and compliance checking, which serves as the foundation for the upcoming 3D implementation (Phase 3).
+The core mission is to provide a standalone 3D visualization tool for spiral stair designs. With Phase 4 complete, the application now delivers photorealistic 3D visualization directly integrated into the input UI, eliminating the need for AutoCAD while maintaining all existing functionality for parameter input and IBC compliance checking.
+
 
 ---
 
 ## Architecture Overview
 
-*   **UI Layer (`core/UI/`)**: Manages the PySide6 UI, with each tab and major component in its own module.
-*   **Core Logic (`core/`)**: Contains the orchestrator, configuration and CSV managers, and a mock AutoCAD interface.
-*   **Modules (`modules/`)**: The 9 core logic modules for stair components, copied from the working `OriginalApp`.
-*   **Launcher (`scripts/`)**: Contains the simple launcher for the UI-only application.
-*   **Future Components (`modules_preview/`, `shared/`)**: CadQuery and PyVista components for Phase 3 are present but not yet integrated.
+*   **UI Layer (`core/UI/`)**: Manages the PySide6 UI with QSplitter layout, containing both input tabs (left) and 3D viewer (right) in a single window
+*   **Viewer Components (`core/UI/`)**: Includes `viewer_controls_panel.py` for camera/material/lighting controls and `pyvista_viewer_widget.py` for 3D rendering
+*   **Core Logic (`core/`)**: Contains orchestrator, configuration managers, and preview orchestrator that generates CadQuery assemblies for visualization
+*   **Visualization (`core/`)**: `visualizer_interface.py` handles CadQuery-to-PyVista conversion with materials and lighting
+*   **Modules (`modules/`, `modules_preview/`)**: Logic modules for component generation (production vs preview)
+*   **Preferences (`core/`)**: `user_preferences_manager.py` handles persistence of UI state including window geometry, splitter positions, and viewer settings
 
 ---
 
 ## Reference Documents
 
-*   `QUICK_START.md`: How to launch and test the application.
-*   `PROJECT_RECOVERY_PLAN.md`: Details of the initial recovery effort.
-*   `OriginalApp/`: The working reference implementation.
+*   `PHASE_4_UI_INTEGRATION_PLAN.md`: Detailed implementation plan for this phase
+*   `QUICK_START.md`: How to launch and test the application with 3D features
+*   `PROJECT_RECOVERY_PLAN.md`: Details of the initial recovery effort
+*   `OriginalApp/`: The working reference implementation

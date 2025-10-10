@@ -44,6 +44,8 @@ The project includes specialized agents located in `.claude/agents/` that provid
 
 **🔧 Development & Programming:**
 - **autocad-specialist** - AutoCAD APIs, .NET, AutoLISP, Python automation, MCP server implementation
+- **multi-expert** - CadQuery for parametric 3D modeling, integrated with PyVista for visualization, PyVistaQT for interactive Qt-based rendering, and PySide6 for building GUIs. Specialized in porting Python/AutoCAD plugins to standalone CadQuery systems
+- **super-expert** - Advanced CadQuery subagent for complex parametric modeling operations, mesh handling and 3D plots, PyVistaQT for non-blocking interactive views, and PySide6 for Qt6-based GUIs
 - **python-pro** - Advanced Python features, async/await, performance optimization, design patterns  
 - **pyside6-expert** - Cross-platform GUIs, Tkinter-to-PySide6 migration, AutoCAD COM integration
 - **tkinter-expert** - GUI development, widget management, AutoCAD COM integration
@@ -62,6 +64,7 @@ The project includes specialized agents located in `.claude/agents/` that provid
 
 ### When to Use Specialized Agents:
 - Use **domain specialists** for tasks requiring specific expertise (e.g., AutoCAD integration, GUI development)
+- Use **multi-expert/super-expert** for complex CadQuery modeling operations, PyVista visualization, PyVistaQT Qt integration, and PySide6 GUI development
 - Use **debugger/error-detective** proactively when encountering errors or analyzing logs
 - Use **test-automator** for comprehensive testing strategies and CI setup
 - Use **search-specialist** for research, fact-checking, and information gathering

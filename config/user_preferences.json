@@ -1,0 +1,23 @@
+{
+  "window": {
+    "width": 1920,
+    "height": 1009,
+    "x": 0,
+    "y": -8,
+    "maximized": true
+  },
+  "splitter": {
+    "ui_panel_width": 1000,
+    "viewer_panel_width": 883
+  },
+  "viewer": {
+    "visible": true,
+    "realtime_updates": false,
+    "material": "Brushed Aluminum",
+    "lighting": "Studio",
+    "camera_view": "Isometric"
+  },
+  "appearance": {
+    "dark_mode": false
+  }
+}

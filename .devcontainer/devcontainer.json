@@ -1,0 +1,15 @@
+{
+  "name": "Gemini CLI Sandbox",
+  "image": "node:18", // Use a Node.js image compatible with Gemini CLI
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+  ],
+  "extensions": [
+    "ms-vscode-remote.remote-containers"
+  ],
+  "settings": {
+    "terminal.integrated.defaultProfile.linux": "bash"
+  },
+  "postCreateCommand": "npm install -g @google/gemini-cli@latest",
+  "runArgs": ["--name", "gemini-sandbox"]
+}
