@@ -232,26 +232,43 @@ class PreviewOrchestrator:
         """Extract handrail configuration from main config."""
         basic_params = config.get("basic_parameters", {})
         handrail_config = config.get("handrail_configuration", {})
-        
+
+        # Calculate handrail radius from outside diameter
+        outside_diameter = basic_params.get("outside_diameter", 72.0)
+        handrail_radius = (outside_diameter / 2.0) - 2.0  # 2 inches inside stair edge
+
         return {
-            "outside_diameter": basic_params.get("outside_diameter", 72.0),
+            "outside_diameter": outside_diameter,
+            "handrail_radius": handrail_radius,
             "handrail_diameter": handrail_config.get("diameter", 1.5),
-            "handrail_height": handrail_config.get("height", 36.0),
+            "handrail_height": handrail_config.get("height_above_tread", 36.0),
             "total_rotation": basic_params.get("total_rotation", 450.0),
             "overall_height": basic_params.get("overall_height", 120.0),
-            "is_clockwise": basic_params.get("is_clockwise", True)
+            "is_clockwise": basic_params.get("is_clockwise", True),
+            # Mid-landing parameters for handrail_midlanding module
+            "landing_radius": outside_diameter / 2.0,
+            "landing_position_z": basic_params.get("overall_height", 120.0) * 0.5,  # Halfway up
+            "landing_angle_deg": basic_params.get("total_rotation", 450.0) * 0.5,  # Halfway through rotation
+            "mid_landing_position": basic_params.get("mid_landing_position", 8)
         }
     
     def _extract_picket_config(self, config: Dict[str, Any]) -> Dict[str, Any]:
         """Extract picket configuration from main config."""
         basic_params = config.get("basic_parameters", {})
-        picket_config = config.get("vertical_picket_configuration", {})
-        
+        vertical_picket_config = config.get("vertical_picket_configuration", {})
+        horizontal_picket_config = config.get("horizontal_picket_configuration", {})
+        handrail_config = config.get("handrail_configuration", {})
+
+        outside_diameter = basic_params.get("outside_diameter", 72.0)
+        stair_radius = outside_diameter / 2.0
+
         return {
-            "outside_diameter": basic_params.get("outside_diameter", 72.0),
-            "picket_diameter": picket_config.get("diameter", 0.75),
-            "handrail_diameter": config.get("handrail_configuration", {}).get("diameter", 1.5),
-            "picket_height": picket_config.get("height", 36.0),
+            "outside_diameter": outside_diameter,
+            "stair_radius": stair_radius,
+            "picket_diameter": vertical_picket_config.get("diameter", 0.75),
+            "picket_spacing": vertical_picket_config.get("spacing_inches", 15.0),  # Angular spacing in degrees
+            "handrail_diameter": handrail_config.get("diameter", 1.5),
+            "handrail_height": handrail_config.get("height_above_tread", 36.0),
             "total_rotation": basic_params.get("total_rotation", 450.0),
             "overall_height": basic_params.get("overall_height", 120.0),
             "is_clockwise": basic_params.get("is_clockwise", True)

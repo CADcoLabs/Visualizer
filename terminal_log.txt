@@ -1,0 +1,1255 @@
+
+========================================================================
+  VISUALIZER - Spiral Stair Configuration UI
+========================================================================
+
+  Purpose: Input validation and IBC compliance checking
+  Mode:    Configuration only (no graphics output)
+
+========================================================================
+
+[Checking Python version...]
+Python 3.13.7
+
+[Launching VISUALIZER UI...]
+
+[TOOLTIP] Loaded tooltips from: C:\Users\AdamsLaptop\source\repos\VISUALIZER\config\tooltips.json
+Launching VISUALIZER UI...
+12:10:55 [INFO    ] core.logging_config : Dual logging system initialized
+12:10:55 [INFO    ] core.logging_config : Local log directory: C:\Users\ADAMSL~1\AppData\Local\Temp\SpiralStair_Logs
+12:10:55 [INFO    ] core.logging_config : Network log directory: C:\Users\AdamsLaptop\source\repos\VISUALIZER\logs
+12:10:55 [INFO    ] core.logging_config : User: AdamsLaptop@LAPTOP-FTMKKIB8
+12:10:55 [INFO    ] core.orchestrator   : Master Stair Orchestrator initialized
+12:10:55 [INFO    ] core.orchestrator   : Handrail modules available - mid-landing-based handrail generation enabled
+12:10:55 [INFO    ] core.orchestrator   : Horizontal picket modules available - mid-landing-based horizontal picket generation enabled
+12:10:55 [INFO    ] core.orchestrator   : Component generation order: {' -> '.join(self.generation_order)}
+12:10:55 [INFO    ] core.preview_orchestrator: Initialized 9 CadQuery modules
+12:10:55 [INFO    ] core.visualizer_interface: Visualizer interface initialized - PySide6 available
+12:10:57 [INFO    ] core.UI.status_bar_manager: Status bar icons visibility set to: True
+12:10:57 [INFO    ] core.UI.status_bar_manager: Status bar visibility set to: True
+12:10:57 [INFO    ] core.UI.status_bar_manager: Status bar created successfully
+Theme changed to: Dark Mode
+12:10:58 [INFO    ] core.preview_orchestrator: Generating complete stair assembly
+12:10:58 [INFO    ] core.preview_orchestrator: Generating center pole
+12:10:58 [INFO    ] core.preview_orchestrator: Center pole assembly type: <class 'cadquery.assembly.Assembly'>
+12:10:58 [INFO    ] core.preview_orchestrator: Generating treads
+12:10:58 [INFO    ] core.preview_orchestrator: Generating landing
+12:10:58 [INFO    ] core.preview_orchestrator: Skipping handrails (disabled by component settings)
+12:10:58 [INFO    ] core.preview_orchestrator: Skipping pickets (disabled by component settings)
+12:10:58 [INFO    ] core.preview_orchestrator: Generating IBC compliance indicators
+12:10:58 [INFO    ] core.preview_orchestrator: Complete stair assembly generated with 21 components
+12:10:58 [INFO    ] core.visualizer_interface: Converting CadQuery Assembly to PyVista mesh
+12:10:58 [INFO    ] core.visualizer_interface: Assembly object key: spiral_stair, type: <class 'cadquery.assembly.Assembly'>
+12:10:58 [WARNING ] core.visualizer_interface: No shape found for component: spiral_stair
+12:10:58 [INFO    ] core.visualizer_interface: Assembly object key: center_pole/center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:10:58 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: center_pole
+12:10:58 [INFO    ] core.visualizer_interface: Assembly object key: center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:10:58 [WARNING ] core.visualizer_interface: No shape found for component: center_pole
+12:10:58 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_1, type: <class 'cadquery.assembly.Assembly'>
+12:10:58 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_1
+12:10:58 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_2, type: <class 'cadquery.assembly.Assembly'>
+12:10:58 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_2
+12:10:58 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_3, type: <class 'cadquery.assembly.Assembly'>
+12:10:58 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_3
+12:10:58 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_4, type: <class 'cadquery.assembly.Assembly'>
+12:10:58 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_4
+12:10:58 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_5, type: <class 'cadquery.assembly.Assembly'>
+12:10:58 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_5
+12:10:58 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_6, type: <class 'cadquery.assembly.Assembly'>
+12:10:58 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_6
+12:10:58 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_7, type: <class 'cadquery.assembly.Assembly'>
+12:10:58 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_7
+12:10:58 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_8, type: <class 'cadquery.assembly.Assembly'>
+12:10:58 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_8
+12:10:59 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_9, type: <class 'cadquery.assembly.Assembly'>
+12:10:59 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_9
+12:10:59 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_10, type: <class 'cadquery.assembly.Assembly'>
+12:10:59 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_10
+12:10:59 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_11, type: <class 'cadquery.assembly.Assembly'>
+12:10:59 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_11
+12:10:59 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_12, type: <class 'cadquery.assembly.Assembly'>
+12:10:59 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_12
+12:10:59 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_13, type: <class 'cadquery.assembly.Assembly'>
+12:10:59 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_13
+12:10:59 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_14, type: <class 'cadquery.assembly.Assembly'>
+12:10:59 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_14
+12:10:59 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_15, type: <class 'cadquery.assembly.Assembly'>
+12:10:59 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_15
+12:10:59 [INFO    ] core.visualizer_interface: Assembly object key: treads, type: <class 'cadquery.assembly.Assembly'>
+12:10:59 [WARNING ] core.visualizer_interface: No shape found for component: treads
+12:10:59 [INFO    ] core.visualizer_interface: Assembly object key: landing/landing_platform, type: <class 'cadquery.assembly.Assembly'>
+12:10:59 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Compound'> for component: landing_platform
+12:10:59 [INFO    ] core.visualizer_interface: Assembly object key: landing, type: <class 'cadquery.assembly.Assembly'>
+12:10:59 [WARNING ] core.visualizer_interface: No shape found for component: landing
+12:10:59 [INFO    ] core.visualizer_interface: Successfully converted 17 components to PyVista mesh
+12:10:59 [INFO    ] core.visualizer_interface: Applying materials to mesh components
+12:19:51 [INFO    ] core.preview_orchestrator: Generating complete stair assembly
+12:19:51 [INFO    ] core.preview_orchestrator: Generating center pole
+12:19:51 [INFO    ] core.preview_orchestrator: Center pole assembly type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.preview_orchestrator: Generating treads
+12:19:51 [INFO    ] core.preview_orchestrator: Generating landing
+12:19:51 [INFO    ] core.preview_orchestrator: Skipping handrails (disabled by component settings)
+12:19:51 [INFO    ] core.preview_orchestrator: Skipping pickets (disabled by component settings)
+12:19:51 [INFO    ] core.preview_orchestrator: Generating IBC compliance indicators
+12:19:51 [INFO    ] core.preview_orchestrator: Complete stair assembly generated with 21 components
+12:19:51 [INFO    ] core.visualizer_interface: Converting CadQuery Assembly to PyVista mesh
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: spiral_stair, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [WARNING ] core.visualizer_interface: No shape found for component: spiral_stair
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: center_pole/center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: center_pole
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [WARNING ] core.visualizer_interface: No shape found for component: center_pole
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_1, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_1
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_2, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_2
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_3, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_3
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_4, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_4
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_5, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_5
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_6, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_6
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_7, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_7
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_8, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_8
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_9, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_9
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_10, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_10
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_11, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_11
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_12, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_12
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_13, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_13
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_14, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_14
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_15, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_15
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: treads, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [WARNING ] core.visualizer_interface: No shape found for component: treads
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: landing/landing_platform, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Compound'> for component: landing_platform
+12:19:51 [INFO    ] core.visualizer_interface: Assembly object key: landing, type: <class 'cadquery.assembly.Assembly'>
+12:19:51 [WARNING ] core.visualizer_interface: No shape found for component: landing
+12:19:51 [INFO    ] core.visualizer_interface: Successfully converted 17 components to PyVista mesh
+12:19:51 [INFO    ] core.visualizer_interface: Applying materials to mesh components
+Pickets enabled
+12:19:56 [INFO    ] core.preview_orchestrator: Generating complete stair assembly
+12:19:56 [INFO    ] core.preview_orchestrator: Generating center pole
+12:19:56 [INFO    ] core.preview_orchestrator: Center pole assembly type: <class 'cadquery.assembly.Assembly'>
+12:19:56 [INFO    ] core.preview_orchestrator: Generating treads
+12:19:56 [INFO    ] core.preview_orchestrator: Generating landing
+12:19:56 [INFO    ] core.preview_orchestrator: Skipping handrails (disabled by component settings)
+12:19:56 [INFO    ] core.preview_orchestrator: Skipping pickets (disabled by component settings)
+12:19:56 [INFO    ] core.preview_orchestrator: Generating IBC compliance indicators
+12:19:56 [INFO    ] core.preview_orchestrator: Complete stair assembly generated with 21 components
+12:19:56 [INFO    ] core.visualizer_interface: Converting CadQuery Assembly to PyVista mesh
+12:19:56 [INFO    ] core.visualizer_interface: Assembly object key: spiral_stair, type: <class 'cadquery.assembly.Assembly'>
+12:19:56 [WARNING ] core.visualizer_interface: No shape found for component: spiral_stair
+12:19:56 [INFO    ] core.visualizer_interface: Assembly object key: center_pole/center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:19:56 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: center_pole
+12:19:56 [INFO    ] core.visualizer_interface: Assembly object key: center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:19:56 [WARNING ] core.visualizer_interface: No shape found for component: center_pole
+12:19:56 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_1, type: <class 'cadquery.assembly.Assembly'>
+12:19:56 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_1
+12:19:56 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_2, type: <class 'cadquery.assembly.Assembly'>
+12:19:56 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_2
+12:19:56 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_3, type: <class 'cadquery.assembly.Assembly'>
+12:19:56 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_3
+12:19:56 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_4, type: <class 'cadquery.assembly.Assembly'>
+12:19:56 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_4
+12:19:56 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_5, type: <class 'cadquery.assembly.Assembly'>
+12:19:56 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_5
+12:19:56 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_6, type: <class 'cadquery.assembly.Assembly'>
+12:19:56 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_6
+12:19:57 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_7, type: <class 'cadquery.assembly.Assembly'>
+12:19:57 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_7
+12:19:57 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_8, type: <class 'cadquery.assembly.Assembly'>
+12:19:57 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_8
+12:19:57 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_9, type: <class 'cadquery.assembly.Assembly'>
+12:19:57 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_9
+12:19:57 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_10, type: <class 'cadquery.assembly.Assembly'>
+12:19:57 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_10
+12:19:57 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_11, type: <class 'cadquery.assembly.Assembly'>
+12:19:57 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_11
+12:19:57 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_12, type: <class 'cadquery.assembly.Assembly'>
+12:19:57 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_12
+12:19:57 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_13, type: <class 'cadquery.assembly.Assembly'>
+12:19:57 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_13
+12:19:57 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_14, type: <class 'cadquery.assembly.Assembly'>
+12:19:57 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_14
+12:19:57 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_15, type: <class 'cadquery.assembly.Assembly'>
+12:19:57 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_15
+12:19:57 [INFO    ] core.visualizer_interface: Assembly object key: treads, type: <class 'cadquery.assembly.Assembly'>
+12:19:57 [WARNING ] core.visualizer_interface: No shape found for component: treads
+12:19:57 [INFO    ] core.visualizer_interface: Assembly object key: landing/landing_platform, type: <class 'cadquery.assembly.Assembly'>
+12:19:57 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Compound'> for component: landing_platform
+12:19:57 [INFO    ] core.visualizer_interface: Assembly object key: landing, type: <class 'cadquery.assembly.Assembly'>
+12:19:57 [WARNING ] core.visualizer_interface: No shape found for component: landing
+12:19:57 [INFO    ] core.visualizer_interface: Successfully converted 17 components to PyVista mesh
+12:19:57 [INFO    ] core.visualizer_interface: Applying materials to mesh components
+Handrail enabled
+12:20:48 [INFO    ] core.preview_orchestrator: Generating complete stair assembly
+12:20:48 [INFO    ] core.preview_orchestrator: Generating center pole
+12:20:48 [INFO    ] core.preview_orchestrator: Center pole assembly type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.preview_orchestrator: Generating treads
+12:20:48 [INFO    ] core.preview_orchestrator: Generating landing
+12:20:48 [INFO    ] core.preview_orchestrator: Skipping handrails (disabled by component settings)
+12:20:48 [INFO    ] core.preview_orchestrator: Skipping pickets (disabled by component settings)
+12:20:48 [INFO    ] core.preview_orchestrator: Generating IBC compliance indicators
+12:20:48 [INFO    ] core.preview_orchestrator: Complete stair assembly generated with 21 components
+12:20:48 [INFO    ] core.visualizer_interface: Converting CadQuery Assembly to PyVista mesh
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: spiral_stair, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [WARNING ] core.visualizer_interface: No shape found for component: spiral_stair
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: center_pole/center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: center_pole
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [WARNING ] core.visualizer_interface: No shape found for component: center_pole
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_1, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_1
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_2, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_2
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_3, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_3
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_4, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_4
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_5, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_5
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_6, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_6
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_7, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_7
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_8, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_8
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_9, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_9
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_10, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_10
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_11, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_11
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_12, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_12
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_13, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_13
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_14, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_14
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_15, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_15
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: treads, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [WARNING ] core.visualizer_interface: No shape found for component: treads
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: landing/landing_platform, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Compound'> for component: landing_platform
+12:20:48 [INFO    ] core.visualizer_interface: Assembly object key: landing, type: <class 'cadquery.assembly.Assembly'>
+12:20:48 [WARNING ] core.visualizer_interface: No shape found for component: landing
+12:20:48 [INFO    ] core.visualizer_interface: Successfully converted 17 components to PyVista mesh
+12:20:48 [INFO    ] core.visualizer_interface: Applying materials to mesh components
+Center Pole changed to 5" TUBE
+12:20:59 [INFO    ] core.preview_orchestrator: Generating complete stair assembly
+12:20:59 [INFO    ] core.preview_orchestrator: Generating center pole
+12:20:59 [INFO    ] core.preview_orchestrator: Center pole assembly type: <class 'cadquery.assembly.Assembly'>
+12:20:59 [INFO    ] core.preview_orchestrator: Generating treads
+12:21:00 [INFO    ] core.preview_orchestrator: Generating landing
+12:21:00 [INFO    ] core.preview_orchestrator: Skipping handrails (disabled by component settings)
+12:21:00 [INFO    ] core.preview_orchestrator: Skipping pickets (disabled by component settings)
+12:21:00 [INFO    ] core.preview_orchestrator: Generating IBC compliance indicators
+12:21:00 [INFO    ] core.preview_orchestrator: Complete stair assembly generated with 21 components
+12:21:00 [INFO    ] core.visualizer_interface: Converting CadQuery Assembly to PyVista mesh
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: spiral_stair, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [WARNING ] core.visualizer_interface: No shape found for component: spiral_stair
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: center_pole/center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: center_pole
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [WARNING ] core.visualizer_interface: No shape found for component: center_pole
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_1, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_1
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_2, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_2
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_3, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_3
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_4, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_4
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_5, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_5
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_6, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_6
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_7, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_7
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_8, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_8
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_9, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_9
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_10, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_10
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_11, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_11
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_12, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_12
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_13, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_13
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_14, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_14
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_15, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_15
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: treads, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [WARNING ] core.visualizer_interface: No shape found for component: treads
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: landing/landing_platform, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Compound'> for component: landing_platform
+12:21:00 [INFO    ] core.visualizer_interface: Assembly object key: landing, type: <class 'cadquery.assembly.Assembly'>
+12:21:00 [WARNING ] core.visualizer_interface: No shape found for component: landing
+12:21:00 [INFO    ] core.visualizer_interface: Successfully converted 17 components to PyVista mesh
+12:21:00 [INFO    ] core.visualizer_interface: Applying materials to mesh components
+Handrail component enabled
+12:27:13 [INFO    ] core.preview_orchestrator: Generating complete stair assembly
+12:27:13 [INFO    ] core.preview_orchestrator: Generating center pole
+12:27:13 [INFO    ] core.preview_orchestrator: Center pole assembly type: <class 'cadquery.assembly.Assembly'>
+12:27:13 [INFO    ] core.preview_orchestrator: Generating treads
+12:27:13 [INFO    ] core.preview_orchestrator: Generating landing
+12:27:13 [INFO    ] core.preview_orchestrator: Generating handrails
+12:27:19 [INFO    ] core.preview_orchestrator: Skipping pickets (disabled by component settings)
+12:27:19 [INFO    ] core.preview_orchestrator: Generating IBC compliance indicators
+12:27:19 [INFO    ] core.preview_orchestrator: Complete stair assembly generated with 27 components
+12:27:19 [INFO    ] core.visualizer_interface: Converting CadQuery Assembly to PyVista mesh
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: spiral_stair, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [WARNING ] core.visualizer_interface: No shape found for component: spiral_stair
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: center_pole/center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: center_pole
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [WARNING ] core.visualizer_interface: No shape found for component: center_pole
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_1, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_1
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_2, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_2
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_3, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_3
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_4, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_4
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_5, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_5
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_6, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_6
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_7, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_7
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_8, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_8
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_9, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_9
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_10
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_11
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_12
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_13
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_14
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_15
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: treads, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [WARNING ] core.visualizer_interface: No shape found for component: treads
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: landing/landing_platform, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Compound'> for component: landing_platform
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: landing, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [WARNING ] core.visualizer_interface: No shape found for component: landing
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: handrail_standard/handrail_standard, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: handrail_standard
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: handrail_standard, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [WARNING ] core.visualizer_interface: No shape found for component: handrail_standard
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_handrail, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_handrail
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_post_0, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_post_0
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_post_1, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_post_1
+12:27:19 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding, type: <class 'cadquery.assembly.Assembly'>
+12:27:19 [WARNING ] core.visualizer_interface: No shape found for component: handrail_midlanding
+12:27:19 [INFO    ] core.visualizer_interface: Successfully converted 21 components to PyVista mesh
+12:27:19 [INFO    ] core.visualizer_interface: Applying materials to mesh components
+Pickets component enabled
+12:27:20 [INFO    ] core.preview_orchestrator: Generating complete stair assembly
+12:27:20 [INFO    ] core.preview_orchestrator: Generating center pole
+12:27:20 [INFO    ] core.preview_orchestrator: Center pole assembly type: <class 'cadquery.assembly.Assembly'>
+12:27:20 [INFO    ] core.preview_orchestrator: Generating treads
+12:27:20 [INFO    ] core.preview_orchestrator: Generating landing
+12:27:20 [INFO    ] core.preview_orchestrator: Generating handrails
+12:27:26 [INFO    ] core.preview_orchestrator: Generating pickets
+12:27:27 [INFO    ] core.preview_orchestrator: Generating IBC compliance indicators
+12:27:27 [INFO    ] core.preview_orchestrator: Complete stair assembly generated with 119 components
+12:27:27 [INFO    ] core.visualizer_interface: Converting CadQuery Assembly to PyVista mesh
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: spiral_stair, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [WARNING ] core.visualizer_interface: No shape found for component: spiral_stair
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: center_pole/center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: center_pole
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [WARNING ] core.visualizer_interface: No shape found for component: center_pole
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_1, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_1
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_2, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_2
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_3, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_3
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_4, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_4
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_5, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_5
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_6, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_6
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_7, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_7
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_8, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_8
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_9, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_9
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_10
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_11
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_12
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_13
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_14
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_15
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: treads, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [WARNING ] core.visualizer_interface: No shape found for component: treads
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: landing/landing_platform, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Compound'> for component: landing_platform
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: landing, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [WARNING ] core.visualizer_interface: No shape found for component: landing
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: handrail_standard/handrail_standard, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: handrail_standard
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: handrail_standard, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [WARNING ] core.visualizer_interface: No shape found for component: handrail_standard
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_handrail, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_handrail
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_post_0, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_post_0
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_post_1, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_post_1
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [WARNING ] core.visualizer_interface: No shape found for component: handrail_midlanding
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_00, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_00
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_01, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_01
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_02, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_02
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_03, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_03
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_04, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_04
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_05, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_05
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_06, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_06
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_07, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_07
+12:27:27 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_08, type: <class 'cadquery.assembly.Assembly'>
+12:27:27 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_08
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_09, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_09
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_10
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_11
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_12
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_13
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_14
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_15
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_16, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_16
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_17, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_17
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_18, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_18
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_19, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_19
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_20, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_20
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_21, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_21
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_22, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_22
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_23, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_23
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_24, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_24
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_25, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_25
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_26, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_26
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_27, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_27
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_28, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_28
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_29, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_29
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [WARNING ] core.visualizer_interface: No shape found for component: vertical_pickets
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_00, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_00
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_01, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_01
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_02, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_02
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_03, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_03
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_04, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_04
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_05, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_05
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_06, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_06
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_07, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_07
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_08, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_08
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_09, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_09
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_10
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_11
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_12
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_13
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_14
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_15
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_16, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_16
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_17, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_17
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_18, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_18
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_19, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_19
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_20, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_20
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_21, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_21
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_22, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_22
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_23, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_23
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_24, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_24
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_25, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_25
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_26, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_26
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_27, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_27
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_28, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_28
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_29, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_29
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_00, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_00
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_01, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_01
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_02, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_02
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_03, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_03
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_04, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_04
+12:27:28 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_05, type: <class 'cadquery.assembly.Assembly'>
+12:27:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_05
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_06, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_06
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_07, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_07
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_08, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_08
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_09, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_09
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_10
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_11
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_12
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_13
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_14
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_15
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_16, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_16
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_17, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_17
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_18, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_18
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_19, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_19
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_20, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_20
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_21, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_21
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_22, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_22
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_23, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_23
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_24, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_24
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_25, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_25
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_26, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_26
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_27, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_27
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_28, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_28
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_29, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_29
+12:27:29 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard, type: <class 'cadquery.assembly.Assembly'>
+12:27:29 [WARNING ] core.visualizer_interface: No shape found for component: horizontal_pickets_standard
+12:27:33 [INFO    ] core.visualizer_interface: Successfully converted 111 components to PyVista mesh
+12:27:33 [INFO    ] core.visualizer_interface: Applying materials to mesh components
+12:27:34 [INFO    ] core.preview_orchestrator: Generating complete stair assembly
+12:27:34 [INFO    ] core.preview_orchestrator: Generating center pole
+12:27:34 [INFO    ] core.preview_orchestrator: Center pole assembly type: <class 'cadquery.assembly.Assembly'>
+12:27:34 [INFO    ] core.preview_orchestrator: Generating treads
+12:27:34 [INFO    ] core.preview_orchestrator: Generating landing
+12:27:34 [INFO    ] core.preview_orchestrator: Generating handrails
+12:27:40 [INFO    ] core.preview_orchestrator: Generating pickets
+12:27:40 [INFO    ] core.preview_orchestrator: Generating IBC compliance indicators
+12:27:40 [INFO    ] core.preview_orchestrator: Complete stair assembly generated with 119 components
+12:27:40 [INFO    ] core.visualizer_interface: Converting CadQuery Assembly to PyVista mesh
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: spiral_stair, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [WARNING ] core.visualizer_interface: No shape found for component: spiral_stair
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: center_pole/center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: center_pole
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [WARNING ] core.visualizer_interface: No shape found for component: center_pole
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_1, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_1
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_2, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_2
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_3, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_3
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_4, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_4
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_5, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_5
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_6, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_6
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_7, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_7
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_8, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_8
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_9, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_9
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_10
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_11
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_12
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_13
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_14
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_15
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: treads, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [WARNING ] core.visualizer_interface: No shape found for component: treads
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: landing/landing_platform, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Compound'> for component: landing_platform
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: landing, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [WARNING ] core.visualizer_interface: No shape found for component: landing
+12:27:40 [INFO    ] core.visualizer_interface: Assembly object key: handrail_standard/handrail_standard, type: <class 'cadquery.assembly.Assembly'>
+12:27:40 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: handrail_standard
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: handrail_standard, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [WARNING ] core.visualizer_interface: No shape found for component: handrail_standard
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_handrail, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_handrail
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_post_0, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_post_0
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_post_1, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_post_1
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [WARNING ] core.visualizer_interface: No shape found for component: handrail_midlanding
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_00, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_00
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_01, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_01
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_02, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_02
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_03, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_03
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_04, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_04
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_05, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_05
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_06, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_06
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_07, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_07
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_08, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_08
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_09, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_09
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_10
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_11
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_12
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_13
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_14
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_15
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_16, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_16
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_17, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_17
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_18, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_18
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_19, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_19
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_20, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_20
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_21, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_21
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_22, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_22
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_23, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_23
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_24, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_24
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_25, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_25
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_26, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_26
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_27, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_27
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_28, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_28
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_29, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_29
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [WARNING ] core.visualizer_interface: No shape found for component: vertical_pickets
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_00, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_00
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_01, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_01
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_02, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_02
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_03, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_03
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_04, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_04
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_05, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_05
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_06, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_06
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_07, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_07
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_08, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_08
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_09, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_09
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_10
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_11
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_12
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_13
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_14
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_15
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_16, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_16
+12:27:41 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_17, type: <class 'cadquery.assembly.Assembly'>
+12:27:41 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_17
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_18, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_18
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_19, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_19
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_20, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_20
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_21, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_21
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_22, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_22
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_23, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_23
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_24, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_24
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_25, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_25
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_26, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_26
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_27, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_27
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_28, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_28
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_29, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_29
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_00, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_00
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_01, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_01
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_02, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_02
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_03, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_03
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_04, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_04
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_05, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_05
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_06, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_06
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_07, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_07
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_08, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_08
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_09, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_09
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_10
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_11
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_12
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_13
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_14
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_15
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_16, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_16
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_17, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_17
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_18, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_18
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_19, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_19
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_20, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_20
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_21, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_21
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_22, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_22
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_23, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_23
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_24, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_24
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_25, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_25
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_26, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_26
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_27, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_27
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_28, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_28
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_29, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_29
+12:27:42 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard, type: <class 'cadquery.assembly.Assembly'>
+12:27:42 [WARNING ] core.visualizer_interface: No shape found for component: horizontal_pickets_standard
+12:27:46 [INFO    ] core.visualizer_interface: Successfully converted 111 components to PyVista mesh
+12:27:46 [INFO    ] core.visualizer_interface: Applying materials to mesh components
+12:27:46 [INFO    ] core.preview_orchestrator: Generating complete stair assembly
+12:27:46 [INFO    ] core.preview_orchestrator: Generating center pole
+12:27:46 [INFO    ] core.preview_orchestrator: Center pole assembly type: <class 'cadquery.assembly.Assembly'>
+12:27:46 [INFO    ] core.preview_orchestrator: Generating treads
+12:27:46 [INFO    ] core.preview_orchestrator: Generating landing
+12:27:46 [INFO    ] core.preview_orchestrator: Generating handrails
+12:27:52 [INFO    ] core.preview_orchestrator: Generating pickets
+12:27:53 [INFO    ] core.preview_orchestrator: Generating IBC compliance indicators
+12:27:53 [INFO    ] core.preview_orchestrator: Complete stair assembly generated with 119 components
+12:27:53 [INFO    ] core.visualizer_interface: Converting CadQuery Assembly to PyVista mesh
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: spiral_stair, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [WARNING ] core.visualizer_interface: No shape found for component: spiral_stair
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: center_pole/center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: center_pole
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [WARNING ] core.visualizer_interface: No shape found for component: center_pole
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_1, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_1
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_2, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_2
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_3, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_3
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_4, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_4
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_5, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_5
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_6, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_6
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_7, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_7
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_8, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_8
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_9, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_9
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_10
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_11
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_12
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_13
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_14
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_15
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: treads, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [WARNING ] core.visualizer_interface: No shape found for component: treads
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: landing/landing_platform, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Compound'> for component: landing_platform
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: landing, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [WARNING ] core.visualizer_interface: No shape found for component: landing
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: handrail_standard/handrail_standard, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: handrail_standard
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: handrail_standard, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [WARNING ] core.visualizer_interface: No shape found for component: handrail_standard
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_handrail, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_handrail
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_post_0, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_post_0
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_post_1, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_post_1
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [WARNING ] core.visualizer_interface: No shape found for component: handrail_midlanding
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_00, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_00
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_01, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_01
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_02, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_02
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_03, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_03
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_04, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_04
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_05, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_05
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_06, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_06
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_07, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_07
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_08, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_08
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_09, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_09
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_10
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_11
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_12
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_13
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_14
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_15
+12:27:53 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_16, type: <class 'cadquery.assembly.Assembly'>
+12:27:53 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_16
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_17, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_17
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_18, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_18
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_19, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_19
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_20, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_20
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_21, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_21
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_22, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_22
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_23, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_23
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_24, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_24
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_25, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_25
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_26, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_26
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_27, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_27
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_28, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_28
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets/vertical_picket_29, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: vertical_picket_29
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: vertical_pickets, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [WARNING ] core.visualizer_interface: No shape found for component: vertical_pickets
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_00, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_00
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_01, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_01
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_02, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_02
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_03, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_03
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_04, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_04
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_05, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_05
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_06, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_06
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_07, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_07
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_08, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_08
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_09, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_09
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_10
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_11
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_12
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_13
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_14
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_15
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_16, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_16
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_17, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_17
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_18, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_18
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_19, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_19
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_20, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_20
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_21, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_21
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_22, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_22
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_23, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_23
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_24, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_24
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_25, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_25
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_26, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_26
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_27, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_27
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_28, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_28
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_00_29, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_00_29
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_00, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_00
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_01, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_01
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_02, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_02
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_03, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_03
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_04, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_04
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_05, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_05
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_06, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_06
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_07, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_07
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_08, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_08
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_09, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_09
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_10, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_10
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_11, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_11
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_12, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_12
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_13, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_13
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_14, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_14
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_15, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_15
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_16, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_16
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_17, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_17
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_18, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_18
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_19, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_19
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_20, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_20
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_21, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_21
+12:27:54 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_22, type: <class 'cadquery.assembly.Assembly'>
+12:27:54 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_22
+12:27:55 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_23, type: <class 'cadquery.assembly.Assembly'>
+12:27:55 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_23
+12:27:55 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_24, type: <class 'cadquery.assembly.Assembly'>
+12:27:55 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_24
+12:27:55 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_25, type: <class 'cadquery.assembly.Assembly'>
+12:27:55 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_25
+12:27:55 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_26, type: <class 'cadquery.assembly.Assembly'>
+12:27:55 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_26
+12:27:55 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_27, type: <class 'cadquery.assembly.Assembly'>
+12:27:55 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_27
+12:27:55 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_28, type: <class 'cadquery.assembly.Assembly'>
+12:27:55 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_28
+12:27:55 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard/horizontal_picket_01_29, type: <class 'cadquery.assembly.Assembly'>
+12:27:55 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: horizontal_picket_01_29
+12:27:55 [INFO    ] core.visualizer_interface: Assembly object key: horizontal_pickets_standard, type: <class 'cadquery.assembly.Assembly'>
+12:27:55 [WARNING ] core.visualizer_interface: No shape found for component: horizontal_pickets_standard
+12:27:59 [INFO    ] core.visualizer_interface: Successfully converted 111 components to PyVista mesh
+12:27:59 [INFO    ] core.visualizer_interface: Applying materials to mesh components
+Pickets component disabled
+12:28:22 [INFO    ] core.preview_orchestrator: Generating complete stair assembly
+12:28:22 [INFO    ] core.preview_orchestrator: Generating center pole
+12:28:22 [INFO    ] core.preview_orchestrator: Center pole assembly type: <class 'cadquery.assembly.Assembly'>
+12:28:22 [INFO    ] core.preview_orchestrator: Generating treads
+12:28:22 [INFO    ] core.preview_orchestrator: Generating landing
+12:28:22 [INFO    ] core.preview_orchestrator: Generating handrails
+12:28:28 [INFO    ] core.preview_orchestrator: Skipping pickets (disabled by component settings)
+12:28:28 [INFO    ] core.preview_orchestrator: Generating IBC compliance indicators
+12:28:28 [INFO    ] core.preview_orchestrator: Complete stair assembly generated with 27 components
+12:28:28 [INFO    ] core.visualizer_interface: Converting CadQuery Assembly to PyVista mesh
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: spiral_stair, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [WARNING ] core.visualizer_interface: No shape found for component: spiral_stair
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: center_pole/center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: center_pole
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [WARNING ] core.visualizer_interface: No shape found for component: center_pole
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_1, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_1
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_2, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_2
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_3, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_3
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_4, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_4
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_5, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_5
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_6, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_6
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_7, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_7
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_8, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_8
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_9, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_9
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_10, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_10
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_11, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_11
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_12, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_12
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_13, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_13
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_14, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_14
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_15, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_15
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: treads, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [WARNING ] core.visualizer_interface: No shape found for component: treads
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: landing/landing_platform, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Compound'> for component: landing_platform
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: landing, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [WARNING ] core.visualizer_interface: No shape found for component: landing
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: handrail_standard/handrail_standard, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: handrail_standard
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: handrail_standard, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [WARNING ] core.visualizer_interface: No shape found for component: handrail_standard
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_handrail, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_handrail
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_post_0, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_post_0
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_post_1, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_post_1
+12:28:28 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding, type: <class 'cadquery.assembly.Assembly'>
+12:28:28 [WARNING ] core.visualizer_interface: No shape found for component: handrail_midlanding
+12:28:29 [INFO    ] core.visualizer_interface: Successfully converted 21 components to PyVista mesh
+12:28:29 [INFO    ] core.visualizer_interface: Applying materials to mesh components
+12:28:29 [INFO    ] core.preview_orchestrator: Generating complete stair assembly
+12:28:29 [INFO    ] core.preview_orchestrator: Generating center pole
+12:28:29 [INFO    ] core.preview_orchestrator: Center pole assembly type: <class 'cadquery.assembly.Assembly'>
+12:28:29 [INFO    ] core.preview_orchestrator: Generating treads
+12:28:29 [INFO    ] core.preview_orchestrator: Generating landing
+12:28:29 [INFO    ] core.preview_orchestrator: Generating handrails
+12:28:35 [INFO    ] core.preview_orchestrator: Skipping pickets (disabled by component settings)
+12:28:35 [INFO    ] core.preview_orchestrator: Generating IBC compliance indicators
+12:28:35 [INFO    ] core.preview_orchestrator: Complete stair assembly generated with 27 components
+12:28:35 [INFO    ] core.visualizer_interface: Converting CadQuery Assembly to PyVista mesh
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: spiral_stair, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [WARNING ] core.visualizer_interface: No shape found for component: spiral_stair
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: center_pole/center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: center_pole
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: center_pole, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [WARNING ] core.visualizer_interface: No shape found for component: center_pole
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_1, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_1
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_2, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_2
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_3, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_3
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_4, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_4
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_5, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_5
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_6, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_6
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_7, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_7
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_8, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_8
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_9, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_9
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_10, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_10
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_11, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_11
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_12, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_12
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_13, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_13
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_14, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_14
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads/tread_15, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Solid'> for component: tread_15
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: treads, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [WARNING ] core.visualizer_interface: No shape found for component: treads
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: landing/landing_platform, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.occ_impl.shapes.Compound'> for component: landing_platform
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: landing, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [WARNING ] core.visualizer_interface: No shape found for component: landing
+12:28:35 [INFO    ] core.visualizer_interface: Assembly object key: handrail_standard/handrail_standard, type: <class 'cadquery.assembly.Assembly'>
+12:28:35 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: handrail_standard
+12:28:36 [INFO    ] core.visualizer_interface: Assembly object key: handrail_standard, type: <class 'cadquery.assembly.Assembly'>
+12:28:36 [WARNING ] core.visualizer_interface: No shape found for component: handrail_standard
+12:28:36 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_handrail, type: <class 'cadquery.assembly.Assembly'>
+12:28:36 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_handrail
+12:28:36 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_post_0, type: <class 'cadquery.assembly.Assembly'>
+12:28:36 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_post_0
+12:28:36 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding/mid_landing_post_1, type: <class 'cadquery.assembly.Assembly'>
+12:28:36 [INFO    ] core.visualizer_interface: Found shape object: <class 'cadquery.cq.Workplane'> for component: mid_landing_post_1
+12:28:36 [INFO    ] core.visualizer_interface: Assembly object key: handrail_midlanding, type: <class 'cadquery.assembly.Assembly'>
+12:28:36 [WARNING ] core.visualizer_interface: No shape found for component: handrail_midlanding
+12:28:36 [INFO    ] core.visualizer_interface: Successfully converted 21 components to PyVista mesh
+12:28:36 [INFO    ] core.visualizer_interface: Applying materials to mesh components

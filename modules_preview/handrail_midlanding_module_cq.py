@@ -43,6 +43,9 @@ class HandrailMidlandingModuleCQ(BaseStairComponent):
         Returns:
             CadQuery Assembly with mid-landing handrail sections
         """
+        # Reset assembly at start to prevent "already in assembly" errors
+        self.assembly = cq.Assembly()
+
         handrail_diameter = config['handrail_diameter']
         landing_radius = config['landing_radius']
         landing_z = config['landing_position_z']
@@ -102,7 +105,7 @@ class HandrailMidlandingModuleCQ(BaseStairComponent):
                 curved_handrail = curved_handrail.union(segment)
             
             # Add to assembly
-            self.assembly.add(curved_handrail, name="mid_landing_handrail", color=cq.Color("darkgray"))
+            self.assembly.add(curved_handrail, name="mid_landing_handrail", color=cq.Color("gray"))
         
         # Add connection posts at start and end of curved section
         for i, point in enumerate([arc_points[0], arc_points[-1]]):

@@ -44,6 +44,9 @@ class HorizontalPicketMidlandingModuleCQ(BaseStairComponent):
         Returns:
             CadQuery Assembly with mid-landing horizontal pickets
         """
+        # Reset assembly at start to prevent "already in assembly" errors
+        self.assembly = cq.Assembly()
+
         picket_diameter = config['picket_diameter']
         landing_radius = config['landing_radius']
         landing_z = config['landing_position_z']

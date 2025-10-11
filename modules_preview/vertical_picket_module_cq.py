@@ -54,6 +54,9 @@ class VerticalPicketModuleCQ(BaseStairComponent):
         Returns:
             CadQuery Assembly with vertical pickets
         """
+        # Reset assembly at start to prevent "already in assembly" errors
+        self.assembly = cq.Assembly()
+
         picket_diameter = config['picket_diameter']
         picket_spacing = config['picket_spacing']
         total_rotation = config['total_rotation']
