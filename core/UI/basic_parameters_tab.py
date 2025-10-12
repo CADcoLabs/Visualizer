@@ -44,8 +44,8 @@ class BasicParametersTab(QWidget):
             'treads_component': DEFAULT_COMPONENT_STATES['treads_enabled'],
             'top_landing_component': DEFAULT_COMPONENT_STATES['landings_enabled'],
             'mid_landing_component': DEFAULT_COMPONENT_STATES['mid_landing_enabled'],
-            'handrail_component': False,
-            'pickets_component': False,
+            'handrail_component': True,
+            'pickets_component': True,
             'mid_landing_position': DEFAULT_PARAMETERS['mid_landing_position']
         }
 
@@ -264,13 +264,13 @@ class BasicParametersTab(QWidget):
         layout.addSpacing(3)  # Small spacing after Mid Landing
 
         self.handrail_checkbox = QCheckBox("Handrail")
-        self.handrail_checkbox.setChecked(False)
+        self.handrail_checkbox.setChecked(True)
         self.handrail_checkbox.setToolTip("Enable handrail system (standard and mid-landing sections)")
         layout.addWidget(self.handrail_checkbox)
         layout.addSpacing(3)  # Small spacing after Handrail
 
         self.pickets_checkbox = QCheckBox("Pickets")
-        self.pickets_checkbox.setChecked(False)
+        self.pickets_checkbox.setChecked(True)
         self.pickets_checkbox.setToolTip("Enable picket system (vertical and horizontal pickets)")
         layout.addWidget(self.pickets_checkbox)
         layout.addSpacing(3)  # Small spacing after Pickets
@@ -432,7 +432,7 @@ class BasicParametersTab(QWidget):
             )
         except ImportError:
             pass
-        self.parameters_changed.emit()
+        # Only emit component_visibility_changed (not parameters_changed) to avoid double generation
         self.component_visibility_changed.emit()  # Always trigger immediate update
 
     def on_treads_component_changed(self):
@@ -447,7 +447,7 @@ class BasicParametersTab(QWidget):
             )
         except ImportError:
             pass
-        self.parameters_changed.emit()
+        # Only emit component_visibility_changed (not parameters_changed) to avoid double generation
         self.component_visibility_changed.emit()  # Always trigger immediate update
 
     def on_top_landing_component_changed(self):
@@ -462,7 +462,7 @@ class BasicParametersTab(QWidget):
             )
         except ImportError:
             pass
-        self.parameters_changed.emit()
+        # Only emit component_visibility_changed (not parameters_changed) to avoid double generation
         self.component_visibility_changed.emit()  # Always trigger immediate update
 
     def on_mid_landing_component_changed(self):
@@ -477,7 +477,7 @@ class BasicParametersTab(QWidget):
             )
         except ImportError:
             pass
-        self.parameters_changed.emit()
+        # Only emit component_visibility_changed (not parameters_changed) to avoid double generation
         self.component_visibility_changed.emit()  # Always trigger immediate update
 
     def on_handrail_component_changed(self):
@@ -492,7 +492,7 @@ class BasicParametersTab(QWidget):
             )
         except ImportError:
             pass
-        self.parameters_changed.emit()
+        # Only emit component_visibility_changed (not parameters_changed) to avoid double generation
         self.component_visibility_changed.emit()  # Always trigger immediate update
 
     def on_pickets_component_changed(self):
@@ -507,7 +507,7 @@ class BasicParametersTab(QWidget):
             )
         except ImportError:
             pass
-        self.parameters_changed.emit()
+        # Only emit component_visibility_changed (not parameters_changed) to avoid double generation
         self.component_visibility_changed.emit()  # Always trigger immediate update
 
     def on_mid_landing_position_changed(self):
@@ -837,8 +837,8 @@ class BasicParametersTab(QWidget):
         self.treads_checkbox.setChecked(DEFAULT_COMPONENT_STATES['treads_enabled'])
         self.top_landing_checkbox.setChecked(DEFAULT_COMPONENT_STATES['landings_enabled'])
         self.mid_landing_checkbox.setChecked(DEFAULT_COMPONENT_STATES['mid_landing_enabled'])
-        self.handrail_checkbox.setChecked(False)  # Handrail disabled by default
-        self.pickets_checkbox.setChecked(False)  # Pickets disabled by default
+        self.handrail_checkbox.setChecked(True)  # Handrail enabled by default
+        self.pickets_checkbox.setChecked(True)  # Pickets enabled by default
 
         # Mid-landing configuration
         self.mid_landing_position_edit.setText(DEFAULT_PARAMETERS['mid_landing_position'])

@@ -145,21 +145,44 @@ class SpiralStairUI(QMainWindow):
         is_dark = ThemeManager.is_dark_mode()
         self.on_theme_changed(is_dark)
 
-        # Load and apply viewer options
-        self.load_viewer_options()
+        # NOTE: Viewer options are loaded lazily when viewer is first initialized
+        # This speeds up startup by deferring heavy PyVista/VTK initialization
 
         # Generate initial default preview if viewer is visible
         if self.viewer_visible:
             # Use a QTimer to delay the default preview generation until UI is fully loaded
             QTimer.singleShot(100, self.generate_default_preview)
     
+    def _ensure_viewer_initialized(self):
+        """
+        Lazy initialization of PyVista viewer widget.
+        Only creates the heavy PyVista/VTK components when first needed.
+        This significantly speeds up application startup.
+        """
+        if self.viewer_widget is None:
+            print("Initializing PyVista viewer (lazy load)...")
+
+            # Create the actual viewer widget
+            self.viewer_widget = PyVistaViewerWidget()
+
+            # Replace placeholder with actual viewer
+            layout = self._viewer_placeholder.parent().layout()
+            layout.replaceWidget(self._viewer_placeholder, self.viewer_widget)
+            self._viewer_placeholder.deleteLater()
+            self._viewer_placeholder = None
+
+            # Load and apply viewer options
+            self.load_viewer_options()
+
+            print("PyVista viewer initialized successfully")
+
     def create_existing_ui_panel(self):
         """Create the existing UI panel with tabs."""
         # Create widget for the left panel containing existing UI
         left_panel = QWidget()
         left_layout = QVBoxLayout(left_panel)
         left_layout.setContentsMargins(0, 0, 0, 0)  # Remove extra margins
-        
+
         # Tab widget
         self.tabs = QTabWidget()
         # Allow the tab widget to expand both horizontally and vertically
@@ -167,7 +190,7 @@ class SpiralStairUI(QMainWindow):
         # Tab styling is handled by ThemeManager - no hardcoded styles
         left_layout.addWidget(self.tabs, 1)  # Expand to fill remaining space
         self.setup_tab_components()
-        
+
         return left_panel
 
     def create_bottom_bar(self) -> QWidget:
@@ -182,9 +205,10 @@ class SpiralStairUI(QMainWindow):
         buttons_layout = QHBoxLayout(buttons_container)
         buttons_layout.setContentsMargins(0, 0, 0, 0)  # No extra margins around the button container
         
-        # Update button (triggers manual preview generation)
-        self.update_button = QPushButton("Update")
-        self.update_button.setToolTip("Generate 3D preview with current parameters")
+        # Refresh button (triggers manual preview generation)
+        self.update_button = QPushButton("🔄 Refresh")
+        self.update_button.setCheckable(False)  # Not a toggle - just an action button
+        self.update_button.setToolTip("Regenerate 3D preview with current parameters")
         self.update_button.clicked.connect(self.on_update_button_clicked)
         buttons_layout.addWidget(self.update_button)
 
@@ -224,6 +248,9 @@ class SpiralStairUI(QMainWindow):
     
     def generate_default_preview(self):
         """Generate a default preview when the application starts."""
+        # Ensure viewer is initialized before generating preview
+        self._ensure_viewer_initialized()
+
         try:
             # Create a default configuration with basic parameters
             default_config = {
@@ -243,12 +270,14 @@ class SpiralStairUI(QMainWindow):
                     "center_pole_enabled": True,
                     "treads_enabled": True,
                     "landings_enabled": True,
-                    "mid_landing_enabled": False
+                    "mid_landing_enabled": False,
+                    "handrails_enabled": True,
+                    "pickets_enabled": True
                 },
                 "mid_landing_position": 8,
-                "vertical_picket_configuration": {"enabled": False},
+                "vertical_picket_configuration": {"enabled": True},
                 "horizontal_picket_configuration": {"enabled": False},
-                "handrail_configuration": {"enabled": False}
+                "handrail_configuration": {"enabled": True}
             }
             
             # Add any additional modules that might be expected
@@ -296,6 +325,8 @@ class SpiralStairUI(QMainWindow):
     
     def on_update_button_clicked(self):
         """Handle Update button click - generate and display preview."""
+        # Ensure viewer is initialized before updating
+        self._ensure_viewer_initialized()
 
         try:
             # Update status
@@ -456,7 +487,14 @@ class SpiralStairUI(QMainWindow):
                 self.update_button.setEnabled(True)
     
     def load_viewer_options(self):
-        """Load and apply viewer options from preferences."""
+        """
+        Load and apply viewer options from preferences.
+        Only applies options if viewer is already initialized (lazy load optimization).
+        """
+        if self.viewer_widget is None:
+            # Viewer not yet created - options will be applied when initialized
+            return
+
         # Load wireframe mode
         wireframe_mode = self.preferences_manager.get_preference("viewer.wireframe_mode", True)  # Default to True
         self.viewer_widget.set_wireframe_mode(wireframe_mode)
@@ -519,8 +557,9 @@ class SpiralStairUI(QMainWindow):
         self.preferences_manager.set_preference("viewer.visible", self.viewer_visible)
         self.preferences_manager.set_preference("viewer.realtime_updates", self.realtime_enabled)
 
-        # Viewer options
-        self.preferences_manager.set_preference("viewer.wireframe_mode", self.viewer_widget.wireframe_mode)
+        # Viewer options (only if viewer was initialized)
+        if self.viewer_widget is not None:
+            self.preferences_manager.set_preference("viewer.wireframe_mode", self.viewer_widget.wireframe_mode)
         # Note: background and mesh colors are saved when changed
 
         # Write to file
@@ -565,8 +604,9 @@ class SpiralStairUI(QMainWindow):
         if self.advanced_tab:
             self.advanced_tab.clear_details()
 
-        # Clear viewer
-        self.viewer_widget.clear()
+        # Clear viewer (only if initialized)
+        if self.viewer_widget is not None:
+            self.viewer_widget.clear()
 
         # Reset viewer settings to defaults
         self.viewer_controls.reset_to_defaults()
@@ -582,18 +622,23 @@ class SpiralStairUI(QMainWindow):
     
     def on_view_changed(self, view):
         """Handle view change from viewer controls."""
+        self._ensure_viewer_initialized()
         self.viewer_widget.set_view(view)
 
     def on_material_changed(self, material):
         """Handle material change from viewer controls."""
+        self._ensure_viewer_initialized()
         self.viewer_widget.set_material(material)
 
     def on_lighting_changed(self, lighting_preset):
         """Handle lighting preset change from viewer controls."""
+        self._ensure_viewer_initialized()
         self.viewer_widget.set_lighting_preset(lighting_preset)
 
     def on_screenshot_requested(self):
         """Handle screenshot request from viewer controls."""
+        self._ensure_viewer_initialized()
+
         from PySide6.QtWidgets import QFileDialog
         from datetime import datetime
 
@@ -610,10 +655,12 @@ class SpiralStairUI(QMainWindow):
 
     def on_reset_view_requested(self):
         """Handle reset view request from viewer controls."""
+        self._ensure_viewer_initialized()
         self.viewer_widget.reset_view()
 
     def on_wireframe_toggled(self, enabled: bool):
         """Handle wireframe mode toggle from viewer controls."""
+        self._ensure_viewer_initialized()
         self.viewer_widget.set_wireframe_mode(enabled)
         # Save preference
         self.preferences_manager.set_preference("viewer.wireframe_mode", enabled)
@@ -621,6 +668,7 @@ class SpiralStairUI(QMainWindow):
 
     def on_background_color_changed(self, color: str):
         """Handle background color change from viewer controls."""
+        self._ensure_viewer_initialized()
         self.viewer_widget.set_background_color(color)
         # Save preference
         self.preferences_manager.set_preference("viewer.background_color", color)
@@ -628,6 +676,7 @@ class SpiralStairUI(QMainWindow):
 
     def on_mesh_color_changed(self, color: str):
         """Handle mesh color change from viewer controls."""
+        self._ensure_viewer_initialized()
         self.viewer_widget.set_mesh_color(color)
         # Save preference
         self.preferences_manager.set_preference("viewer.mesh_color", color)
@@ -635,17 +684,19 @@ class SpiralStairUI(QMainWindow):
 
     def on_export_screenshot(self):
         """Handle export screenshot menu action."""
+        self._ensure_viewer_initialized()
+
         from PySide6.QtWidgets import QFileDialog
         from datetime import datetime
-        
+
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         filepath, _ = QFileDialog.getSaveFileName(
-            self, 
-            "Export Screenshot", 
+            self,
+            "Export Screenshot",
             f"spiral_stair_preview_{timestamp}.png",
             "PNG Images (*.png);;JPEG Images (*.jpg *.jpeg)"
         )
-        
+
         if filepath:
             success = self.viewer_widget.save_screenshot(filepath)
             if success:
@@ -734,9 +785,11 @@ class SpiralStairUI(QMainWindow):
         self.viewer_controls = ViewerControlsPanel()
         right_layout.addWidget(self.viewer_controls)
 
-        # PyVista viewer widget
-        self.viewer_widget = PyVistaViewerWidget()
-        right_layout.addWidget(self.viewer_widget)
+        # PyVista viewer widget - LAZY INITIALIZATION for faster startup
+        # Only create the heavy PyVista/VTK widget when first needed
+        self.viewer_widget = None
+        self._viewer_placeholder = QWidget()  # Placeholder until viewer is created
+        right_layout.addWidget(self._viewer_placeholder)
 
         self.main_splitter.addWidget(right_panel)
 
@@ -819,9 +872,15 @@ class SpiralStairUI(QMainWindow):
 
         if self.pickets_tab:
             self.pickets_tab.parameters_changed.connect(self.on_parameters_changed)
+            # Connect pickets checkbox synchronization
+            self.pickets_tab.pickets_checkbox.stateChanged.connect(self.sync_pickets_checkbox_to_basic)
+            self.basic_tab.pickets_checkbox.stateChanged.connect(self.sync_pickets_checkbox_from_basic)
 
         if self.handrail_tab:
             self.handrail_tab.parameters_changed.connect(self.on_parameters_changed)
+            # Connect handrail checkbox synchronization
+            self.handrail_tab.handrail_checkbox.stateChanged.connect(self.sync_handrail_checkbox_to_basic)
+            self.basic_tab.handrail_checkbox.stateChanged.connect(self.sync_handrail_checkbox_from_basic)
 
         if self.advanced_tab:
             self.advanced_tab.parameters_changed.connect(self.on_parameters_changed)
@@ -850,6 +909,48 @@ class SpiralStairUI(QMainWindow):
         # Users expect immediate visual feedback when toggling components on/off
         if self.viewer_visible:
             self.on_update_button_clicked()
+
+    def sync_handrail_checkbox_to_basic(self, state):
+        """Sync handrail checkbox state from handrail_tab to basic_parameters_tab."""
+        if self.handrail_tab and self.basic_tab:
+            # Temporarily block signals to prevent circular updates
+            self.basic_tab.handrail_checkbox.blockSignals(True)
+            self.basic_tab.handrail_checkbox.setChecked(self.handrail_tab.handrail_checkbox.isChecked())
+            # Update enabled/disabled state based on checkbox
+            enabled = self.handrail_tab.handrail_checkbox.isChecked()
+            self.basic_tab.handrail_checkbox.setEnabled(enabled)
+            self.basic_tab.handrail_checkbox.blockSignals(False)
+
+    def sync_handrail_checkbox_from_basic(self, state):
+        """Sync handrail checkbox state from basic_parameters_tab to handrail_tab."""
+        if self.basic_tab and self.handrail_tab:
+            # Only sync if basic checkbox is being manually changed (not grayed out)
+            if self.basic_tab.handrail_checkbox.isEnabled():
+                # Temporarily block signals to prevent circular updates
+                self.handrail_tab.handrail_checkbox.blockSignals(True)
+                self.handrail_tab.handrail_checkbox.setChecked(self.basic_tab.handrail_checkbox.isChecked())
+                self.handrail_tab.handrail_checkbox.blockSignals(False)
+
+    def sync_pickets_checkbox_to_basic(self, state):
+        """Sync pickets checkbox state from pickets_tab to basic_parameters_tab."""
+        if self.pickets_tab and self.basic_tab:
+            # Temporarily block signals to prevent circular updates
+            self.basic_tab.pickets_checkbox.blockSignals(True)
+            self.basic_tab.pickets_checkbox.setChecked(self.pickets_tab.pickets_checkbox.isChecked())
+            # Update enabled/disabled state based on checkbox
+            enabled = self.pickets_tab.pickets_checkbox.isChecked()
+            self.basic_tab.pickets_checkbox.setEnabled(enabled)
+            self.basic_tab.pickets_checkbox.blockSignals(False)
+
+    def sync_pickets_checkbox_from_basic(self, state):
+        """Sync pickets checkbox state from basic_parameters_tab to pickets_tab."""
+        if self.basic_tab and self.pickets_tab:
+            # Only sync if basic checkbox is being manually changed (not grayed out)
+            if self.basic_tab.pickets_checkbox.isEnabled():
+                # Temporarily block signals to prevent circular updates
+                self.pickets_tab.pickets_checkbox.blockSignals(True)
+                self.pickets_tab.pickets_checkbox.setChecked(self.basic_tab.pickets_checkbox.isChecked())
+                self.pickets_tab.pickets_checkbox.blockSignals(False)
 
     def on_tab_changed(self, index):
         """

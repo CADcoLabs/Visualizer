@@ -38,6 +38,9 @@ class PyVistaViewerWidget(QWidget):
         self.plotter.set_background("#2a2a2a")  # Very dark gray default
         self.plotter.enable_anti_aliasing()
 
+        # Setup camera for AutoCAD-like perspective view
+        self.setup_camera()
+
         # Set default view (isometric)
         self.set_view("isometric")
 
@@ -55,6 +58,22 @@ class PyVistaViewerWidget(QWidget):
 
         # Show instructional text initially
         self.show_initial_message()
+
+    def setup_camera(self):
+        """
+        Configure camera for orthographic projection with orientation widget.
+
+        Uses parallel projection (no perspective distortion) so plan views show
+        true geometry without the Fibonacci spiral effect. Adds an interactive
+        View Cube for quick view switching.
+        """
+        # Enable orthographic/parallel projection (NO perspective distortion)
+        # This ensures plan views show true circular geometry without tapering
+        self.plotter.camera.parallel_projection = True
+
+        # Add interactive orientation widget (View Cube)
+        # This appears in the upper-right corner and allows clicking to snap to standard views
+        self.plotter.add_camera_orientation_widget(animate=True, n_frames=20)
 
     def show_initial_message(self):
         """Display instructional text before first geometry is loaded."""

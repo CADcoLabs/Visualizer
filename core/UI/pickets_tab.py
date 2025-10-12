@@ -19,7 +19,7 @@ class PicketsTab(QWidget):
 
         # Store current parameter values to track changes on tab switch
         self.current_values = {
-            'pickets_enabled': False,
+            'pickets_enabled': True,
             'quantity_per_tread': '',
             'adjustment': '',
             'diameter': '',
@@ -46,7 +46,7 @@ class PicketsTab(QWidget):
 
         # Enable Pickets checkbox (left)
         self.pickets_checkbox = QCheckBox("Enable Pickets")
-        self.pickets_checkbox.setChecked(False)
+        self.pickets_checkbox.setChecked(True)
         top_layout.addWidget(self.pickets_checkbox)
 
         top_layout.addStretch() # Stretch before the group
@@ -380,7 +380,7 @@ class PicketsTab(QWidget):
     def reset_to_defaults(self):
         """Reset all controls to their default values."""
         # Reset top-level controls
-        self.pickets_checkbox.setChecked(False)
+        self.pickets_checkbox.setChecked(True)
         self.vertical_style_radio.setChecked(True)
         
         # Reset vertical pane controls

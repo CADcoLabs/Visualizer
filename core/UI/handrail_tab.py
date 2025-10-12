@@ -18,7 +18,7 @@ class HandrailTab(QWidget):
 
         # Store current parameter values to track changes on tab switch
         self.current_values = {
-            'handrail_enabled': False,
+            'handrail_enabled': True,
             'height': '',
             'diameter': '',
             'offset': '',
@@ -42,7 +42,7 @@ class HandrailTab(QWidget):
         handrail_layout = QFormLayout(handrail_group)
 
         self.handrail_checkbox = QCheckBox("Enable Handrail")
-        self.handrail_checkbox.setChecked(False)
+        self.handrail_checkbox.setChecked(True)
         handrail_layout.addRow(self.handrail_checkbox)
 
         self.handrail_height_edit = QLineEdit("36.0")
@@ -186,7 +186,7 @@ class HandrailTab(QWidget):
     def reset_to_defaults(self):
         """Reset all controls to their default values."""
         # Handrail configuration
-        self.handrail_checkbox.setChecked(False)
+        self.handrail_checkbox.setChecked(True)
         self.handrail_height_edit.setText("36.0")
         self.handrail_diameter_edit.setText("1.5")
         self.handrail_offset_edit.setText("0.0")

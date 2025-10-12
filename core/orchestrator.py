@@ -219,7 +219,7 @@ class MasterStairOrchestrator:
         else:
             self.logger.info("Handrail module not available - handrail generation disabled")
 
-        self.logger.info(f"Component generation order: {{' -> '.join(self.generation_order)}}")
+        self.logger.info(f"Component generation order: {' -> '.join(self.generation_order)}")
 
     def calculate_full_specification(self, config: dict) -> dict:
         """

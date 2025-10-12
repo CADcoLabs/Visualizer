@@ -27,7 +27,7 @@
     "position": "outer_edge"
   },
   "handrail_configuration": {
-    "enabled": false,
+    "enabled": true,
     "height_above_tread": 36.0,
     "diameter": 1.75,
     "material": "steel",
@@ -43,7 +43,7 @@
     }
   },
   "vertical_picket_configuration": {
-    "enabled": false,
+    "enabled": true,
     "spacing_inches": 3.5,
     "material": "aluminum",
     "diameter": 0.75,
@@ -51,7 +51,7 @@
     "position": "outer"
   },
   "horizontal_picket_configuration": {
-    "enabled": false,
+    "enabled": true,
     "guard_height": 42.0,
     "rail_material": "aluminum",
     "rail_profile": "square_1x1",

@@ -6,6 +6,8 @@
 
 **Status**: Phase 4 Complete (Iterating) - All geometry extraction, CadQuery modules, PyVista rendering, and PySide6 UI integration complete. Phase 5 (Dual-Mode System & Deployment) not started.
 
+**Note**: CadQuery is optional - UI launches without it for configuration/validation work.
+
 ## Architecture
 
 **Stack**: CadQuery (parametric CAD) → PyVista (3D rendering) → pyvistaqt (Qt embedding) → PySide6 (UI)
@@ -36,7 +38,7 @@ pytest tests/ --cov=shared --cov=modules_preview -v
 
 ## Dependencies
 
-Python 3.10+, PySide6 ≥6.5.0, cadquery ≥2.4.0, pyvista ≥0.43.0, pyvistaqt ≥0.11.0, numpy ≥1.24.0, scipy ≥1.11.0
+Python 3.10+, PySide6 ≥6.5.0, cadquery ≥2.4.0 (optional), pyvista ≥0.43.0, pyvistaqt ≥0.11.0, numpy ≥1.24.0, scipy ≥1.11.0
 
 ## Design Principles
 
@@ -46,6 +48,7 @@ Python 3.10+, PySide6 ≥6.5.0, cadquery ≥2.4.0, pyvista ≥0.43.0, pyvistaqt 
 4. **TEST VISUAL OUTPUT** - Validate rendering quality
 5. **MAINTAIN INDEPENDENCE** - VISUALIZER standalone capable
 6. **STRICT SEPARATION** - `geometry_calculator.py` is single source of math truth
+7. **CORE MISSION** - Generate 3D previews of spiral staircases from configuration data (not a general CAD file viewer)
 
 ## File Organization
 
@@ -53,8 +56,15 @@ Python 3.10+, PySide6 ≥6.5.0, cadquery ≥2.4.0, pyvista ≥0.43.0, pyvistaqt 
 - **NEVER delete files** - Move to `DELETED/` folder (gitignored)
 - Keep root clean: documentation and requirements.txt only
 
-## Recent Work (Oct 10, 2025)
+## Recent Work
 
+**January 12, 2025:**
+- CadQuery made optional dependency - UI launches without it for configuration work
+- `core/preview_orchestrator.py` and `core/visualizer_interface.py` updated with optional imports
+- STEP/IGES import experiment moved to `DELETED/import_experiment/` (not aligned with core mission)
+- Focus confirmed: Generate 3D previews of spiral staircases from configuration data
+
+**October 10, 2025:**
 - Camera→View terminology update throughout
 - Theme selector in preferences (Light, Dark, Gradient Blue-Pink, Gradient Purple)
 - View options persistence (wireframe, background color, mesh color)

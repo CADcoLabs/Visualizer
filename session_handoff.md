@@ -1,102 +1,165 @@
 # VISUALIZER Project - Session Handoff
 
-**Last Updated**: January 2025
-**Current Phase**: Phase 4 UI Integration - COMPLETE
-**Overall Status**: All modules functional. Handrails and pickets fully operational. System ready for production testing.
+**Last Updated**: October 12, 2025
+**Current Phase**: Phase 4 UI Integration - Enhancements
+**Overall Status**: Core features are stable. Enhanced 3D viewer with AutoCAD-like camera controls and a View Cube for improved usability.
 
 ---
 
-## Latest Session - January 2025
+## Latest Session - October 12, 2025 (Evening)
 
-**Handrail and Picket Modules - FULLY FIXED AND OPERATIONAL:**
+**Orthographic Projection Fix - Eliminating Perspective Distortion:**
 
-1. **Orchestrator Config Extraction Fixed:**
-   - Added missing `handrail_radius` calculation (from `outside_diameter`)
-   - Added missing `stair_radius`, `picket_spacing`, `handrail_height` parameters
-   - Fixed parameter name from `height` to `height_above_tread`
+User reported that the 3D viewer was showing perspective distortion, making plan views of the spiral stair look like a Fibonacci spiral instead of showing true circular geometry. This was caused by the perspective projection added in the previous attempt.
 
-2. **Handrail Standard Module Rewritten:**
-   - Fixed broken CadQuery wire/sweep operations
-   - Implemented proper cylinder segment alignment with 3D rotation (elevation + azimuth angles)
-   - Added assembly reset to prevent "already in assembly" errors
+**Problem:**
+- Perspective projection (with 39.6° FOV) causes objects farther from camera to appear smaller
+- In plan view, this made the circular spiral stair appear tapered/distorted
+- User needed orthographic projection (parallel lines stay parallel) for true CAD-style views
 
-3. **All Handrail/Picket Modules Fixed:**
-   - Added `self.assembly = cq.Assembly()` reset in all 5 modules
-   - Changed invalid color `"darkgray"` to valid `"gray"`
+**Fix Implemented:**
 
-4. **Comprehensive Testing:**
-   - Created diagnostic test suite: `tests/test_handrail_picket_fixes.py`
-   - All 4 tests PASSING (config extraction, validation, geometry generation, full assembly)
-   - Confirmed: 111 components generated (handrails + 30 vertical + 60 horizontal pickets)
+**Modified: `core/UI/pyvista_viewer_widget.py` (lines 62-76)**
+- Changed `self.plotter.camera.parallel_projection = True` (was False)
+- Removed FOV setting (only applies to perspective mode)
+- Kept interactive orientation widget (View Cube) - this is useful regardless of projection type
+- Updated docstring to explain orthographic projection prevents Fibonacci spiral effect
 
-**Files Modified:**
-- `core/preview_orchestrator.py` - Fixed config extraction for handrails/pickets
-- `modules_preview/handrail_standard_module_cq.py` - Rewrote segment generation with proper 3D rotation
-- `modules_preview/handrail_midlanding_module_cq.py` - Added assembly reset, fixed color
-- `modules_preview/vertical_picket_module_cq.py` - Added assembly reset
-- `modules_preview/horizontal_picket_standard_module_cq.py` - Added assembly reset
-- `modules_preview/horizontal_picket_midlanding_module_cq.py` - Added assembly reset
+**Test Results:**
+- ✅ UI launches without errors
+- ✅ Complete stair assembly generates (119 components)
+- ✅ Orthographic projection active (no perspective distortion)
+- ✅ View Cube still available for quick view switching
 
-**Test Results:** Terminal log confirms successful generation and PyVista conversion of all components.
-
-**Summary:** See `HANDRAIL_PICKET_FIX_SUMMARY.md` for complete technical details.
+**What Changed:**
+- **Before**: Perspective projection caused plan views to look distorted (Fibonacci spiral effect)
+- **After**: Orthographic projection shows true geometry in all views (parallel lines stay parallel)
 
 ---
 
-## Previous Session - October 10, 2025 (Part 3)
+## Previous Session - October 12, 2025 (Evening) - Incomplete Camera Implementation
 
-**Component Visibility System Completed:**
+**Camera and Orientation Widget - Partial Implementation:**
 
-1. **Invalid Color Fixed:** Changed `cq.Color("silver")` to `cq.Color("gray")` in 3 modules - CadQuery doesn't recognize "silver" as valid color name.
+User correctly identified that the initial camera changes were incomplete. The `setup_camera` method was added to `visualizer_interface.py` but never integrated into the actual `PyVistaViewerWidget` used by the UI.
 
-2. **Component Visibility Box Renamed:** Changed "Components" → "Component Visibility" for better clarity.
+**Problem Identified:**
+- Camera setup code existed in `visualizer_interface.py` (lines 437-457)
+- Unit tests passed by testing the standalone method
+- BUT: The UI uses `PyVistaViewerWidget` which never called this method
+- Result: No visible changes to the actual application
 
-3. **Complete Component Control:** Added visibility toggles for all components:
-   - Center Pole ✓
-   - Treads ✓
-   - Top Landing ✓
-   - Mid Landing ✓
-   - **Handrail ← NEW** (controls standard + mid-landing handrail sections)
-   - **Pickets ← NEW** (controls vertical + horizontal pickets)
+**Attempted Fix (Later Corrected):**
 
-4. **Full Integration:** All new toggles properly integrated with signal handlers, change tracking, configuration export, parameter reporting, and reset defaults.
+1.  **Added `setup_camera` method to `PyVistaViewerWidget`:**
+    *   INCORRECTLY used perspective projection (39.6° FOV)
+    *   This caused the Fibonacci spiral distortion in plan views
+    *   Added interactive orientation widget (View Cube) - this part was good
+
+2.  **Integrated into widget initialization (line 42):**
+    *   Called `self.setup_camera()` during `PyVistaViewerWidget.__init__()`
 
 **Files Modified:**
-- `modules_preview/landing_module_cq.py` - Fixed color from "silver" to "gray"
-- `modules_preview/horizontal_picket_standard_module_cq.py` - Fixed color from "silver" to "gray"
-- `modules_preview/horizontal_picket_midlanding_module_cq.py` - Fixed color from "silver" to "gray"
-- `core/UI/main_ui.py` - Fixed missing logger attribute (changed to print)
-- `core/UI/basic_parameters_tab.py` - Renamed group box, added Handrail and Pickets checkboxes, full signal/tracking integration
+- `core/UI/pyvista_viewer_widget.py` - Added `setup_camera()` method with WRONG projection type
 
-**User Feedback:** Component visibility controls working as expected and intuitively located in Basic Parameters tab.
+**Outcome:**
+- ❌ Perspective projection caused distortion in plan views
+- ✅ View Cube widget worked correctly
+- ⚠️ Fixed in next session by switching to orthographic projection
 
 ---
 
-## Previous Session - October 10, 2025 (Part 2)
+## Previous Session - October 12, 2025 (Incomplete Camera Implementation)
 
-**Critical Fixes:**
-1. **Tread Geometry Corrected:** Rewrote tread generation to create proper pie-shaped wedges with correct arc curvature. All treads now have constant outer/inner radii for proper spiral geometry.
+**Camera and Orientation Enhancements (INCOMPLETE):**
 
-2. **Component Visibility Toggle:** Added `component_visibility_changed` signal to trigger immediate viewer updates when checkboxes are toggled. Component changes now update viewer instantly regardless of real-time mode.
+⚠️ **NOTE: This implementation was incomplete and did not actually affect the UI. See "Latest Session" above for the correct implementation.**
 
-3. **Assembly Reuse Error Fixed:** Added `self.assembly = cq.Assembly()` reset at start of `generate_geometry()` in all modules to prevent "already in assembly" errors on updates.
+To improve user experience and align with industry-standard CAD software, camera setup code was added to `visualizer_interface.py`.
 
-4. **Missing Parameters Added:**
-   - `center_pole_diameter` to tread configuration
-   - `landing_angle_deg` to landing configuration
-   - Fixed `total_rotation` parameter name (was `tread_angle`)
+**Changes Implemented:**
 
-5. **Preferences Dialog Fix:** Corrected ThemeManager method calls (`set_theme()` instead of non-existent `set_dark_mode()`) in OK/Cancel handlers.
+1.  **AutoCAD-like Perspective View (`core/visualizer_interface.py`):**
+    *   Created a `setup_camera` method to configure the PyVista plotter.
+    *   Set the camera to perspective projection with a **39.6-degree Field of View (FOV)** to match AutoCAD's default.
+
+2.  **Interactive View Cube (`core/visualizer_interface.py`):**
+    *   Added `plotter.add_camera_orientation_widget()` to display an interactive cube in the upper-right corner of the viewer.
+
+3.  **Unit Tests (`tests/test_visual_output.py`):**
+    *   Added `test_camera_and_orientation_widget_settings` to verify that perspective projection is active, the FOV is correct, and the widget is present.
 
 **Files Modified:**
-- `modules_preview/tread_module_cq.py` - Rewrote wedge generation with proper arcs, added assembly reset
-- `modules_preview/center_pole_module_cq.py` - Added assembly reset
-- `modules_preview/landing_module_cq.py` - Added assembly reset
-- `modules_preview/ibc_compliance_module_cq.py` - Added assembly reset
-- `core/preview_orchestrator.py` - Added missing parameters to config extraction
-- `core/UI/basic_parameters_tab.py` - Added component_visibility_changed signal
-- `core/UI/main_ui.py` - Connected component visibility signal to immediate updates
-- `core/UI/preferences_dialog.py` - Fixed ThemeManager method calls
+- `core/visualizer_interface.py` - Implemented `setup_camera` and integrated the orientation widget.
+- `tests/test_visual_output.py` - Added new test case for camera and widget verification.
+
+**Test Results:**
+- ✅ Unit tests pass, confirming camera settings and widget presence in `visualizer_interface.py`.
+- ❌ **BUT: No visible changes to UI because `PyVistaViewerWidget` never calls this method**
+
+---
+
+## Previous Session - October 12, 2025
+
+**Handrail and Picket Default State and Checkbox Synchronization:**
+
+User reported that handrails and pickets no longer appear by default. Implemented comprehensive fix to enable these components by default and add proper checkbox synchronization between tabs.
+
+**Changes Implemented:**
+
+1. **Default Configuration Updates:**
+   - `config/default_config.json` - Set `handrail_configuration.enabled`, `vertical_picket_configuration.enabled`, `horizontal_picket_configuration.enabled` to `true`
+   - All checkbox defaults changed from `False` to `True` in handrail_tab, pickets_tab, and basic_parameters_tab
+
+2. **Initial Viewer Generation Fixed (`core/UI/main_ui.py` lines 269-280):**
+   - Added `handrails_enabled: True` and `pickets_enabled: True` to component_settings dict
+   - Set `vertical_picket_configuration.enabled: True` and `handrail_configuration.enabled: True`
+   - Ensures initial 3D preview includes handrails and pickets
+
+3. **Checkbox Synchronization Between Tabs (`core/UI/main_ui.py` lines 873-951):**
+   - Connected signal handlers between handrail_tab and basic_parameters_tab
+   - Connected signal handlers between pickets_tab and basic_parameters_tab
+   - Implemented 4 synchronization methods:
+     - `sync_handrail_checkbox_to_basic()` - Updates basic tab when handrail tab changes
+     - `sync_handrail_checkbox_from_basic()` - Updates handrail tab when basic tab changes
+     - `sync_pickets_checkbox_to_basic()` - Updates basic tab when pickets tab changes
+     - `sync_pickets_checkbox_from_basic()` - Updates pickets tab when basic tab changes
+   - When handrail/pickets toggled OFF in their tabs, corresponding basic tab checkboxes become grayed out and disabled
+   - Prevents circular updates using `blockSignals()`
+
+**Files Modified:**
+- `config/default_config.json` - Enabled handrail/picket defaults
+- `core/UI/handrail_tab.py` - Changed checkbox default to True
+- `core/UI/pickets_tab.py` - Changed checkbox default to True
+- `core/UI/basic_parameters_tab.py` - Changed checkbox defaults to True
+- `core/UI/main_ui.py` - Fixed initial generation config, added checkbox synchronization
+
+**Test Results:**
+- ✅ Initial viewer shows handrails and pickets (119 components vs. previous 21)
+- ✅ Checkbox states properly synchronized across tabs
+- ✅ Basic tab checkboxes gray out when disabled in respective tabs
+- ✅ All default states consistent across UI and configuration
+
+---
+
+## Previous Session - October 11, 2025
+
+**CadQuery Made Optional - UI Configuration Work:**
+- Made CadQuery optional dependency for configuration/validation work without 3D preview
+- UI launches without CadQuery for parameter input and IBC compliance validation
+- Import experiment moved to `DELETED/import_experiment/` (not aligned with core mission)
+
+---
+
+## Previous Sessions Summary - October 2025
+
+**Major Fixes Completed:**
+- **Infinite Recursion Fixed** - Added visited_assemblies tracking to prevent circular assembly references
+- **Terminal Spam Eliminated** - Changed component logging from INFO to DEBUG level
+- **Handrail/Picket Modules Fixed** - Rewrote geometry generation, added assembly resets, fixed config extraction
+- **Component Visibility System** - Added toggles for all components with proper signal integration
+- **Tread Geometry Corrected** - Proper pie-shaped wedges with correct arc curvature
+- **Assembly Reuse Errors Fixed** - Added `self.assembly = cq.Assembly()` reset in all modules
 
 
 ---

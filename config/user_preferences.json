@@ -1,14 +1,14 @@
 {
   "window": {
-    "width": 1684,
-    "height": 913,
-    "x": -1714,
-    "y": 64,
-    "maximized": false
+    "width": 1920,
+    "height": 1009,
+    "x": 0,
+    "y": -8,
+    "maximized": true
   },
   "splitter": {
-    "ui_panel_width": 875,
-    "viewer_panel_width": 772
+    "ui_panel_width": 733,
+    "viewer_panel_width": 1150
   },
   "viewer": {
     "visible": true,
