@@ -5,9 +5,16 @@ Orchestrates the generation of all stair components using CadQuery modules
 and provides unified interface for the visualizer.
 """
 
-import cadquery as cq
+# Optional CadQuery import - UI can launch without it
+try:
+    import cadquery as cq
+    CADQUERY_AVAILABLE = True
+except ImportError:
+    CADQUERY_AVAILABLE = False
+    cq = None
+
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from pathlib import Path
 import sys
 
@@ -15,15 +22,17 @@ import sys
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from modules_preview.center_pole_module_cq import CenterPoleModuleCQ
-from modules_preview.tread_module_cq import TreadModuleCQ
-from modules_preview.landing_module_cq import LandingModuleCQ
-from modules_preview.handrail_standard_module_cq import HandrailStandardModuleCQ
-from modules_preview.handrail_midlanding_module_cq import HandrailMidlandingModuleCQ
-from modules_preview.vertical_picket_module_cq import VerticalPicketModuleCQ
-from modules_preview.horizontal_picket_standard_module_cq import HorizontalPicketStandardModuleCQ
-from modules_preview.horizontal_picket_midlanding_module_cq import HorizontalPicketMidlandingModuleCQ
-from modules_preview.ibc_compliance_module_cq import IBCComplianceModuleCQ
+# Optional CadQuery module imports
+if CADQUERY_AVAILABLE:
+    from modules_preview.center_pole_module_cq import CenterPoleModuleCQ
+    from modules_preview.tread_module_cq import TreadModuleCQ
+    from modules_preview.landing_module_cq import LandingModuleCQ
+    from modules_preview.handrail_standard_module_cq import HandrailStandardModuleCQ
+    from modules_preview.handrail_midlanding_module_cq import HandrailMidlandingModuleCQ
+    from modules_preview.vertical_picket_module_cq import VerticalPicketModuleCQ
+    from modules_preview.horizontal_picket_standard_module_cq import HorizontalPicketStandardModuleCQ
+    from modules_preview.horizontal_picket_midlanding_module_cq import HorizontalPicketMidlandingModuleCQ
+    from modules_preview.ibc_compliance_module_cq import IBCComplianceModuleCQ
 
 from shared.geometry_calculator import SpiralStairGeometry
 
@@ -40,10 +49,19 @@ class PreviewOrchestrator:
         self.logger = logging.getLogger("core.preview_orchestrator")
         self.modules = {}
         self.assembly = None
-        self._initialize_modules()
-        
+        self.cadquery_available = CADQUERY_AVAILABLE
+
+        if not CADQUERY_AVAILABLE:
+            self.logger.warning("CadQuery not available - 3D preview disabled")
+        else:
+            self._initialize_modules()
+
     def _initialize_modules(self) -> None:
         """Initialize all CadQuery modules."""
+        if not CADQUERY_AVAILABLE:
+            self.logger.error("Cannot initialize modules - CadQuery not available")
+            return
+
         self.modules = {
             "center_pole": CenterPoleModuleCQ({}),
             "treads": TreadModuleCQ({}),
@@ -58,18 +76,22 @@ class PreviewOrchestrator:
         
         self.logger.info(f"Initialized {len(self.modules)} CadQuery modules")
     
-    def generate_complete_stair(self, config: Dict[str, Any]) -> cq.Assembly:
+    def generate_complete_stair(self, config: Dict[str, Any]) -> Optional['cq.Assembly']:
         """
         Generate complete stair assembly using all modules.
-        
+
         Args:
             config: Stair configuration dictionary
-            
+
         Returns:
-            CadQuery Assembly with all components
+            CadQuery Assembly with all components, or None if CadQuery unavailable
         """
+        if not CADQUERY_AVAILABLE:
+            self.logger.error("Cannot generate stair - CadQuery not available")
+            return None
+
         self.logger.info("Generating complete stair assembly")
-        
+
         # Create main assembly
         main_assembly = cq.Assembly(name="spiral_stair")
         

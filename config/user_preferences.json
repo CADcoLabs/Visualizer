@@ -16,7 +16,7 @@
     "material": "Brushed Aluminum",
     "lighting": "Studio",
     "camera_view": "Isometric",
-    "wireframe_mode": true,
+    "wireframe_mode": false,
     "background_color": "black",
     "mesh_color": "gray"
   },

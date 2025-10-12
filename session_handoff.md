@@ -1,12 +1,94 @@
 # VISUALIZER Project - Session Handoff
 
-**Last Updated**: January 2025
+**Last Updated**: January 12, 2025
 **Current Phase**: Phase 4 UI Integration - COMPLETE
-**Overall Status**: All modules functional. Handrails and pickets fully operational. System ready for production testing.
+**Overall Status**: All modules functional. CadQuery made optional - UI launches without it for configuration/validation work. System ready for production testing.
 
 ---
 
-## Latest Session - January 2025
+## Latest Session - January 12, 2025
+
+**CadQuery Made Optional Dependency - UI Launches for Configuration Work:**
+
+User encountered `ModuleNotFoundError: No module named 'cadquery'` when launching UI. Made CadQuery optional so UI can launch for configuration and validation even without CadQuery installed. This allows the configuration interface to be used independently.
+
+**Changes Kept:**
+
+1. **Optional CadQuery Import (`core/preview_orchestrator.py`):**
+   - Wrapped `import cadquery as cq` in try/except block
+   - Added `CADQUERY_AVAILABLE` flag for runtime checks
+   - Conditional imports of all CadQuery modules
+   - Module initialization skipped if CadQuery unavailable
+
+2. **Optional CadQuery Import (`core/visualizer_interface.py`):**
+   - Wrapped CadQuery import in try/except
+   - Added `CADQUERY_AVAILABLE` attribute to VisualizerInterface
+   - Fixed type hints: `assembly: cq.Assembly` → `assembly` (prevents AttributeError when cq=None)
+
+3. **Graceful Degradation:**
+   - `generate_complete_stair()` returns None if CadQuery unavailable
+   - Warning logged: "CadQuery not available - 3D preview disabled"
+   - UI launches successfully and allows configuration/validation work
+
+**What Works WITHOUT CadQuery:**
+- ✅ UI Launch - Full PySide6 interface loads
+- ✅ Configuration Input - All parameter tabs functional
+- ✅ IBC Compliance Validation - Geometry calculations work (shared/geometry_calculator.py)
+- ✅ Configuration Export - Save/load JSON configs
+
+**What Requires CadQuery:**
+- ❌ 3D Preview Generation - CadQuery modules needed for geometry
+- ❌ Stair Assembly Visualization - Requires CadQuery → PyVista pipeline
+
+**Files Modified:**
+- `core/preview_orchestrator.py` - Optional CadQuery import, conditional module loading
+- `core/visualizer_interface.py` - Optional import, type hint fixes
+
+**Import Experiment Moved:**
+User decided the STEP/IGES import functionality was not aligned with VISUALIZER's core mission (generating spiral stair previews from configuration data). Import experiment files moved to `DELETED/import_experiment/` for potential future reference.
+
+**Focus Moving Forward:**
+VISUALIZER's core mission remains: Generate 3D previews of **spiral staircases from configuration data** for non-CAD users (estimators, project managers, sales). Not a general-purpose CAD file viewer.
+
+---
+
+## Latest Session - January 11, 2025 (Part 1)
+
+**Terminal Spam and Infinite Recursion Bugs - FIXED:**
+
+User reported application hanging at launch with terminal filling with endless code output. Investigation revealed two critical bugs in the CadQuery-to-PyVista conversion pipeline:
+
+1. **Infinite Recursion Loop in Assembly Processing:**
+   - **Problem**: `process_assembly_recursive()` in `visualizer_interface.py` had no protection against circular assembly references, causing infinite recursion
+   - **Symptom**: Debug output showed "spiral_stair/spiral_stair/spiral_stair/..." repeating infinitely
+   - **Fix**: Added `visited_assemblies` set using `id()` to track already-processed assemblies and prevent reprocessing
+   - **Location**: `core/visualizer_interface.py:246-256`
+
+2. **Excessive INFO-Level Logging:**
+   - **Problem**: Every component (treads, pickets, handrails) logged INFO messages during assembly traversal, generating hundreds of log lines
+   - **Fix**: Changed all component-level logs from `logger.info()` to `logger.debug()`
+   - **Result**: Clean terminal output during normal operation; detailed logs available in DEBUG mode
+   - **Location**: `core/visualizer_interface.py:264-325`
+
+3. **Bonus Fix - Malformed F-String:**
+   - **Problem**: `logger.info(f"Component generation order: {{' -> '.join(self.generation_order)}}")` had incorrect brace escaping causing logging errors
+   - **Fix**: Corrected to `logger.info(f"Component generation order: {' -> '.join(self.generation_order)}")`
+   - **Location**: `core/orchestrator.py:222`
+
+**Files Modified:**
+- `core/visualizer_interface.py` - Added infinite recursion protection, changed component logs to DEBUG level
+- `core/orchestrator.py` - Fixed f-string formatting
+
+**Test Results:**
+- ✅ Assembly generation works (21 components for default config)
+- ✅ PyVista mesh conversion succeeds (1416 points, 5536 cells)
+- ✅ Terminal output clean and readable
+- ✅ No infinite loops or hangs during conversion
+- ✅ Application launches successfully
+
+---
+
+## Previous Session - January 2025
 
 **Handrail and Picket Modules - FULLY FIXED AND OPERATIONAL:**
 

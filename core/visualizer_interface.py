@@ -5,7 +5,14 @@ Converts CadQuery solid geometry to PyVista triangular meshes with
 materials, lighting, and camera controls for 3D visualization.
 """
 
-import cadquery as cq
+# Optional CadQuery import
+try:
+    import cadquery as cq
+    CADQUERY_AVAILABLE = True
+except ImportError:
+    CADQUERY_AVAILABLE = False
+    cq = None
+
 import pyvista as pv
 import numpy as np
 import tempfile
@@ -82,15 +89,16 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
         self.background_plotter = None
         self.current_lighting = "studio"
         self.current_material_mapping = {}
-        
+
         # Define material presets
         self.materials = self._create_material_presets()
-        
+
         # Define lighting presets
         self.lighting_presets = self._create_lighting_presets()
-        
+
         self.PYSIDE6_AVAILABLE = PYSIDE6_AVAILABLE
-        self.logger.info(f"Visualizer interface initialized - PySide6 {'available' if PYSIDE6_AVAILABLE else 'not available'}")
+        self.CADQUERY_AVAILABLE = CADQUERY_AVAILABLE
+        self.logger.info(f"Visualizer interface initialized - PySide6 {'available' if PYSIDE6_AVAILABLE else 'not available'}, CadQuery {'available' if CADQUERY_AVAILABLE else 'not available'}")
     
     def _create_material_presets(self) -> Dict[str, MaterialProperties]:
         """Create predefined material presets for stair components."""
@@ -224,7 +232,7 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
             )
         }
     
-    def cadquery_to_pyvista(self, assembly: cq.Assembly) -> pv.PolyData:
+    def cadquery_to_pyvista(self, assembly) -> pv.PolyData:
         """
         Convert CadQuery Assembly to PyVista mesh.
         
@@ -243,30 +251,38 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
             # Export each component as STL
             stl_files = []
             component_names = []
-            
+            visited_assemblies = set()  # Track visited assembly objects to prevent infinite recursion
+
             # Create a helper function to recursively process assembly objects
             def process_assembly_recursive(assembly_obj, parent_path=""):
                 """Recursively process assembly objects to extract all shapes."""
+                # Prevent infinite recursion by tracking visited assembly objects
+                assembly_id = id(assembly_obj)
+                if assembly_id in visited_assemblies:
+                    self.logger.debug(f"Skipping already visited assembly: {parent_path}")
+                    return
+                visited_assemblies.add(assembly_id)
+
                 for key, obj in assembly_obj.objects.items():
                     # Construct the full path for this object
                     if parent_path:
                         current_path = f"{parent_path}/{key}"
                     else:
                         current_path = key
-                    
+
                     # Get the component name from the path (last part after the last '/')
                     component_name = current_path.split('/')[-1]
-                    
+
                     # Handle different types of objects in assembly
                     if hasattr(obj, 'obj') and obj.obj is not None:
                         if isinstance(obj.obj, cq.Assembly):
                             # Nested assembly - process recursively
-                            self.logger.info(f"Found nested assembly for component: {current_path}")
+                            self.logger.debug(f"Found nested assembly for component: {current_path}")
                             process_assembly_recursive(obj.obj, current_path)
                         elif isinstance(obj.obj, (cq.Shape, cq.occ_impl.shapes.Shape)):
                             # Single shape (could be Solid, Compound, etc.)
                             shape = obj.obj
-                            self.logger.info(f"Found shape object: {type(shape)} for component: {current_path}")
+                            self.logger.debug(f"Found shape object: {type(shape)} for component: {current_path}")
                             # Export to STL file - extract leaf name for file
                             leaf_name = key.split('/')[-1] if '/' in key else key
                             stl_file = temp_path / f"{leaf_name}.stl"
@@ -274,13 +290,13 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
                             stl_files.append(stl_file)
                             component_names.append(leaf_name)
                         else:
-                            self.logger.warning(f"Object is neither Assembly nor Shape: {type(obj.obj)} for component: {current_path}")
+                            self.logger.debug(f"Object is neither Assembly nor Shape: {type(obj.obj)} for component: {current_path}")
                     elif hasattr(obj, 'val') and hasattr(obj.val, '__call__'):
                         # Handle objects with val() method that returns shape
                         try:
                             shape = obj.val()
                             if isinstance(shape, (cq.Shape, cq.occ_impl.shapes.Shape)):
-                                self.logger.info(f"Found shape object via val(): {type(shape)} for component: {current_path}")
+                                self.logger.debug(f"Found shape object via val(): {type(shape)} for component: {current_path}")
                                 # Export to STL file
                                 leaf_name = key.split('/')[-1] if '/' in key else key
                                 stl_file = temp_path / f"{leaf_name}.stl"
@@ -288,34 +304,34 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
                                 stl_files.append(stl_file)
                                 component_names.append(leaf_name)
                             else:
-                                self.logger.warning(f"val() did not return a Shape: {type(shape)} for component: {current_path}")
+                                self.logger.debug(f"val() did not return a Shape: {type(shape)} for component: {current_path}")
                         except Exception as e:
-                            self.logger.warning(f"Could not get shape via val() for component: {current_path}: {e}")
+                            self.logger.debug(f"Could not get shape via val() for component: {current_path}: {e}")
                     elif hasattr(obj, 'shapes') and obj.shapes:
                         # Multiple shapes in assembly
                         for i, shape in enumerate(obj.shapes):
                             if isinstance(shape, (cq.Shape, cq.occ_impl.shapes.Shape)):
                                 shape_component_name = f"{component_name}_{i+1}"
-                                self.logger.info(f"Found shape object in shapes list: {type(shape)} for component: {current_path}_{i+1}")
+                                self.logger.debug(f"Found shape object in shapes list: {type(shape)} for component: {current_path}_{i+1}")
                                 # Export to STL file
                                 stl_file = temp_path / f"{shape_component_name}.stl"
                                 cq.exporters.export(shape, str(stl_file))
                                 stl_files.append(stl_file)
                                 component_names.append(shape_component_name)
                             else:
-                                self.logger.warning(f"shapes list contains non-Shape: {type(shape)} for component: {current_path}")
+                                self.logger.debug(f"shapes list contains non-Shape: {type(shape)} for component: {current_path}")
                     else:
                         # Try to process as an assembly even if it doesn't have .obj
                         try:
                             # For objects that might be assemblies themselves
                             if hasattr(obj, 'objects'):
-                                self.logger.info(f"Processing assembly without .obj: {current_path}")
+                                self.logger.debug(f"Processing assembly without .obj: {current_path}")
                                 process_assembly_recursive(obj, current_path)
                             else:
-                                self.logger.warning(f"No shape found for component: {current_path}")
+                                self.logger.debug(f"No shape found for component: {current_path}")
                         except:
-                            self.logger.warning(f"Could not process object as assembly: {current_path}")
-                        
+                            self.logger.debug(f"Could not process object as assembly: {current_path}")
+
             # Process the main assembly
             process_assembly_recursive(assembly)
             
@@ -347,15 +363,15 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
     def apply_materials(self, mesh: pv.PolyData, material_mapping: Dict[str, str]) -> pv.PolyData:
         """
         Apply materials to mesh components.
-        
+
         Args:
             mesh: PyVista mesh
             material_mapping: Dictionary mapping component names to material names
-            
+
         Returns:
             Mesh with applied materials
         """
-        self.logger.info("Applying materials to mesh components")
+        self.logger.debug("Applying materials to mesh components")
         
         # Create arrays for material properties
         colors = np.zeros((mesh.n_points, 3))
@@ -421,7 +437,7 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
         plotter.enable_shadows()
     
     def visualize_stair(self, 
-                       assembly: cq.Assembly, 
+                       assembly, 
                        lighting: str = "studio",
                        material_mapping: Optional[Dict[str, str]] = None,
                        show_axes: bool = True,
@@ -655,7 +671,7 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
             self.background_plotter.set_background("white")
             self.background_plotter.view_isometric()
     
-    def visualize_stair_in_widget(self, assembly: cq.Assembly, material_mapping: Dict[str, str] = None) -> None:
+    def visualize_stair_in_widget(self, assembly, material_mapping: Dict[str, str] = None) -> None:
         """
         Visualize stair assembly in the embedded Qt widget.
         
