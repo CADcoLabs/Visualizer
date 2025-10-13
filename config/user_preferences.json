@@ -1,14 +1,14 @@
 {
   "window": {
-    "width": 1920,
+    "width": 2560,
     "height": 1009,
     "x": 0,
     "y": -8,
     "maximized": true
   },
   "splitter": {
-    "ui_panel_width": 733,
-    "viewer_panel_width": 1150
+    "ui_panel_width": 983,
+    "viewer_panel_width": 1542
   },
   "viewer": {
     "visible": true,
@@ -17,7 +17,7 @@
     "lighting": "Studio",
     "camera_view": "Isometric",
     "wireframe_mode": true,
-    "background_color": "black",
+    "background_color": "darkgray",
     "mesh_color": "gray"
   },
   "appearance": {

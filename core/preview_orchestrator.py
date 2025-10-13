@@ -229,7 +229,7 @@ class PreviewOrchestrator:
             "tread_count": SpiralStairGeometry._calculate_num_treads(basic_params.get("overall_height", 120.0)),
             "tread_width": tread_config.get("width", 48.0),
             "tread_depth": tread_config.get("depth", 10.0),
-            "tread_thickness": tread_config.get("thickness", 1.5),
+            "tread_thickness": tread_config.get("thickness", 0.25),  # Match OriginalApp's 0.25"
             "nose_extension": tread_config.get("nose_extension", 1.0),
             "total_rotation": basic_params.get("total_rotation", 450.0),
             "overall_height": basic_params.get("overall_height", 120.0),
@@ -244,10 +244,12 @@ class PreviewOrchestrator:
         return {
             "outside_diameter": basic_params.get("outside_diameter", 72.0),
             "inside_diameter": basic_params.get("center_pole_diameter", 6.0),
-            "thickness": landing_config.get("thickness", 1.5),
+            "landing_thickness": landing_config.get("thickness", 0.25),  # Match OriginalApp's 0.25"
+            "landing_width": landing_config.get("width", 50.0),  # Match OriginalApp's fixed 50"
             "height": basic_params.get("overall_height", 120.0),
             "landing_position_z": basic_params.get("overall_height", 120.0),  # Landing at top of stair
-            "landing_angle_deg": basic_params.get("total_rotation", 450.0)  # Landing at end of rotation
+            "landing_angle_deg": basic_params.get("total_rotation", 450.0),  # Landing at end of rotation
+            "is_clockwise": basic_params.get("is_clockwise", True)  # Direction for perpendicular offset
         }
     
     def _extract_handrail_config(self, config: Dict[str, Any]) -> Dict[str, Any]:

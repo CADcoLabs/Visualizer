@@ -73,20 +73,18 @@ class TreadModuleCQ(BaseStairComponent):
         outer_radius = outside_diameter / 2.0
         inner_radius = config.get('center_pole_diameter', 6.0) / 2.0
 
-        # Calculate angle span per tread (in degrees)
-        total_rotation = config.get('total_rotation', 360.0)
-        tread_count = config.get('tread_count', 12)
-        angle_per_tread = total_rotation / tread_count
-
         for i, tread in enumerate(tread_data):
             z = tread['z_position']
             start_angle = tread['start_angle_deg']
+            # Use the angle span calculated by geometry_calculator for this specific tread
+            # This ensures proper alignment and respects total rotation
+            angle_per_tread_deg = tread['tread_angle_deg']
 
             # Create pie-shaped wedge tread using simple approach
             # Build the wedge profile, then extrude and rotate
 
             # Convert angle to radians for math functions
-            angle_rad = math.radians(angle_per_tread)
+            angle_rad = math.radians(angle_per_tread_deg)
 
             # Create wedge profile at origin, then rotate to position
             # Start at inner radius on X-axis, sweep to angle_per_tread
