@@ -29,6 +29,12 @@ from .viewer_controls_panel import ViewerControlsPanel
 from core.user_preferences_manager import UserPreferencesManager
 from core.preview_orchestrator import PreviewOrchestrator
 
+# Import managers
+from .managers.viewer_manager import ViewerManager
+from .managers.export_manager import ExportManager
+from .managers.preferences_ui_manager import PreferencesUIManager
+from .managers.config_builder import ConfigBuilder
+
 # Conditionally import handrail_tab
 try:
     from .handrail_tab import HandrailTab
@@ -112,6 +118,24 @@ class SpiralStairUI(QMainWindow):
         from core.visualizer_interface import VisualizerInterface
         self.visualizer_interface = VisualizerInterface()
 
+        # Create preferences manager first (needed by other managers)
+        self.preferences_manager = UserPreferencesManager()
+
+        # Create viewer manager
+        self.viewer_manager = ViewerManager(self, self.viewer_orchestrator, self.visualizer_interface, self.preferences_manager)
+
+        # Create export manager
+        self.export_manager = ExportManager(self, self.viewer_manager, None)  # We'll set config_builder after it's created
+
+        # Create preferences UI manager
+        self.preferences_ui_manager = PreferencesUIManager(self, self.preferences_manager)
+
+        # Create config builder
+        self.config_builder = ConfigBuilder(self)
+        
+        # Now that config_builder is created, update the export manager to reference it
+        self.export_manager.config_builder = self.config_builder
+
         # Tab components
         self.basic_tab = None
         self.pickets_tab = None
@@ -123,7 +147,6 @@ class SpiralStairUI(QMainWindow):
         self.status_bar_manager = None
         
         # Viewer components
-        self.preferences_manager = UserPreferencesManager()
         self.realtime_enabled = False
         self.viewer_visible = True
         self.update_button = None
@@ -151,30 +174,9 @@ class SpiralStairUI(QMainWindow):
         # Generate initial default preview if viewer is visible
         if self.viewer_visible:
             # Use a QTimer to delay the default preview generation until UI is fully loaded
-            QTimer.singleShot(100, self.generate_default_preview)
+            QTimer.singleShot(100, self.viewer_manager.generate_default_preview)
     
-    def _ensure_viewer_initialized(self):
-        """
-        Lazy initialization of PyVista viewer widget.
-        Only creates the heavy PyVista/VTK components when first needed.
-        This significantly speeds up application startup.
-        """
-        if self.viewer_widget is None:
-            print("Initializing PyVista viewer (lazy load)...")
 
-            # Create the actual viewer widget
-            self.viewer_widget = PyVistaViewerWidget()
-
-            # Replace placeholder with actual viewer
-            layout = self._viewer_placeholder.parent().layout()
-            layout.replaceWidget(self._viewer_placeholder, self.viewer_widget)
-            self._viewer_placeholder.deleteLater()
-            self._viewer_placeholder = None
-
-            # Load and apply viewer options
-            self.load_viewer_options()
-
-            print("PyVista viewer initialized successfully")
 
     def create_existing_ui_panel(self):
         """Create the existing UI panel with tabs."""
@@ -246,65 +248,7 @@ class SpiralStairUI(QMainWindow):
 
         return bottom_bar
     
-    def generate_default_preview(self):
-        """Generate a default preview when the application starts."""
-        # Ensure viewer is initialized before generating preview
-        self._ensure_viewer_initialized()
 
-        try:
-            # Create a default configuration with basic parameters
-            default_config = {
-                "basic_parameters": {
-                    "center_pole_diameter": 6.0,
-                    "center_pole_extension": 0.0,
-                    "overall_height": 144.0,
-                    "outside_diameter": 72.0,
-                    "total_rotation": 450.0,
-                    "direction": "clockwise",
-                    "is_clockwise": True,
-                    "mid_landing_enabled": False,
-                    "mid_landing_tread_index": -1,
-                    "mid_landing_position": 8
-                },
-                "component_settings": {
-                    "center_pole_enabled": True,
-                    "treads_enabled": True,
-                    "landings_enabled": True,
-                    "mid_landing_enabled": False,
-                    "handrails_enabled": True,
-                    "pickets_enabled": True
-                },
-                "mid_landing_position": 8,
-                "vertical_picket_configuration": {"enabled": True},
-                "horizontal_picket_configuration": {"enabled": False},
-                "handrail_configuration": {"enabled": True}
-            }
-            
-            # Add any additional modules that might be expected
-            default_config["post_configuration"] = {"enabled": False}
-            
-            # Generate geometry using orchestrator
-            assembly = self.viewer_orchestrator.generate_complete_stair(default_config)
-            mesh = self.visualizer_interface.cadquery_to_pyvista(assembly)
-            
-            # Apply materials
-            material_mapping = self.visualizer_interface._get_default_material_mapping()
-            mesh = self.visualizer_interface.apply_materials(mesh, material_mapping)
-            
-            # Create actors list for the viewer
-            actors = [mesh]
-            
-            # Update viewer
-            self.viewer_widget.update_geometry(actors)
-            
-            # Update status
-            self.status_label.setText("Default preview loaded")
-            
-        except Exception as e:
-            import traceback
-            error_msg = f"Error generating default preview: {str(e)}\nTraceback: {traceback.format_exc()}"
-            self.status_label.setText(f"Error: {str(e)}")
-            print(error_msg)
     
     def connect_viewer_signals(self):
         """Connect signals from viewer controls and config changes."""
@@ -325,245 +269,56 @@ class SpiralStairUI(QMainWindow):
     
     def on_update_button_clicked(self):
         """Handle Update button click - generate and display preview."""
-        # Ensure viewer is initialized before updating
-        self._ensure_viewer_initialized()
-
-        try:
-            # Update status
-            self.status_label.setText("Generating preview...")
-            QApplication.processEvents()  # Force UI update
-
-            # Get current configuration from all tabs
-            config = self.get_full_configuration()
-
-            # Add any missing parameters that the viewer orchestrator expects
-            # Ensure basic parameters are in the right format
-            if 'basic_parameters' not in config:
-                config['basic_parameters'] = {}
-                
-            # Make sure required parameters are present with reasonable defaults
-            basic_params = config.get('basic_parameters', {})
-            if 'total_rotation' not in basic_params:
-                basic_params['total_rotation'] = 450.0
-            if 'overall_height' not in basic_params:
-                basic_params['overall_height'] = 144.0
-            if 'outside_diameter' not in basic_params:
-                basic_params['outside_diameter'] = 72.0
-            if 'center_pole_diameter' not in basic_params:
-                basic_params['center_pole_diameter'] = 6.0
-            if 'is_clockwise' not in basic_params:
-                basic_params['is_clockwise'] = True
-            config['basic_parameters'] = basic_params
-
-            # Generate geometry using orchestrator
-            assembly = self.viewer_orchestrator.generate_complete_stair(config)
-            mesh = self.visualizer_interface.cadquery_to_pyvista(assembly)
-            
-            # For now, just use a basic material mapping
-            material_mapping = self.visualizer_interface._get_default_material_mapping()
-            mesh = self.visualizer_interface.apply_materials(mesh, material_mapping)
-            
-            # Create actors list for the viewer
-            actors = [mesh]
-            
-            # Update viewer
-            self.viewer_widget.update_geometry(actors)
-
-            # Update status
-            self.status_label.setText("Preview updated")
-
-        except Exception as e:
-            import traceback
-            error_msg = f"Error: {str(e)}\nTraceback: {traceback.format_exc()}"
-            self.status_label.setText(f"Error: {str(e)}")
-            # Show error dialog
-            QMessageBox.critical(self, "Preview Generation Error",
-                               f"Failed to generate preview:\n{str(e)}")
+        # Get current configuration from all tabs
+        config = self.get_full_configuration()
+        
+        # Delegate to ViewerManager
+        self.viewer_manager.update_preview(config)
     
     def on_viewer_toggle_clicked(self, checked: bool):
         """Handle viewer visibility toggle."""
-
-        self.viewer_visible = checked
-
-        if checked:
-            # Show viewer
-            self.viewer_toggle_button.setText("Viewer: ON")
-            self.main_splitter.widget(1).setVisible(True)
-            # Restore last splitter position
-            # self.restore_splitter_position()
-        else:
-            # Hide viewer
-            self.viewer_toggle_button.setText("Viewer: OFF")
-            self.main_splitter.widget(1).setVisible(False)
-
-        # Save preference
-        self.preferences_manager.set_preference("viewer.visible", checked)
-        self.preferences_manager.save_preferences()
+        # Delegate to ViewerManager
+        self.viewer_manager.toggle_viewer_visibility(checked)
     
     def on_realtime_toggle_clicked(self, checked: bool):
         """Handle real-time update mode toggle."""
-
-        self.realtime_enabled = checked
-
-        if checked:
-            # Enable real-time mode
-            self.realtime_toggle_button.setText("Real-time: ON")
-            self.update_button.setEnabled(False)  # Disable manual update button
-            # Connect config change signal to auto-update
-            # self.config_manager.config_changed.connect(self.on_config_changed_realtime)
-        else:
-            # Disable real-time mode
-            self.realtime_toggle_button.setText("Real-time: OFF")
-            self.update_button.setEnabled(True)  # Enable manual update button
-            # Disconnect config change signal
-            # try:
-            #     self.config_manager.config_changed.disconnect(self.on_config_changed_realtime)
-            # except:
-            #     pass
-
-        # Save preference
-        self.preferences_manager.set_preference("viewer.realtime_updates", checked)
-        self.preferences_manager.save_preferences()
-
-        # Update preferences dialog if open
-        # (Signal to preferences dialog to update checkbox)
+        # Delegate to ViewerManager
+        self.viewer_manager.toggle_realtime_updates(checked)
     
     def on_config_changed_realtime(self):
         """Handle config changes in real-time mode - auto-update viewer."""
-
-        if self.realtime_enabled:
-            # Use a QTimer to debounce rapid changes (wait 500ms after last change)
-            if hasattr(self, '_realtime_timer'):
-                self._realtime_timer.stop()
-            else:
-                self._realtime_timer = QTimer()
-                self._realtime_timer.setSingleShot(True)
-                self._realtime_timer.timeout.connect(self.on_update_button_clicked)
-
-            self._realtime_timer.start(500)  # 500ms debounce
+        # Delegate to ViewerManager
+        self.viewer_manager.on_config_changed_realtime()
     
     def load_preferences(self):
         """Load user preferences and apply to UI."""
-
-        prefs = self.preferences_manager.load_preferences()
-
-        # Window geometry
-        if "window" in prefs:
-            w = prefs["window"]
-            if "width" in w and "height" in w:
-                self.resize(w["width"], w["height"])
-            if "x" in w and "y" in w:
-                self.move(w["x"], w["y"])
-            if w.get("maximized", False):
-                self.showMaximized()
-
-        # Splitter position
-        if "splitter" in prefs:
-            s = prefs["splitter"]
-            if "ui_panel_width" in s and "viewer_panel_width" in s:
-                self.main_splitter.setSizes([s["ui_panel_width"], s["viewer_panel_width"]])
-
-        # Viewer visibility
-        if "viewer" in prefs:
-            v = prefs["viewer"]
-            visible = v.get("visible", True)
-            self.viewer_visible = visible
-            self.viewer_toggle_button.setChecked(visible)
-            self.main_splitter.widget(1).setVisible(visible)
-            if visible:
-                self.viewer_toggle_button.setText("👁 Viewer: ON")
-            else:
-                self.viewer_toggle_button.setText("👁 Viewer: OFF")
-
-            # Real-time mode
-            realtime = v.get("realtime_updates", False)
-            self.realtime_enabled = realtime
-            self.realtime_toggle_button.setChecked(realtime)
-            if realtime:
-                self.realtime_toggle_button.setText("⚙ Real-time: ON")
-                self.update_button.setEnabled(False)
-            else:
-                self.realtime_toggle_button.setText("⚙ Real-time: OFF")
-                self.update_button.setEnabled(True)
+        # Delegate to PreferencesUIManager
+        self.preferences_ui_manager.load_all_preferences()
     
     def load_viewer_options(self):
         """
         Load and apply viewer options from preferences.
         Only applies options if viewer is already initialized (lazy load optimization).
         """
-        if self.viewer_widget is None:
-            # Viewer not yet created - options will be applied when initialized
-            return
+        # Delegate to ViewerManager
+        self.viewer_manager.load_viewer_options()
 
-        # Load wireframe mode
-        wireframe_mode = self.preferences_manager.get_preference("viewer.wireframe_mode", True)  # Default to True
-        self.viewer_widget.set_wireframe_mode(wireframe_mode)
-        self.viewer_controls.wireframe_checkbox.setChecked(wireframe_mode)
-
-        # Load background color
-        bg_color = self.preferences_manager.get_preference("viewer.background_color", "#2a2a2a")  # Dark gray default
-        self.viewer_widget.set_background_color(bg_color)
-        # Set combo to match (need to map color back to name)
-        self._set_bg_combo_from_color(bg_color)
-
-        # Load mesh color
-        mesh_color = self.preferences_manager.get_preference("viewer.mesh_color", "white")  # White default for wireframe
-        self.viewer_widget.set_mesh_color(mesh_color)
-        # Set combo to match
-        self._set_mesh_combo_from_color(mesh_color)
-
+    # Helper methods are now handled by ViewerManager but we need to keep these for now
+    # as they may be called from main_ui directly
     def _set_bg_combo_from_color(self, color):
         """Helper to set background combo based on color value."""
-        color_map = {
-            "lightgray": "Light Gray",
-            "darkgray": "Dark Gray",
-            "#2a2a2a": "Dark Gray",  # Very dark gray maps to Dark Gray option
-            "white": "White",
-            "black": "Black",
-            "#000080": "Navy Blue"
-        }
-        display_name = color_map.get(color, "Dark Gray")
-        self.viewer_controls.bg_color_combo.setCurrentText(display_name)
+        # Delegate to PreferencesUIManager, which calls ViewerManager
+        self.preferences_ui_manager._set_bg_combo_from_color(color)
 
     def _set_mesh_combo_from_color(self, color):
         """Helper to set mesh combo based on color value."""
-        color_map = {
-            "silver": "Silver",
-            "white": "White",
-            "gray": "Gray",
-            "#FFD700": "Gold",
-            "#CD7F32": "Bronze"
-        }
-        display_name = color_map.get(color, "White")
-        self.viewer_controls.mesh_color_combo.setCurrentText(display_name)
+        # Delegate to PreferencesUIManager, which calls ViewerManager
+        self.preferences_ui_manager._set_mesh_combo_from_color(color)
 
     def save_preferences(self):
         """Save current UI state to preferences."""
-
-        # Window geometry
-        self.preferences_manager.set_preference("window.width", self.width())
-        self.preferences_manager.set_preference("window.height", self.height())
-        self.preferences_manager.set_preference("window.x", self.x())
-        self.preferences_manager.set_preference("window.y", self.y())
-        self.preferences_manager.set_preference("window.maximized", self.isMaximized())
-
-        # Splitter position
-        sizes = self.main_splitter.sizes()
-        if len(sizes) == 2:
-            self.preferences_manager.set_preference("splitter.ui_panel_width", sizes[0])
-            self.preferences_manager.set_preference("splitter.viewer_panel_width", sizes[1])
-
-        # Viewer settings
-        self.preferences_manager.set_preference("viewer.visible", self.viewer_visible)
-        self.preferences_manager.set_preference("viewer.realtime_updates", self.realtime_enabled)
-
-        # Viewer options (only if viewer was initialized)
-        if self.viewer_widget is not None:
-            self.preferences_manager.set_preference("viewer.wireframe_mode", self.viewer_widget.wireframe_mode)
-        # Note: background and mesh colors are saved when changed
-
-        # Write to file
-        self.preferences_manager.save_preferences()
+        # Delegate to PreferencesUIManager
+        self.preferences_ui_manager.save_all_preferences()
     
     def closeEvent(self, event):
         """Handle application close - save preferences."""
@@ -605,8 +360,7 @@ class SpiralStairUI(QMainWindow):
             self.advanced_tab.clear_details()
 
         # Clear viewer (only if initialized)
-        if self.viewer_widget is not None:
-            self.viewer_widget.clear()
+        self.viewer_manager.clear_viewer()
 
         # Reset viewer settings to defaults
         self.viewer_controls.reset_to_defaults()
@@ -622,132 +376,45 @@ class SpiralStairUI(QMainWindow):
     
     def on_view_changed(self, view):
         """Handle view change from viewer controls."""
-        self._ensure_viewer_initialized()
-        self.viewer_widget.set_view(view)
+        # Delegate to ViewerManager
+        self.viewer_manager.set_view(view)
 
     def on_material_changed(self, material):
         """Handle material change from viewer controls."""
-        self._ensure_viewer_initialized()
-        self.viewer_widget.set_material(material)
+        # Delegate to ViewerManager
+        self.viewer_manager.set_material(material)
 
     def on_lighting_changed(self, lighting_preset):
         """Handle lighting preset change from viewer controls."""
-        self._ensure_viewer_initialized()
-        self.viewer_widget.set_lighting_preset(lighting_preset)
+        # Delegate to ViewerManager
+        self.viewer_manager.set_lighting_preset(lighting_preset)
 
     def on_screenshot_requested(self):
         """Handle screenshot request from viewer controls."""
-        self._ensure_viewer_initialized()
-
-        from PySide6.QtWidgets import QFileDialog
-        from datetime import datetime
-
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        filepath, _ = QFileDialog.getSaveFileName(
-            self,
-            "Save Screenshot",
-            f"spiral_stair_preview_{timestamp}.png",
-            "PNG Images (*.png);;JPEG Images (*.jpg *.jpeg)"
-        )
-
-        if filepath:
-            self.viewer_widget.save_screenshot(filepath)
+        # Delegate to ViewerManager
+        self.viewer_manager.on_screenshot_requested()
 
     def on_reset_view_requested(self):
         """Handle reset view request from viewer controls."""
-        self._ensure_viewer_initialized()
-        self.viewer_widget.reset_view()
+        # Delegate to ViewerManager
+        self.viewer_manager.reset_view()
 
     def on_wireframe_toggled(self, enabled: bool):
         """Handle wireframe mode toggle from viewer controls."""
-        self._ensure_viewer_initialized()
-        self.viewer_widget.set_wireframe_mode(enabled)
-        # Save preference
-        self.preferences_manager.set_preference("viewer.wireframe_mode", enabled)
-        self.preferences_manager.save_preferences()
+        # Delegate to ViewerManager
+        self.viewer_manager.set_wireframe_mode(enabled)
 
     def on_background_color_changed(self, color: str):
         """Handle background color change from viewer controls."""
-        self._ensure_viewer_initialized()
-        self.viewer_widget.set_background_color(color)
-        # Save preference
-        self.preferences_manager.set_preference("viewer.background_color", color)
-        self.preferences_manager.save_preferences()
+        # Delegate to ViewerManager
+        self.viewer_manager.set_background_color(color)
 
     def on_mesh_color_changed(self, color: str):
         """Handle mesh color change from viewer controls."""
-        self._ensure_viewer_initialized()
-        self.viewer_widget.set_mesh_color(color)
-        # Save preference
-        self.preferences_manager.set_preference("viewer.mesh_color", color)
-        self.preferences_manager.save_preferences()
+        # Delegate to ViewerManager
+        self.viewer_manager.set_mesh_color(color)
 
-    def on_export_screenshot(self):
-        """Handle export screenshot menu action."""
-        self._ensure_viewer_initialized()
 
-        from PySide6.QtWidgets import QFileDialog
-        from datetime import datetime
-
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        filepath, _ = QFileDialog.getSaveFileName(
-            self,
-            "Export Screenshot",
-            f"spiral_stair_preview_{timestamp}.png",
-            "PNG Images (*.png);;JPEG Images (*.jpg *.jpeg)"
-        )
-
-        if filepath:
-            success = self.viewer_widget.save_screenshot(filepath)
-            if success:
-                self.status_label.setText(f"Screenshot saved: {filepath}")
-            else:
-                self.status_label.setText("Screenshot failed")
-                QMessageBox.critical(self, "Export Error", f"Failed to save screenshot:\n{filepath}")
-    
-    def on_export_3d_model(self, format_type):
-        """Handle export 3D model menu action."""
-        from PySide6.QtWidgets import QFileDialog
-        from datetime import datetime
-        
-        # Get the current configuration
-        config = self.get_full_configuration()
-        
-        # Generate assembly
-        try:
-            assembly = self.viewer_orchestrator.generate_complete_stair(config)
-        except Exception as e:
-            QMessageBox.critical(self, "Export Error", f"Failed to generate model for export:\n{str(e)}")
-            return
-        
-        # Create file dialog with appropriate filter
-        format_filters = {
-            "stl": "STL Files (*.stl)",
-            "obj": "OBJ Files (*.obj)",
-            "ply": "PLY Files (*.ply)"
-        }
-        
-        default_filter = format_filters.get(format_type, "STL Files (*.stl)")
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        
-        filepath, _ = QFileDialog.getSaveFileName(
-            self,
-            f"Export 3D Model ({format_type.upper()})",
-            f"spiral_stair_model_{timestamp}.{format_type}",
-            f"{format_filters[format_type]};;All Files (*)"
-        )
-        
-        if filepath:
-            try:
-                # Use cadquery to export
-                import cadquery as cq
-                cq.exporters.export(assembly, filepath)
-                
-                self.status_label.setText(f"3D model exported: {filepath}")
-                QMessageBox.information(self, "Export Success", f"3D model exported successfully:\n{filepath}")
-            except Exception as e:
-                self.status_label.setText("3D export failed")
-                QMessageBox.critical(self, "Export Error", f"Failed to export 3D model:\n{str(e)}")
     
     def setup_ui(self):
         """Setup the main UI structure with QSplitter."""
@@ -1097,30 +764,8 @@ class SpiralStairUI(QMainWindow):
     
     def get_full_configuration(self):
         """Collect configuration from all tabs."""
-        config = {}
-        
-        try:
-            if self.basic_tab:
-                basic_config = self.basic_tab.get_configuration()
-                config.update(basic_config)
-            
-            if self.pickets_tab:
-                pickets_config = self.pickets_tab.get_configuration()
-                config.update(pickets_config)
-            
-            if self.handrail_tab:
-                handrail_config = self.handrail_tab.get_configuration()
-                config.update(handrail_config)
-            
-            if self.advanced_tab:
-                advanced_config = self.advanced_tab.get_configuration()
-                config.update(advanced_config)
-                
-            return config
-            
-        except Exception as e:
-            print(f"Error collecting configuration: {e}")
-            return {}
+        # Delegate to ConfigBuilder
+        return self.config_builder.get_full_configuration()
     
 
     def setup_menu(self):
@@ -1133,7 +778,7 @@ class SpiralStairUI(QMainWindow):
         # CSV Import/Export actions
         self.export_csv_action = file_menu.addAction("Export to CSV...")
         self.export_csv_action.setToolTip("Export current parameters to CSV file")
-        self.export_csv_action.triggered.connect(self.on_export_csv)
+        self.export_csv_action.triggered.connect(lambda: self.export_manager.export_csv())
 
         self.import_csv_action = file_menu.addAction("Import from CSV...")
         self.import_csv_action.setToolTip("Import parameters from CSV file")
@@ -1146,21 +791,21 @@ class SpiralStairUI(QMainWindow):
         
         screenshot_action = export_submenu.addAction("Export Screenshot...")
         screenshot_action.setToolTip("Export current viewer screenshot (PNG/JPEG)")
-        screenshot_action.triggered.connect(self.on_export_screenshot)
+        screenshot_action.triggered.connect(lambda: self.export_manager.export_screenshot())
         
         export_submenu.addSeparator()
         
         export_stl_action = export_submenu.addAction("Export 3D Model (STL)...")
         export_stl_action.setToolTip("Export current stair model as STL file")
-        export_stl_action.triggered.connect(lambda: self.on_export_3d_model("stl"))
+        export_stl_action.triggered.connect(lambda: self.export_manager.export_3d_model("stl"))
         
         export_obj_action = export_submenu.addAction("Export 3D Model (OBJ)...")
         export_obj_action.setToolTip("Export current stair model as OBJ file")
-        export_obj_action.triggered.connect(lambda: self.on_export_3d_model("obj"))
+        export_obj_action.triggered.connect(lambda: self.export_manager.export_3d_model("obj"))
         
         export_ply_action = export_submenu.addAction("Export 3D Model (PLY)...")
         export_ply_action.setToolTip("Export current stair model as PLY file")
-        export_ply_action.triggered.connect(lambda: self.on_export_3d_model("ply"))
+        export_ply_action.triggered.connect(lambda: self.export_manager.export_3d_model("ply"))
 
         file_menu.addSeparator()
 
@@ -1189,88 +834,12 @@ class SpiralStairUI(QMainWindow):
         about_action.triggered.connect(self.show_about_dialog)
         menubar.addMenu(help_menu)
 
-    def on_export_csv(self):
-        """Handle CSV export request from File menu."""
-        try:
-            # Get current configuration from all tabs
-            config = self.get_full_configuration()
 
-            if not config:
-                QMessageBox.warning(self, "Export Error", "No configuration data available for export.")
-                return
-
-            # Create and show export dialog
-            export_dialog = CSVExportDialog(self)
-            export_dialog.set_config(config)
-
-            # Log export attempt
-            if self.advanced_tab:
-                self.advanced_tab.add_system_log("CSV export dialog opened", "CSV")
-
-            result = export_dialog.exec()
-
-            if result == QDialog.Accepted:
-                # Export successful
-                if self.advanced_tab:
-                    self.advanced_tab.add_system_log("CSV export completed successfully", "CSV")
-            else:
-                # Export cancelled
-                if self.advanced_tab:
-                    self.advanced_tab.add_system_log("CSV export cancelled by user", "CSV")
-
-        except Exception as e:
-            error_msg = f"Error opening CSV export dialog: {e}"
-            QMessageBox.critical(self, "Export Error", error_msg)
-            if self.advanced_tab:
-                self.advanced_tab.add_system_log(f"CSV export error: {e}", "ERROR")
 
     def on_import_csv(self):
         """Handle CSV import request from File menu."""
-        try:
-            # Create and show import dialog
-            import_dialog = CSVImportDialog(self)
-
-            # Log import attempt
-            if self.advanced_tab:
-                self.advanced_tab.add_system_log("CSV import dialog opened", "CSV")
-
-            result = import_dialog.exec()
-
-            if result == QDialog.Accepted:
-                # Import successful - get the configuration
-                imported_config, warnings = import_dialog.get_imported_config()
-
-                if imported_config:
-                    # Apply imported configuration to UI tabs
-                    self.apply_imported_configuration(imported_config)
-
-                    # Log warnings if any
-                    if warnings and self.advanced_tab:
-                        for warning in warnings:
-                            self.advanced_tab.add_system_log(f"Import warning: {warning}", "WARNING")
-
-                    # Log success
-                    param_count = sum(len(section) if isinstance(section, dict) else 1
-                                    for section in imported_config.values())
-
-                    if self.advanced_tab:
-                        self.advanced_tab.add_system_log(f"CSV import completed: {param_count} parameters loaded", "CSV")
-
-                    QMessageBox.information(self, "Import Complete",
-                                          f"Successfully imported {param_count} parameters.\n\n"
-                                          "Parameters have been applied to the UI tabs.")
-                else:
-                    QMessageBox.warning(self, "Import Error", "No valid configuration data was imported.")
-            else:
-                # Import cancelled
-                if self.advanced_tab:
-                    self.advanced_tab.add_system_log("CSV import cancelled by user", "CSV")
-
-        except Exception as e:
-            error_msg = f"Error opening CSV import dialog: {e}"
-            QMessageBox.critical(self, "Import Error", error_msg)
-            if self.advanced_tab:
-                self.advanced_tab.add_system_log(f"CSV import error: {e}", "ERROR")
+        # Delegate to ConfigBuilder
+        self.config_builder.import_csv_configuration()
 
     def apply_imported_configuration(self, config):
         """
@@ -1279,73 +848,18 @@ class SpiralStairUI(QMainWindow):
         This populates the UI controls with imported parameter values
         but does not trigger generation - user can review and modify first.
         """
-        try:
-            # Apply to Basic Parameters tab
-            if self.basic_tab and 'basic_parameters' in config:
-                self.basic_tab.set_configuration(config['basic_parameters'])
-
-            # Apply to Pickets tab
-            if self.pickets_tab and 'picket_configuration' in config:
-                self.pickets_tab.set_configuration(config['picket_configuration'])
-
-            # Apply to Handrail tab
-            if self.handrail_tab and 'handrail_configuration' in config:
-                self.handrail_tab.set_configuration(config['handrail_configuration'])
-
-            # Apply to Advanced Settings tab
-            if self.advanced_tab and 'advanced_settings' in config:
-                self.advanced_tab.set_configuration(config['advanced_settings'])
-
-            # Apply any component settings
-            if 'component_settings' in config:
-                # These might be distributed across tabs
-                self._apply_component_settings(config['component_settings'])
-
-            # Log the application
-            if self.advanced_tab:
-                self.advanced_tab.add_system_log("Imported configuration applied to UI tabs", "CSV")
-
-        except Exception as e:
-            error_msg = f"Error applying imported configuration: {e}"
-            if self.advanced_tab:
-                self.advanced_tab.add_system_log(f"Configuration application error: {e}", "ERROR")
-            raise
+        # Delegate to ConfigBuilder
+        self.config_builder.apply_imported_configuration(config)
 
     def _apply_component_settings(self, component_settings):
         """Apply component-level settings to appropriate tabs."""
-        # This method handles settings that might span multiple tabs
-        # Each tab should have a set_configuration method to handle its portion
-        pass
+        # Delegate to ConfigBuilder
+        self.config_builder._apply_component_settings(component_settings)
 
     def show_preferences_dialog(self):
         """Display the Preferences dialog."""
-        try:
-            # Create and show preferences dialog
-            preferences_dialog = PreferencesDialog(self)
-
-            # Connect the theme_changed signal to our handler
-            preferences_dialog.theme_changed.connect(self.on_theme_changed)
-
-            # Connect the status bar icons changed signal
-            preferences_dialog.status_bar_icons_changed.connect(self.on_status_bar_icons_changed)
-
-            # Log preferences dialog opening
-            if self.advanced_tab:
-                self.advanced_tab.add_system_log("Preferences dialog opened", "PARAMETER")
-
-            # Show dialog
-            result = preferences_dialog.exec()
-
-            # Log result
-            if self.advanced_tab:
-                result_text = "applied" if result == QDialog.Accepted else "cancelled"
-                self.advanced_tab.add_system_log(f"Preferences dialog {result_text}", "PARAMETER")
-
-        except Exception as e:
-            error_msg = f"Error opening preferences: {str(e)}"
-            QMessageBox.critical(self, "Preferences Error", error_msg)
-            if self.advanced_tab:
-                self.advanced_tab.add_system_log(f"Preferences error: {str(e)}", "ERROR")
+        # Delegate to PreferencesUIManager
+        self.preferences_ui_manager.show_preferences_dialog()
 
     def setup_status_bar(self):
         """Initialize the status bar manager and create the status bar."""

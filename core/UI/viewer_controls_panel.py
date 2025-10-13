@@ -3,9 +3,11 @@ Viewer Controls Panel
 Widget containing camera presets, material selection, lighting presets, and export buttons.
 """
 
+import os
 from PySide6.QtWidgets import (QWidget, QHBoxLayout, QVBoxLayout, QPushButton,
                                QComboBox, QLabel, QGroupBox, QCheckBox)
-from PySide6.QtCore import Signal
+from PySide6.QtCore import Signal, QSize
+from PySide6.QtGui import QIcon
 
 
 class ViewerControlsPanel(QWidget):
@@ -30,6 +32,9 @@ class ViewerControlsPanel(QWidget):
         """Initialize the viewer controls panel."""
         super().__init__(parent)
 
+        # Get icons directory path
+        self.icons_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "UI", "icons")
+
         self.setup_ui()
 
     def setup_ui(self):
@@ -43,22 +48,45 @@ class ViewerControlsPanel(QWidget):
         view_group = QGroupBox("View")
         view_layout = QHBoxLayout()
 
-        self.top_button = QPushButton("Top")
+        # Set button size
+        button_size = 32
+        
+        # Top view button
+        self.top_button = QPushButton()
+        top_icon = QIcon(os.path.join(self.icons_dir, "view_top.png"))
+        self.top_button.setIcon(top_icon)
+        self.top_button.setIconSize(QSize(button_size, button_size))
+        self.top_button.setFixedSize(button_size + 4, button_size + 4)
         self.top_button.setToolTip("View from top")
         self.top_button.clicked.connect(lambda: self.view_changed.emit("top"))
         view_layout.addWidget(self.top_button)
 
-        self.front_button = QPushButton("Front")
+        # Front view button
+        self.front_button = QPushButton()
+        front_icon = QIcon(os.path.join(self.icons_dir, "view_front.png"))
+        self.front_button.setIcon(front_icon)
+        self.front_button.setIconSize(QSize(button_size, button_size))
+        self.front_button.setFixedSize(button_size + 4, button_size + 4)
         self.front_button.setToolTip("View from front")
         self.front_button.clicked.connect(lambda: self.view_changed.emit("front"))
         view_layout.addWidget(self.front_button)
 
-        self.side_button = QPushButton("Side")
+        # Side view button
+        self.side_button = QPushButton()
+        side_icon = QIcon(os.path.join(self.icons_dir, "view_side.png"))
+        self.side_button.setIcon(side_icon)
+        self.side_button.setIconSize(QSize(button_size, button_size))
+        self.side_button.setFixedSize(button_size + 4, button_size + 4)
         self.side_button.setToolTip("View from side")
         self.side_button.clicked.connect(lambda: self.view_changed.emit("side"))
         view_layout.addWidget(self.side_button)
 
-        self.iso_button = QPushButton("Iso")
+        # Isometric view button
+        self.iso_button = QPushButton()
+        iso_icon = QIcon(os.path.join(self.icons_dir, "view_isometric.png"))
+        self.iso_button.setIcon(iso_icon)
+        self.iso_button.setIconSize(QSize(button_size, button_size))
+        self.iso_button.setFixedSize(button_size + 4, button_size + 4)
         self.iso_button.setToolTip("Isometric view (default)")
         self.iso_button.clicked.connect(lambda: self.view_changed.emit("isometric"))
         view_layout.addWidget(self.iso_button)
