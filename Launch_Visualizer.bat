@@ -74,7 +74,8 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM Normal exit
+REM Normal exit - terminal will close automatically
 echo.
-echo [VISUALIZER closed normally]
-pause
+echo [VISUALIZER closed normally - closing terminal...]
+REM Removed 'pause' so terminal auto-closes when UI exits
+REM If you want to see error messages, the terminal stays open on errors (see line 73)

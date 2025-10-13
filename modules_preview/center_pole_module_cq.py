@@ -45,7 +45,7 @@ class CenterPoleModuleCQ(BaseStairComponent):
             config: Must contain:
                 - pole_diameter: Diameter in inches
                 - pole_height: Height in inches
-                - mounting_plate_diameter: Plate diameter in inches (default: 10.0)
+                - mounting_plate_diameter: Plate diameter in inches (default: 12.0)
                 - mounting_plate_thickness: Plate thickness in inches (default: 0.5)
                 - mounting_hole_diameter: Hole diameter in inches (default: 0.625)
                 - mounting_hole_offset: Offset from plate edge in inches (default: 0.75)
@@ -62,7 +62,7 @@ class CenterPoleModuleCQ(BaseStairComponent):
         pole_radius = pole_diameter / 2.0
 
         # Mounting plate parameters
-        plate_diameter = config.get('mounting_plate_diameter', 10.0)
+        plate_diameter = config.get('mounting_plate_diameter', 12.0)
         plate_thickness = config.get('mounting_plate_thickness', 0.5)
         plate_radius = plate_diameter / 2.0
         hole_diameter = config.get('mounting_hole_diameter', 0.625)

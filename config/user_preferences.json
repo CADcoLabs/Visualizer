@@ -12,11 +12,11 @@
   },
   "viewer": {
     "visible": true,
-    "realtime_updates": true,
+    "realtime_updates": false,
     "material": "Brushed Aluminum",
-    "lighting": "Studio",
+    "lighting": "Outdoor",
     "camera_view": "Isometric",
-    "wireframe_mode": true,
+    "wireframe_mode": false,
     "background_color": "darkgray",
     "mesh_color": "gray"
   },

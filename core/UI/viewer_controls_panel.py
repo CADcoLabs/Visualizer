@@ -94,44 +94,9 @@ class ViewerControlsPanel(QWidget):
         view_group.setLayout(view_layout)
         main_layout.addWidget(view_group)
 
-        # MATERIAL SELECTION
-        material_group = QGroupBox("Material")
-        material_layout = QHBoxLayout()
-
-        self.material_combo = QComboBox()
-        self.material_combo.addItems([
-            "Brushed Aluminum",
-            "Anodized",
-            "Painted",
-            "Galvanized Steel"
-        ])
-        self.material_combo.setToolTip("Select material finish")
-        self.material_combo.currentTextChanged.connect(self.material_changed.emit)
-        material_layout.addWidget(self.material_combo)
-
-        material_group.setLayout(material_layout)
-        main_layout.addWidget(material_group)
-
-        # LIGHTING SELECTION
-        lighting_group = QGroupBox("Lighting")
-        lighting_layout = QHBoxLayout()
-
-        self.lighting_combo = QComboBox()
-        self.lighting_combo.addItems([
-            "Studio",
-            "Outdoor",
-            "Presentation"
-        ])
-        self.lighting_combo.setToolTip("Select lighting preset")
-        self.lighting_combo.currentTextChanged.connect(self.lighting_changed.emit)
-        lighting_layout.addWidget(self.lighting_combo)
-
-        lighting_group.setLayout(lighting_layout)
-        main_layout.addWidget(lighting_group)
-
         # VIEW OPTIONS
         options_group = QGroupBox("View Options")
-        options_layout = QVBoxLayout()
+        options_layout = QHBoxLayout()
 
         # Wireframe toggle
         self.wireframe_checkbox = QCheckBox("Wireframe Mode")
@@ -140,7 +105,7 @@ class ViewerControlsPanel(QWidget):
         options_layout.addWidget(self.wireframe_checkbox)
 
         # Background color selection
-        bg_color_layout = QHBoxLayout()
+        bg_color_layout = QVBoxLayout()
         bg_color_layout.addWidget(QLabel("Background:"))
         self.bg_color_combo = QComboBox()
         self.bg_color_combo.addItems([
@@ -157,7 +122,7 @@ class ViewerControlsPanel(QWidget):
         options_layout.addLayout(bg_color_layout)
 
         # Mesh/Drawing color selection
-        mesh_color_layout = QHBoxLayout()
+        mesh_color_layout = QVBoxLayout()
         mesh_color_layout.addWidget(QLabel("Mesh Color:"))
         self.mesh_color_combo = QComboBox()
         self.mesh_color_combo.addItems([
@@ -228,8 +193,6 @@ class ViewerControlsPanel(QWidget):
 
     def reset_to_defaults(self):
         """Reset all controls to default values."""
-        self.material_combo.setCurrentText("Brushed Aluminum")
-        self.lighting_combo.setCurrentText("Studio")
         self.wireframe_checkbox.setChecked(True)  # Default to wireframe ON
         self.bg_color_combo.setCurrentText("Dark Gray")  # Default to dark gray
         self.mesh_color_combo.setCurrentText("White")  # Default to white wireframe

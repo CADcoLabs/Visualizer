@@ -370,3 +370,29 @@ class PyVistaViewerWidget(QWidget):
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         filepath = f"spiral_stair_preview_{timestamp}.png"
         self.save_screenshot(filepath)
+
+    def cleanup(self):
+        """
+        Properly shut down PyVista plotter and release resources.
+
+        This method ensures:
+        - Rendering threads terminate cleanly
+        - OpenGL context is released
+        - VTK pipeline shuts down properly
+        - Qt event loop integration is cleaned up
+
+        Call this in the main window's closeEvent to prevent zombie processes.
+        """
+        if hasattr(self, 'plotter') and self.plotter is not None:
+            try:
+                # Clear all actors and renderers first
+                self.plotter.clear()
+
+                # Close the plotter - this shuts down the rendering thread
+                # and releases VTK/OpenGL resources
+                self.plotter.close()
+
+                print("PyVista viewer cleanup completed successfully")
+            except Exception as e:
+                # Ignore errors during shutdown - we're exiting anyway
+                print(f"Note: Error during PyVista cleanup (safe to ignore): {e}")

@@ -23,6 +23,10 @@ class PreferencesDialog(QDialog):
     # Signal emitted when status bar icons visibility changes
     status_bar_icons_changed = Signal(bool)
 
+    # Signals for material and lighting settings (moved from viewer controls)
+    material_changed = Signal(str)  # Emits material name
+    lighting_changed = Signal(str)  # Emits lighting preset name
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Preferences")
@@ -216,6 +220,49 @@ class PreferencesDialog(QDialog):
         viewer_layout.addLayout(mesh_color_layout)
 
         layout.addWidget(viewer_group)
+
+        # Material Settings group
+        material_group = QGroupBox("Material Settings")
+        material_layout = QVBoxLayout(material_group)
+        material_layout.setSpacing(10)
+
+        # Material selection
+        material_select_layout = QHBoxLayout()
+        material_select_layout.addWidget(QLabel("Material Preset:"))
+        self.material_combo = QComboBox()
+        self.material_combo.addItems([
+            "Brushed Aluminum",
+            "Anodized", 
+            "Painted",
+            "Galvanized Steel"
+        ])
+        self.material_combo.setToolTip("Select material finish for 3D rendering")
+        self.material_combo.currentTextChanged.connect(self.material_changed.emit)
+        material_select_layout.addWidget(self.material_combo)
+        material_layout.addLayout(material_select_layout)
+
+        layout.addWidget(material_group)
+
+        # Lighting Settings group  
+        lighting_group = QGroupBox("Lighting Settings")
+        lighting_layout = QVBoxLayout(lighting_group)
+        lighting_layout.setSpacing(10)
+
+        # Lighting selection
+        lighting_select_layout = QHBoxLayout()
+        lighting_select_layout.addWidget(QLabel("Lighting Preset:"))
+        self.lighting_combo = QComboBox()
+        self.lighting_combo.addItems([
+            "Studio",
+            "Outdoor",
+            "Presentation"
+        ])
+        self.lighting_combo.setToolTip("Select lighting preset for 3D rendering")
+        self.lighting_combo.currentTextChanged.connect(self.lighting_changed.emit)
+        lighting_select_layout.addWidget(self.lighting_combo)
+        lighting_layout.addLayout(lighting_select_layout)
+
+        layout.addWidget(lighting_group)
         layout.addStretch()  # Push everything to top
 
         return tab
@@ -344,6 +391,18 @@ class PreferencesDialog(QDialog):
             self.mesh_color_input.setText(mesh_color)
             self.mesh_color_input.blockSignals(False)
 
+            # Material setting - load from preferences or use default
+            material_name = prefs.get_preference("viewer.material", "Brushed Aluminum")
+            self.material_combo.blockSignals(True)
+            self.material_combo.setCurrentText(material_name)
+            self.material_combo.blockSignals(False)
+
+            # Lighting setting - load from preferences or use default
+            lighting_name = prefs.get_preference("viewer.lighting", "Studio")
+            self.lighting_combo.blockSignals(True)
+            self.lighting_combo.setCurrentText(lighting_name)
+            self.lighting_combo.blockSignals(False)
+
     def apply_settings(self):
         """Apply current settings without closing dialog."""
         # Apply dark mode setting
@@ -381,6 +440,14 @@ class PreferencesDialog(QDialog):
         # Keep these settings disabled and unchecked
         self.set_zoom_extents_enabled(False)  # Always disable for non-AutoCAD utility
         self.set_isometric_view_enabled(False)  # Always disable for non-AutoCAD utility
+        
+        # Apply material and lighting settings
+        material_name = self.material_combo.currentText()
+        lighting_name = self.lighting_combo.currentText()
+        
+        # Emit material and lighting change signals
+        self.material_changed.emit(material_name)
+        self.lighting_changed.emit(lighting_name)
         
         # Apply viewer settings
         # Get parent window to update its settings
@@ -422,6 +489,8 @@ class PreferencesDialog(QDialog):
                 self.parent().preferences_manager.set_preference("viewer.wireframe_mode", wireframe_mode)
                 self.parent().preferences_manager.set_preference("viewer.background_color", bg_color)
                 self.parent().preferences_manager.set_preference("viewer.mesh_color", mesh_color)
+                self.parent().preferences_manager.set_preference("viewer.material", material_name)
+                self.parent().preferences_manager.set_preference("viewer.lighting", lighting_name)
                 self.parent().preferences_manager.save_preferences()
 
         # Update original settings so cancel won't revert these changes

@@ -167,7 +167,7 @@ class PreferencesUIManager:
         """Show the preferences dialog."""
         try:
             # Import Preferences dialog here to avoid circular imports
-            from .preferences_dialog import PreferencesDialog
+            from ..preferences_dialog import PreferencesDialog
             # Create and show preferences dialog
             preferences_dialog = PreferencesDialog(self.parent_window)
 
@@ -176,6 +176,10 @@ class PreferencesUIManager:
 
             # Connect the status bar icons changed signal
             preferences_dialog.status_bar_icons_changed.connect(self.parent_window.on_status_bar_icons_changed)
+
+            # Connect material and lighting change signals
+            preferences_dialog.material_changed.connect(self.parent_window.on_material_changed)
+            preferences_dialog.lighting_changed.connect(self.parent_window.on_lighting_changed)
 
             # Log preferences dialog opening
             if self.parent_window.advanced_tab:

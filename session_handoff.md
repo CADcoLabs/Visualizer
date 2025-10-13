@@ -1,12 +1,67 @@
 # VISUALIZER Project - Session Handoff
 
 **Last Updated**: October 13, 2025
-**Current Phase**: Phase 4 UI Integration - Geometry Refinements
-**Overall Status**: Core features stable. Geometry corrections completed for landing, treads, and center pole.
+**Current Phase**: Phase 4 UI Integration - Application Lifecycle Management
+**Overall Status**: Core features stable. Zombie process issue resolved. Clean application shutdown implemented.
 
 ---
 
-## Latest Session - October 13, 2025
+## Latest Session - October 13, 2025 (Evening)
+
+**Zombie Process Issue Resolved:**
+
+After 6 months of hanging processes, implemented comprehensive cleanup to ensure clean application shutdown.
+
+**Root Cause Identified:**
+- PyVista's QtInteractor creates background rendering threads and VTK/OpenGL resources
+- When UI window closed, these resources were never released
+- Process hung waiting for threads to terminate (exit codes 127, 139)
+- Qt's normal shutdown sequence attempted to free already-freed resources (segmentation faults)
+
+**Solution Implemented:**
+
+1. **PyVista Cleanup Chain:**
+   - Added `cleanup()` method to `PyVistaViewerWidget` (`core/UI/pyvista_viewer_widget.py:374-398`)
+   - Properly closes PyVista plotter, shuts down rendering threads, releases VTK/OpenGL resources
+   - Added `cleanup()` method to `ViewerManager` (`core/UI/managers/viewer_manager.py:369-384`)
+   - Coordinates viewer cleanup from main window
+
+2. **Forced Process Termination:**
+   - Updated `main_ui.py closeEvent()` to call cleanup chain (`core/UI/main_ui.py:323-349`)
+   - Added `os._exit(0)` after cleanup to bypass Qt's problematic widget destruction
+   - Prevents double-free segmentation faults from Qt trying to clean up already-freed resources
+
+3. **Terminal Auto-Close:**
+   - Updated `Launch_Visualizer.bat` - Removed `pause` command so terminal closes automatically when UI exits
+   - Created `Launch_Visualizer_NoConsole.bat` - Uses `pythonw.exe` to launch UI with no terminal window (production mode)
+
+**Files Modified:**
+- `core/UI/pyvista_viewer_widget.py` - Added cleanup() method
+- `core/UI/managers/viewer_manager.py` - Added cleanup() coordination
+- `core/UI/main_ui.py` - Updated closeEvent() with cleanup chain and os._exit(0)
+- `Launch_Visualizer.bat` - Removed pause for auto-close
+- `Launch_Visualizer_NoConsole.bat` - New console-free launcher for end users
+
+**Test Results:**
+- ✅ Exit code 0 (clean shutdown, no errors)
+- ✅ No zombie processes
+- ✅ No segmentation faults
+- ✅ Terminal auto-closes when UI exits (development mode)
+- ✅ No terminal window in production mode (NoConsole launcher)
+- ✅ Cleanup messages visible in console during development
+
+**User Experience Improvements:**
+- Development: `Launch_Visualizer.bat` shows console with debug info, auto-closes when UI exits
+- Production: `Launch_Visualizer_NoConsole.bat` provides clean experience with no terminal window
+
+---
+
+## Previous Session - October 13, 2025
+
+**Preferences Dialog Import Fixed:**
+- Corrected import path in `preferences_ui_manager.py` line 170
+- Changed from `from .preferences_dialog` to `from ..preferences_dialog` (managers/ subdirectory to UI/ parent)
+- File: `core/UI/managers/preferences_ui_manager.py`
 
 **Landing Geometry Corrected:**
 - Changed from circular ring to rectangular "paddle" shape with leading radial edge
@@ -195,6 +250,9 @@ User reported that handrails and pickets no longer appear by default. Implemente
 - Preferences dialog with 3D Viewer settings tab
 - Complete state persistence (window geometry, viewer options, colors)
 - Wireframe/solid rendering modes with color customization
+- **Clean application shutdown with PyVista resource cleanup**
+- **Terminal auto-close on exit (development mode)**
+- **Console-free launcher (production mode)**
 
 **Remaining:**
 - Phase 5: Deployment packaging and distribution
@@ -204,10 +262,13 @@ User reported that handrails and pickets no longer appear by default. Implemente
 ## Launch Instructions
 
 ```bash
-# Primary method
+# Production method (no console window)
+Launch_Visualizer_NoConsole.bat
+
+# Development method (console with debug info, auto-closes when UI exits)
 Launch_Visualizer.bat
 
-# Development method
+# Direct Python launch (for debugging)
 python scripts\simple_launch.py
 ```
 
@@ -230,7 +291,8 @@ python scripts\simple_launch.py
 ## Key Architecture
 
 - **UI Layer**: `core/UI/` - PySide6 interface with QSplitter layout
-- **Viewer**: `pyvista_viewer_widget.py` - 3D rendering, `viewer_controls_panel.py` - controls
+- **Viewer**: `pyvista_viewer_widget.py` - 3D rendering with cleanup, `viewer_controls_panel.py` - controls
+- **Lifecycle Management**: `main_ui.py closeEvent()` - Resource cleanup chain (PyVista → ViewerManager → exit)
 - **Orchestrators**: `preview_orchestrator.py` - CadQuery assembly generation
 - **Conversion**: `visualizer_interface.py` - CadQuery to PyVista mesh pipeline
 - **Modules**: `modules_preview/` - 9 CadQuery geometry modules

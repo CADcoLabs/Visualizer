@@ -321,10 +321,32 @@ class SpiralStairUI(QMainWindow):
         self.preferences_ui_manager.save_all_preferences()
     
     def closeEvent(self, event):
-        """Handle application close - save preferences."""
+        """
+        Handle application close - save preferences and cleanup resources.
 
+        CRITICAL: This cleanup prevents zombie processes by properly shutting down
+        PyVista's rendering threads and releasing VTK/OpenGL resources.
+
+        We use os._exit(0) to forcefully terminate the process after cleanup to
+        avoid Qt's widget destruction attempting to free already-freed VTK/OpenGL
+        resources (which causes segmentation faults).
+        """
+        # Save user preferences first
         self.save_preferences()
+
+        # Clean up PyVista/VTK resources to prevent zombie processes
+        if hasattr(self, 'viewer_manager') and self.viewer_manager:
+            print("Cleaning up viewer resources...")
+            self.viewer_manager.cleanup()
+
+        # Accept the close event
         event.accept()
+
+        # Force immediate process termination to avoid Qt double-free issues
+        # This bypasses Qt's normal shutdown sequence which can cause segfaults
+        # when trying to clean up already-freed VTK/OpenGL resources
+        print("Exiting application...")
+        os._exit(0)  # Forceful exit - no cleanup handlers, immediate termination
     
     def on_reset_all_defaults(self):
         """
@@ -915,6 +937,26 @@ class SpiralStairUI(QMainWindow):
         """Handle status bar icons visibility changes from preferences."""
         if self.status_bar_manager:
             self.status_bar_manager.toggle_icons_visibility(visible)
+
+    def on_material_changed(self, material_name):
+        """Handle material selection changes from preferences."""
+        # Forward to viewer manager
+        if self.viewer_manager:
+            self.viewer_manager.set_material_preset(material_name)
+            
+        # Log the change
+        if self.advanced_tab:
+            self.advanced_tab.add_system_log(f"Material changed to: {material_name}", "PARAMETER")
+
+    def on_lighting_changed(self, lighting_name):
+        """Handle lighting selection changes from preferences."""
+        # Forward to viewer manager
+        if self.viewer_manager:
+            self.viewer_manager.set_lighting_preset(lighting_name)
+            
+        # Log the change
+        if self.advanced_tab:
+            self.advanced_tab.add_system_log(f"Lighting changed to: {lighting_name}", "PARAMETER")
 
     def show_about_dialog(self):
         """Display the About dialog with application information."""

@@ -328,6 +328,22 @@ class ViewerManager:
         display_name = color_map.get(color, "White")
         self.parent_window.viewer_controls.mesh_color_combo.setCurrentText(display_name)
 
+    def set_material(self, material_name: str) -> None:
+        """Set the material preset in the viewer."""
+        self.ensure_viewer_initialized()
+        self.parent_window.viewer_widget.set_material(material_name)
+        # Save preference
+        self.preferences_manager.set_preference("viewer.material", material_name)
+        self.preferences_manager.save_preferences()
+
+    def set_lighting_preset(self, preset_name: str) -> None:
+        """Set the lighting preset in the viewer."""
+        self.ensure_viewer_initialized()
+        self.parent_window.viewer_widget.set_lighting_preset(preset_name)
+        # Save preference
+        self.preferences_manager.set_preference("viewer.lighting", preset_name)
+        self.preferences_manager.save_preferences()
+
     def clear_viewer(self) -> None:
         """Clear the viewer contents."""
         if self.parent_window.viewer_widget is not None:
@@ -349,3 +365,20 @@ class ViewerManager:
 
         if filepath:
             self.parent_window.viewer_widget.save_screenshot(filepath)
+
+    def cleanup(self):
+        """
+        Clean up viewer resources to prevent zombie processes.
+
+        This method ensures PyVista/VTK resources are properly released when
+        the application closes. Without this, rendering threads and OpenGL
+        contexts can hang, causing the Python process to become a zombie.
+
+        Call this from main_ui.py's closeEvent().
+        """
+        if self.parent_window.viewer_widget is not None:
+            try:
+                self.parent_window.viewer_widget.cleanup()
+                print("ViewerManager: Cleanup completed")
+            except Exception as e:
+                print(f"ViewerManager: Error during cleanup (safe to ignore): {e}")
