@@ -236,6 +236,23 @@ class SpiralStairUI(QMainWindow):
         self.realtime_toggle_button.clicked.connect(self.on_realtime_toggle_clicked)
         buttons_layout.addWidget(self.realtime_toggle_button)
 
+        # Add small spacing between buttons
+        buttons_layout.addSpacing(10)
+
+        # Screenshot button
+        self.screenshot_button = QPushButton()
+        self.screenshot_button.setIcon(QIcon(os.path.join(os.path.dirname(__file__), "icons", "screenshot.png")))
+        self.screenshot_button.setToolTip("Take a screenshot of the current view")
+        self.screenshot_button.clicked.connect(self.on_screenshot_requested)
+        buttons_layout.addWidget(self.screenshot_button)
+
+        # Reset view button
+        self.reset_view_button = QPushButton()
+        self.reset_view_button.setIcon(QIcon(os.path.join(os.path.dirname(__file__), "icons", "reset_view.png")))
+        self.reset_view_button.setToolTip("Reset the view to the default isometric position")
+        self.reset_view_button.clicked.connect(self.on_reset_view_requested)
+        buttons_layout.addWidget(self.reset_view_button)
+
         # Add stretch to push the buttons container to the center
         bottom_layout.addStretch()
         bottom_layout.addWidget(buttons_container)
@@ -257,9 +274,8 @@ class SpiralStairUI(QMainWindow):
         self.viewer_controls.view_changed.connect(self.on_view_changed)
         self.viewer_controls.material_changed.connect(self.on_material_changed)
         self.viewer_controls.lighting_changed.connect(self.on_lighting_changed)
-        self.viewer_controls.screenshot_requested.connect(self.on_screenshot_requested)
-        self.viewer_controls.reset_view_requested.connect(self.on_reset_view_requested)
         self.viewer_controls.wireframe_toggled.connect(self.on_wireframe_toggled)
+        self.viewer_controls.shaded_with_edges_toggled.connect(self.on_shaded_with_edges_toggled)
         self.viewer_controls.background_color_changed.connect(self.on_background_color_changed)
         self.viewer_controls.mesh_color_changed.connect(self.on_mesh_color_changed)
 
@@ -425,6 +441,11 @@ class SpiralStairUI(QMainWindow):
         """Handle wireframe mode toggle from viewer controls."""
         # Delegate to ViewerManager
         self.viewer_manager.set_wireframe_mode(enabled)
+        
+    def on_shaded_with_edges_toggled(self, enabled: bool):
+        """Handle shaded with edges mode toggle from viewer controls."""
+        # Delegate to ViewerManager
+        self.viewer_manager.set_shaded_with_edges_mode(enabled)
 
     def on_background_color_changed(self, color: str):
         """Handle background color change from viewer controls."""
@@ -942,7 +963,7 @@ class SpiralStairUI(QMainWindow):
         """Handle material selection changes from preferences."""
         # Forward to viewer manager
         if self.viewer_manager:
-            self.viewer_manager.set_material_preset(material_name)
+            self.viewer_manager.set_material(material_name)
             
         # Log the change
         if self.advanced_tab:

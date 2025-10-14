@@ -240,7 +240,7 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
             assembly: CadQuery Assembly object
             
         Returns:
-            PyVista PolyData mesh with named components
+            PyVista PolyData mesh with named components and colors
         """
         self.logger.info("Converting CadQuery Assembly to PyVista mesh")
         
@@ -248,9 +248,10 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
         with tempfile.TemporaryDirectory() as temp_dir:
             temp_path = Path(temp_dir)
             
-            # Export each component as STL
+            # Export each component as STL with color information
             stl_files = []
             component_names = []
+            component_colors = []
             visited_assemblies = set()  # Track visited assembly objects to prevent infinite recursion
 
             # Create a helper function to recursively process assembly objects
@@ -289,6 +290,31 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
                             cq.exporters.export(shape, str(stl_file))
                             stl_files.append(stl_file)
                             component_names.append(leaf_name)
+                            
+                            # Get color from the assembly object if available
+                            color = getattr(obj, 'color', None)
+                            if color is not None:
+                                # Convert CadQuery color to RGB tuple if possible
+                                if isinstance(color, cq.Color):
+                                    # CadQuery color object - use toTuple() method
+                                    rgba_values = color.toTuple()
+                                    if len(rgba_values) >= 3:
+                                        rgb_color = (rgba_values[0], rgba_values[1], rgba_values[2])
+                                    else:
+                                        # Default to gray if not enough values
+                                        rgb_color = (0.8, 0.8, 0.8)
+                                else:
+                                    # Assume it's already a tuple or RGB values
+                                    if isinstance(color, tuple) and len(color) >= 3:
+                                        rgb_color = (color[0], color[1], color[2])
+                                    else:
+                                        # Default to gray if color can't be determined
+                                        rgb_color = (0.8, 0.8, 0.8)
+                            else:
+                                # Default to gray if no color specified
+                                rgb_color = (0.8, 0.8, 0.8)
+                            component_colors.append(rgb_color)
+                        
                         else:
                             self.logger.debug(f"Object is neither Assembly nor Shape: {type(obj.obj)} for component: {current_path}")
                     elif hasattr(obj, 'val') and hasattr(obj.val, '__call__'):
@@ -303,6 +329,30 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
                                 cq.exporters.export(shape, str(stl_file))
                                 stl_files.append(stl_file)
                                 component_names.append(leaf_name)
+                                
+                                # Get color from the assembly object if available
+                                color = getattr(obj, 'color', None)
+                                if color is not None:
+                                    # Convert CadQuery color to RGB tuple if possible
+                                    if isinstance(color, cq.Color):
+                                        # CadQuery color object - use toTuple() method
+                                        rgba_values = color.toTuple()
+                                        if len(rgba_values) >= 3:
+                                            rgb_color = (rgba_values[0], rgba_values[1], rgba_values[2])
+                                        else:
+                                            # Default to gray if not enough values
+                                            rgb_color = (0.8, 0.8, 0.8)
+                                    else:
+                                        # Assume it's already a tuple or RGB values
+                                        if isinstance(color, tuple) and len(color) >= 3:
+                                            rgb_color = (color[0], color[1], color[2])
+                                        else:
+                                            # Default to gray if color can't be determined
+                                            rgb_color = (0.8, 0.8, 0.8)
+                                else:
+                                    # Default to gray if no color specified
+                                    rgb_color = (0.8, 0.8, 0.8)
+                                component_colors.append(rgb_color)
                             else:
                                 self.logger.debug(f"val() did not return a Shape: {type(shape)} for component: {current_path}")
                         except Exception as e:
@@ -318,6 +368,30 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
                                 cq.exporters.export(shape, str(stl_file))
                                 stl_files.append(stl_file)
                                 component_names.append(shape_component_name)
+                                
+                                # Get color from the assembly object if available
+                                color = getattr(obj, 'color', None)
+                                if color is not None:
+                                    # Convert CadQuery color to RGB tuple if possible
+                                    if isinstance(color, cq.Color):
+                                        # CadQuery color object - use toTuple() method
+                                        rgba_values = color.toTuple()
+                                        if len(rgba_values) >= 3:
+                                            rgb_color = (rgba_values[0], rgba_values[1], rgba_values[2])
+                                        else:
+                                            # Default to gray if not enough values
+                                            rgb_color = (0.8, 0.8, 0.8)
+                                    else:
+                                        # Assume it's already a tuple or RGB values
+                                        if isinstance(color, tuple) and len(color) >= 3:
+                                            rgb_color = (color[0], color[1], color[2])
+                                        else:
+                                            # Default to gray if color can't be determined
+                                            rgb_color = (0.8, 0.8, 0.8)
+                                else:
+                                    # Default to gray if no color specified
+                                    rgb_color = (0.8, 0.8, 0.8)
+                                component_colors.append(rgb_color)
                             else:
                                 self.logger.debug(f"shapes list contains non-Shape: {type(shape)} for component: {current_path}")
                     else:
@@ -342,9 +416,12 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
 
             # Load all STL files and combine into single mesh
             meshes = []
-            for stl_file, name in zip(stl_files, component_names):
+            for stl_file, name, color in zip(stl_files, component_names, component_colors):
                 mesh = pv.read(str(stl_file))
                 mesh.field_data["component_name"] = [name]
+                # Store the color information in the mesh
+                color_array = np.full((mesh.n_points, 3), color)
+                mesh['color'] = color_array
                 meshes.append(mesh)
 
             # Combine all meshes
@@ -360,7 +437,8 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
     
     def apply_materials(self, mesh: pv.PolyData, material_mapping: Dict[str, str]) -> pv.PolyData:
         """
-        Apply materials to mesh components.
+        Apply materials to mesh components. Uses the color information from the mesh if available,
+        otherwise applies materials based on the mapping.
 
         Args:
             mesh: PyVista mesh
@@ -371,31 +449,62 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
         """
         self.logger.debug("Applying materials to mesh components")
         
-        # Create arrays for material properties
-        colors = np.zeros((mesh.n_points, 3))
-        metallic = np.zeros(mesh.n_points)
-        roughness = np.zeros(mesh.n_points)
-        specular = np.zeros(mesh.n_points)
+        # Check if color information is already in the mesh (from CadQuery)
+        if 'color' in mesh.array_names:
+            # Color is already set from CadQuery assembly, use it
+            self.logger.debug("Using colors from CadQuery assembly")
+            # Just add material properties based on mapping
+            metallic = np.zeros(mesh.n_points)
+            roughness = np.zeros(mesh.n_points)
+            specular = np.zeros(mesh.n_points)
         
-        # Apply materials per component
-        component_names = mesh.field_data.get("component_name", [])
+            # Apply materials per component based on field data
+            component_names = mesh.field_data.get("component_name", [])
         
-        for i, component_name in enumerate(component_names):
-            # Get material name for this component
-            material_name = material_mapping.get(component_name, "brushed_aluminum")
-            material = self.materials.get(material_name, self.materials["brushed_aluminum"])
+            for i, component_name in enumerate(component_names):
+                # Get material name for this component
+                material_name = material_mapping.get(component_name, "brushed_aluminum")
+                material = self.materials.get(material_name, self.materials["brushed_aluminum"])
             
-            # Apply material properties (simplified - in practice would need proper mapping)
-            colors[:] = material.color
-            metallic[:] = material.metallic
-            roughness[:] = material.roughness
-            specular[:] = material.specular
+                # Apply material properties to points in this component
+                # Note: In practice, we might need a more sophisticated approach to map components to specific mesh parts
+                metallic[:] = material.metallic
+                roughness[:] = material.roughness
+                specular[:] = material.specular
         
-        # Add material properties to mesh
-        mesh["color"] = colors
-        mesh["metallic"] = metallic
-        mesh["roughness"] = roughness
-        mesh["specular"] = specular
+            # Add material properties to mesh
+            mesh["metallic"] = metallic
+            mesh["roughness"] = roughness
+            mesh["specular"] = specular
+        else:
+            # Fallback to original material mapping method
+            self.logger.debug("Applying materials using original material mapping")
+            
+            # Create arrays for material properties
+            colors = np.zeros((mesh.n_points, 3))
+            metallic = np.zeros(mesh.n_points)
+            roughness = np.zeros(mesh.n_points)
+            specular = np.zeros(mesh.n_points)
+        
+            # Apply materials per component
+            component_names = mesh.field_data.get("component_name", [])
+        
+            for i, component_name in enumerate(component_names):
+                # Get material name for this component
+                material_name = material_mapping.get(component_name, "brushed_aluminum")
+                material = self.materials.get(material_name, self.materials["brushed_aluminum"])
+            
+                # Apply material properties (simplified - in practice would need proper mapping)
+                colors[:] = material.color
+                metallic[:] = material.metallic
+                roughness[:] = material.roughness
+                specular[:] = material.specular
+        
+            # Add material properties to mesh
+            mesh["color"] = colors
+            mesh["metallic"] = metallic
+            mesh["roughness"] = roughness
+            mesh["specular"] = specular
         
         return mesh
     
@@ -461,7 +570,10 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
                        lighting: str = "studio",
                        material_mapping: Optional[Dict[str, str]] = None,
                        show_axes: bool = True,
-                       background: str = "white") -> pv.Plotter:
+                       background: str = "white",
+                       show_edges: bool = False,
+                       edge_color: str = "black",
+                       edge_line_width: float = 1.0) -> pv.Plotter:
         """
         Create 3D visualization of stair assembly.
         
@@ -471,6 +583,9 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
             material_mapping: Component name to material name mapping
             show_axes: Whether to show coordinate axes
             background: Background color
+            show_edges: Whether to show edges (wireframe) for "shaded with edges" effect
+            edge_color: Color of edges when show_edges is True
+            edge_line_width: Width of edge lines when show_edges is True
             
         Returns:
             PyVista plotter with rendered stair
@@ -500,9 +615,11 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
         # Add mesh to plotter
         actor = plotter.add_mesh(
             mesh, 
-            show_edges=False,
+            show_edges=show_edges,
             smooth_shading=True,
-            lighting=True
+            lighting=True,
+            edge_color=edge_color,
+            line_width=edge_line_width
         )
         
         # Setup lighting
@@ -654,31 +771,46 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
         self.material_combo.currentTextChanged.connect(self._on_material_changed)
         layout.addWidget(self.material_combo, 0, 3)
         
+        # Edge display controls
+        layout.addWidget(QLabel("Show Edges:"), 1, 0)
+        self.edges_checkbox = QCheckBox()
+        self.edges_checkbox.setChecked(False)
+        self.edges_checkbox.stateChanged.connect(self._on_edges_changed)
+        layout.addWidget(self.edges_checkbox, 1, 1)
+        
+        # Edge color controls
+        layout.addWidget(QLabel("Edge Color:"), 1, 2)
+        self.edge_color_combo = QComboBox()
+        self.edge_color_combo.addItems(["black", "white", "red", "green", "blue", "yellow"])
+        self.edge_color_combo.setCurrentText("black")
+        self.edge_color_combo.currentTextChanged.connect(self._on_edge_color_changed)
+        layout.addWidget(self.edge_color_combo, 1, 3)
+        
         # Camera presets
-        layout.addWidget(QLabel("View:"), 1, 0)
+        layout.addWidget(QLabel("View:"), 2, 0)
         self.camera_combo = QComboBox()
         self.camera_combo.addItems(["Isometric", "Front", "Side", "Top", "Perspective"])
         self.camera_combo.currentTextChanged.connect(self._on_camera_changed)
-        layout.addWidget(self.camera_combo, 1, 1)
+        layout.addWidget(self.camera_combo, 2, 1)
         
         # Export buttons
         self.screenshot_btn = QPushButton("Screenshot")
         self.screenshot_btn.clicked.connect(self._take_screenshot)
-        layout.addWidget(self.screenshot_btn, 1, 2)
+        layout.addWidget(self.screenshot_btn, 2, 2)
         
         self.export_3d_btn = QPushButton("Export 3D")
         self.export_3d_btn.clicked.connect(self._export_3d_model)
-        layout.addWidget(self.export_3d_btn, 1, 3)
+        layout.addWidget(self.export_3d_btn, 2, 3)
         
         # Status label
         self.status_label = QLabel("Ready")
         self.status_label.setStyleSheet("QLabel { color: green; font-weight: bold; }")
-        layout.addWidget(self.status_label, 2, 0, 1, 2)
+        layout.addWidget(self.status_label, 3, 0, 1, 2)
         
         # Progress bar for long operations
         self.progress_bar = QProgressBar()
         self.progress_bar.setVisible(False)
-        layout.addWidget(self.progress_bar, 2, 2, 1, 2)
+        layout.addWidget(self.progress_bar, 3, 2, 1, 2)
         
         return control_group
     
@@ -695,13 +827,16 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
             
             self.background_plotter.view_isometric()
     
-    def visualize_stair_in_widget(self, assembly, material_mapping: Dict[str, str] = None) -> None:
+    def visualize_stair_in_widget(self, assembly, material_mapping: Dict[str, str] = None, show_edges: bool = False, edge_color: str = "black", edge_line_width: float = 1.0) -> None:
         """
         Visualize stair assembly in the embedded Qt widget.
         
         Args:
             assembly: CadQuery Assembly
             material_mapping: Component to material mapping
+            show_edges: Whether to show edges (wireframe) for "shaded with edges" effect
+            edge_color: Color of edges when show_edges is True
+            edge_line_width: Width of edge lines when show_edges is True
         """
         if not self.background_plotter:
             self.logger.error("No Qt widget available. Call create_qt_widget() first.")
@@ -726,9 +861,11 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
             # Add mesh to plotter
             actor = self.background_plotter.add_mesh(
                 mesh,
-                show_edges=False,
+                show_edges=show_edges,
                 smooth_shading=True,
-                lighting=True
+                lighting=True,
+                edge_color=edge_color,
+                line_width=edge_line_width
             )
             
             # Apply lighting preset
@@ -785,7 +922,14 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
             mapping = self.current_material_mapping
         
         if self.current_assembly:
-            self.visualize_stair_in_widget(self.current_assembly, mapping)
+            show_edges = self.edges_checkbox.isChecked()
+            edge_color = self.edge_color_combo.currentText()
+            self.visualize_stair_in_widget(
+                self.current_assembly, 
+                mapping, 
+                show_edges=show_edges, 
+                edge_color=edge_color
+            )
         self.status_updated.emit(f"Material: {material_name}")
     
     def _on_camera_changed(self, camera_name: str) -> None:
@@ -804,6 +948,34 @@ class VisualizerInterface(QObject if PYSIDE6_AVAILABLE else object):
         if camera_name in camera_views:
             camera_views[camera_name]()
             self.status_updated.emit(f"View: {camera_name}")
+    
+    def _on_edges_changed(self, state: int) -> None:
+        """Handle edges visibility change."""
+        show_edges = bool(state)
+        if self.current_assembly:
+            edge_color = self.edge_color_combo.currentText()
+            material_mapping = self.current_material_mapping or self._get_default_material_mapping()
+            self.visualize_stair_in_widget(
+                self.current_assembly, 
+                material_mapping=material_mapping,
+                show_edges=show_edges,
+                edge_color=edge_color
+            )
+        self.status_updated.emit(f"Show Edges: {'On' if show_edges else 'Off'}")
+    
+    def _on_edge_color_changed(self, color: str) -> None:
+        """Handle edge color change."""
+        if self.current_assembly:
+            show_edges = self.edges_checkbox.isChecked()
+            # Re-visualize with updated color
+            material_mapping = self.current_material_mapping or self._get_default_material_mapping()
+            self.visualize_stair_in_widget(
+                self.current_assembly, 
+                material_mapping=material_mapping,
+                show_edges=show_edges,
+                edge_color=color
+            )
+        self.status_updated.emit(f"Edge Color: {color}")
     
     def _take_screenshot(self) -> None:
         """Take screenshot from Qt widget."""

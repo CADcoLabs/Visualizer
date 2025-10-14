@@ -1,24 +1,25 @@
 {
   "window": {
-    "width": 2560,
-    "height": 1009,
-    "x": 0,
-    "y": -8,
-    "maximized": true
+    "width": 1731,
+    "height": 800,
+    "x": -1812,
+    "y": 50,
+    "maximized": false
   },
   "splitter": {
-    "ui_panel_width": 983,
-    "viewer_panel_width": 1542
+    "ui_panel_width": 821,
+    "viewer_panel_width": 875
   },
   "viewer": {
     "visible": true,
-    "realtime_updates": false,
+    "realtime_updates": true,
     "material": "Brushed Aluminum",
     "lighting": "Outdoor",
     "camera_view": "Isometric",
-    "wireframe_mode": false,
+    "wireframe_mode": true,
     "background_color": "darkgray",
-    "mesh_color": "gray"
+    "mesh_color": "gray",
+    "shaded_with_edges_mode": true
   },
   "appearance": {
     "dark_mode": false

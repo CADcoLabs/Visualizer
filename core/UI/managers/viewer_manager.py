@@ -255,6 +255,14 @@ class ViewerManager:
         # Save preference
         self.preferences_manager.set_preference("viewer.wireframe_mode", enabled)
         self.preferences_manager.save_preferences()
+        
+    def set_shaded_with_edges_mode(self, enabled: bool) -> None:
+        """Set 'shaded with edges' mode in the viewer."""
+        self.ensure_viewer_initialized()
+        self.parent_window.viewer_widget.set_shaded_with_edges_mode(enabled)
+        # Save preference
+        self.preferences_manager.set_preference("viewer.shaded_with_edges_mode", enabled)
+        self.preferences_manager.save_preferences()
 
     def set_background_color(self, color: str) -> None:
         """Set the background color in the viewer."""

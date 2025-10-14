@@ -22,9 +22,8 @@ class ViewerControlsPanel(QWidget):
     view_changed = Signal(str)  # Emits view name
     material_changed = Signal(str)  # Emits material name
     lighting_changed = Signal(str)  # Emits lighting preset name
-    screenshot_requested = Signal()
-    reset_view_requested = Signal()
     wireframe_toggled = Signal(bool)  # Emits True for wireframe, False for solid
+    shaded_with_edges_toggled = Signal(bool)  # Emits True for shaded with edges
     background_color_changed = Signal(str)  # Emits color name
     mesh_color_changed = Signal(str)  # Emits color name
 
@@ -99,10 +98,16 @@ class ViewerControlsPanel(QWidget):
         options_layout = QHBoxLayout()
 
         # Wireframe toggle
-        self.wireframe_checkbox = QCheckBox("Wireframe Mode")
+        self.wireframe_checkbox = QCheckBox("Wireframe")
         self.wireframe_checkbox.setToolTip("Toggle wireframe rendering")
         self.wireframe_checkbox.stateChanged.connect(lambda state: self.wireframe_toggled.emit(state == 2))
         options_layout.addWidget(self.wireframe_checkbox)
+        
+        # Shaded with edges toggle
+        self.shaded_with_edges_checkbox = QCheckBox("Shaded with Edges")
+        self.shaded_with_edges_checkbox.setToolTip("Show solid surfaces with edge lines")
+        self.shaded_with_edges_checkbox.stateChanged.connect(lambda state: self.shaded_with_edges_toggled.emit(state == 2))
+        options_layout.addWidget(self.shaded_with_edges_checkbox)
 
         # Background color selection
         bg_color_layout = QVBoxLayout()
@@ -141,22 +146,7 @@ class ViewerControlsPanel(QWidget):
         options_group.setLayout(options_layout)
         main_layout.addWidget(options_group)
 
-        # ACTION BUTTONS
-        actions_group = QGroupBox("Actions")
-        actions_layout = QHBoxLayout()
 
-        self.screenshot_button = QPushButton("📷 Screenshot")
-        self.screenshot_button.setToolTip("Save screenshot of current view")
-        self.screenshot_button.clicked.connect(self.screenshot_requested.emit)
-        actions_layout.addWidget(self.screenshot_button)
-
-        self.reset_button = QPushButton("🔄 Reset View")
-        self.reset_button.setToolTip("Reset view to default isometric")
-        self.reset_button.clicked.connect(self.reset_view_requested.emit)
-        actions_layout.addWidget(self.reset_button)
-
-        actions_group.setLayout(actions_layout)
-        main_layout.addWidget(actions_group)
 
         # Add stretch to push everything to the left
         main_layout.addStretch()
