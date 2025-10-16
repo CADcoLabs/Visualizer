@@ -1,0 +1,11 @@
+============================= test session starts =============================
+collected 177 items
+
+tests\integration_test.py ..                                             [  1%]
+tests\test_cadquery_modules.py ...                                       [  2%]
+tests\test_geometry_calculator.py ............                           [  9%]
+tests\test_handrail_picket_fixes.py ....                                 [ 11%]
+tests\test_integration.py FFFFFFFFFFFFFF                                 [ 19%]
+tests\test_performance.py ...F.F.F.FsFFFFFF                              [ 29%]
+tests\test_phase4_core.py ......                                         [ 32%]
+tests\test_phase4_integration.py .

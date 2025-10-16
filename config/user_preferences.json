@@ -1,17 +1,17 @@
 {
   "window": {
-    "width": 1749,
+    "width": 1729,
     "height": 800,
     "x": -1812,
     "y": 50,
     "maximized": false
   },
   "splitter": {
-    "ui_panel_width": 1000,
-    "viewer_panel_width": 712
+    "ui_panel_width": 931,
+    "viewer_panel_width": 763
   },
   "viewer": {
-    "visible": false,
+    "visible": true,
     "realtime_updates": false,
     "material": "Brushed Aluminum",
     "lighting": "Outdoor",
@@ -21,7 +21,7 @@
     "background_color": "darkgray",
     "mesh_color": "gray",
     "shaded_with_edges_mode": false,
-    "render_style": "Shaded"
+    "render_style": "Feature Edges Only"
   },
   "appearance": {
     "dark_mode": false
