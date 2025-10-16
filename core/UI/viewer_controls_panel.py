@@ -22,10 +22,10 @@ class ViewerControlsPanel(QWidget):
     view_changed = Signal(str)  # Emits view name
     material_changed = Signal(str)  # Emits material name
     lighting_changed = Signal(str)  # Emits lighting preset name
-    wireframe_toggled = Signal(bool)  # Emits True for wireframe, False for solid
-    shaded_with_edges_toggled = Signal(bool)  # Emits True for shaded with edges
+    render_style_changed = Signal(str) # Emits the selected render style
     background_color_changed = Signal(str)  # Emits color name
     mesh_color_changed = Signal(str)  # Emits color name
+    shadows_changed = Signal(bool)  # Emits shadow enabled state
 
     def __init__(self, parent=None):
         """Initialize the viewer controls panel."""
@@ -97,17 +97,15 @@ class ViewerControlsPanel(QWidget):
         options_group = QGroupBox("View Options")
         options_layout = QHBoxLayout()
 
-        # Wireframe toggle
-        self.wireframe_checkbox = QCheckBox("Wireframe")
-        self.wireframe_checkbox.setToolTip("Toggle wireframe rendering")
-        self.wireframe_checkbox.stateChanged.connect(lambda state: self.wireframe_toggled.emit(state == 2))
-        options_layout.addWidget(self.wireframe_checkbox)
-        
-        # Shaded with edges toggle
-        self.shaded_with_edges_checkbox = QCheckBox("Shaded with Edges")
-        self.shaded_with_edges_checkbox.setToolTip("Show solid surfaces with edge lines")
-        self.shaded_with_edges_checkbox.stateChanged.connect(lambda state: self.shaded_with_edges_toggled.emit(state == 2))
-        options_layout.addWidget(self.shaded_with_edges_checkbox)
+        # Render Style Dropdown
+        render_style_layout = QVBoxLayout()
+        render_style_layout.addWidget(QLabel("Render Style:"))
+        self.render_style_combo = QComboBox()
+        self.render_style_combo.addItems(["Hybrid", "Shaded", "Shaded with Edges", "Feature Edges Only"])
+        self.render_style_combo.setToolTip("Select the rendering style for the model")
+        self.render_style_combo.currentTextChanged.connect(self.render_style_changed)
+        render_style_layout.addWidget(self.render_style_combo)
+        options_layout.addLayout(render_style_layout)
 
         # Background color selection
         bg_color_layout = QVBoxLayout()
@@ -142,6 +140,16 @@ class ViewerControlsPanel(QWidget):
         self.mesh_color_combo.currentTextChanged.connect(self._on_mesh_color_changed)
         mesh_color_layout.addWidget(self.mesh_color_combo)
         options_layout.addLayout(mesh_color_layout)
+
+        # Shadows checkbox
+        shadows_layout = QVBoxLayout()
+        shadows_layout.addWidget(QLabel("Shadows:"))
+        self.shadows_checkbox = QCheckBox("Enable")
+        self.shadows_checkbox.setChecked(False)  # Disabled by default
+        self.shadows_checkbox.setToolTip("Enable shadow rendering (may cause GPU compatibility issues)")
+        self.shadows_checkbox.stateChanged.connect(self._on_shadows_changed)
+        shadows_layout.addWidget(self.shadows_checkbox)
+        options_layout.addLayout(shadows_layout)
 
         options_group.setLayout(options_layout)
         main_layout.addWidget(options_group)
@@ -181,9 +189,15 @@ class ViewerControlsPanel(QWidget):
         actual_color = color_map.get(color_name, "silver")
         self.mesh_color_changed.emit(actual_color)
 
+    def _on_shadows_changed(self, state):
+        """Handle shadows checkbox state change."""
+        enabled = state == 2  # Qt.Checked = 2
+        self.shadows_changed.emit(enabled)
+
     def reset_to_defaults(self):
         """Reset all controls to default values."""
         self.wireframe_checkbox.setChecked(True)  # Default to wireframe ON
         self.bg_color_combo.setCurrentText("Dark Gray")  # Default to dark gray
         self.mesh_color_combo.setCurrentText("White")  # Default to white wireframe
+        self.shadows_checkbox.setChecked(False)  # Default to shadows OFF
         self.reset_view_requested.emit()

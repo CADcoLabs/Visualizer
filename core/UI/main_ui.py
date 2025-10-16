@@ -274,10 +274,10 @@ class SpiralStairUI(QMainWindow):
         self.viewer_controls.view_changed.connect(self.on_view_changed)
         self.viewer_controls.material_changed.connect(self.on_material_changed)
         self.viewer_controls.lighting_changed.connect(self.on_lighting_changed)
-        self.viewer_controls.wireframe_toggled.connect(self.on_wireframe_toggled)
-        self.viewer_controls.shaded_with_edges_toggled.connect(self.on_shaded_with_edges_toggled)
+        self.viewer_controls.render_style_changed.connect(self.on_render_style_changed)
         self.viewer_controls.background_color_changed.connect(self.on_background_color_changed)
         self.viewer_controls.mesh_color_changed.connect(self.on_mesh_color_changed)
+        self.viewer_controls.shadows_changed.connect(self.on_shadows_changed)
 
         # Config change signal (if real-time mode enabled)
         # Assuming you have a config manager that emits a signal when config changes
@@ -437,15 +437,10 @@ class SpiralStairUI(QMainWindow):
         # Delegate to ViewerManager
         self.viewer_manager.reset_view()
 
-    def on_wireframe_toggled(self, enabled: bool):
-        """Handle wireframe mode toggle from viewer controls."""
+    def on_render_style_changed(self, style: str):
+        """Handle render style change from viewer controls."""
         # Delegate to ViewerManager
-        self.viewer_manager.set_wireframe_mode(enabled)
-        
-    def on_shaded_with_edges_toggled(self, enabled: bool):
-        """Handle shaded with edges mode toggle from viewer controls."""
-        # Delegate to ViewerManager
-        self.viewer_manager.set_shaded_with_edges_mode(enabled)
+        self.viewer_manager.set_render_style(style)
 
     def on_background_color_changed(self, color: str):
         """Handle background color change from viewer controls."""
@@ -457,8 +452,13 @@ class SpiralStairUI(QMainWindow):
         # Delegate to ViewerManager
         self.viewer_manager.set_mesh_color(color)
 
+    def on_shadows_changed(self, enabled: bool):
+        """Handle shadows toggle from viewer controls."""
+        # Delegate to ViewerManager
+        self.viewer_manager.set_shadows_enabled(enabled)
 
-    
+
+
     def setup_ui(self):
         """Setup the main UI structure with QSplitter."""
         # Central widget and main layout

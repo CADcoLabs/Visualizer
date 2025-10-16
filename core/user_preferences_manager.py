@@ -75,7 +75,8 @@ class UserPreferencesManager(QObject):
                 "realtime_updates": False,
                 "material": "Brushed Aluminum",
                 "lighting": "Studio",
-                "camera_view": "Isometric"
+                "camera_view": "Isometric",
+                "enable_shadows": False  # Shadows disabled by default (can cause GPU compatibility issues)
             },
             "appearance": {
                 "dark_mode": False

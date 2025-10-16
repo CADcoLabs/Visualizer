@@ -54,6 +54,9 @@ class ViewerManager:
             self.parent_window._viewer_placeholder.deleteLater()
             self.parent_window._viewer_placeholder = None
 
+            # IMPORTANT: Inject the plotter from the widget into the visualizer interface
+            self.visualizer_interface.background_plotter = self.parent_window.viewer_widget.plotter
+
             # Load and apply viewer options
             self.load_viewer_options()
 
@@ -98,17 +101,9 @@ class ViewerManager:
             
             # Generate geometry using orchestrator
             assembly = self.orchestrator.generate_complete_stair(default_config)
-            mesh = self.visualizer_interface.cadquery_to_pyvista(assembly)
             
-            # Apply materials
-            material_mapping = self.visualizer_interface._get_default_material_mapping()
-            mesh = self.visualizer_interface.apply_materials(mesh, material_mapping)
-            
-            # Create actors list for the viewer
-            actors = [mesh]
-            
-            # Update viewer
-            self.parent_window.viewer_widget.update_geometry(actors)
+            # Visualize the assembly in the widget
+            self.visualizer_interface.visualize_stair_in_widget(assembly)
             
             # Update status
             self.parent_window.status_label.setText("Default preview loaded")
@@ -150,17 +145,9 @@ class ViewerManager:
 
             # Generate geometry using orchestrator
             assembly = self.orchestrator.generate_complete_stair(config)
-            mesh = self.visualizer_interface.cadquery_to_pyvista(assembly)
-            
-            # For now, just use a basic material mapping
-            material_mapping = self.visualizer_interface._get_default_material_mapping()
-            mesh = self.visualizer_interface.apply_materials(mesh, material_mapping)
-            
-            # Create actors list for the viewer
-            actors = [mesh]
-            
-            # Update viewer
-            self.parent_window.viewer_widget.update_geometry(actors)
+
+            # Visualize the assembly in the widget
+            self.visualizer_interface.visualize_stair_in_widget(assembly)
 
             # Update status
             self.parent_window.status_label.setText("Preview updated")
@@ -248,21 +235,7 @@ class ViewerManager:
         self.ensure_viewer_initialized()
         self.parent_window.viewer_widget.set_lighting_preset(preset_name)
 
-    def set_wireframe_mode(self, enabled: bool) -> None:
-        """Set wireframe mode in the viewer."""
-        self.ensure_viewer_initialized()
-        self.parent_window.viewer_widget.set_wireframe_mode(enabled)
-        # Save preference
-        self.preferences_manager.set_preference("viewer.wireframe_mode", enabled)
-        self.preferences_manager.save_preferences()
-        
-    def set_shaded_with_edges_mode(self, enabled: bool) -> None:
-        """Set 'shaded with edges' mode in the viewer."""
-        self.ensure_viewer_initialized()
-        self.parent_window.viewer_widget.set_shaded_with_edges_mode(enabled)
-        # Save preference
-        self.preferences_manager.set_preference("viewer.shaded_with_edges_mode", enabled)
-        self.preferences_manager.save_preferences()
+
 
     def set_background_color(self, color: str) -> None:
         """Set the background color in the viewer."""
@@ -294,10 +267,10 @@ class ViewerManager:
             # Viewer not yet created - options will be applied when initialized
             return
 
-        # Load wireframe mode
-        wireframe_mode = self.preferences_manager.get_preference("viewer.wireframe_mode", True)  # Default to True
-        self.parent_window.viewer_widget.set_wireframe_mode(wireframe_mode)
-        self.parent_window.viewer_controls.wireframe_checkbox.setChecked(wireframe_mode)
+        # Load render style
+        render_style = self.preferences_manager.get_preference("viewer.render_style", "Hybrid")  # Default to Hybrid
+        self.set_render_style(render_style) # This updates the visualizer_interface
+        self.parent_window.viewer_controls.render_style_combo.setCurrentText(render_style) # This updates the UI dropdown
 
         # Load background color
         bg_color = self.preferences_manager.get_preference("viewer.background_color", "#2a2a2a")  # Dark gray default
@@ -310,6 +283,11 @@ class ViewerManager:
         self.parent_window.viewer_widget.set_mesh_color(mesh_color)
         # Set combo to match
         self._set_mesh_combo_from_color(mesh_color)
+
+        # Load shadows preference
+        enable_shadows = self.preferences_manager.get_preference("viewer.enable_shadows", False)  # Default to OFF
+        self.visualizer_interface.set_shadows_enabled(enable_shadows)
+        self.parent_window.viewer_controls.shadows_checkbox.setChecked(enable_shadows)
 
     def _set_bg_combo_from_color(self, color: str) -> None:
         """Helper to set background combo based on color value."""
@@ -350,6 +328,26 @@ class ViewerManager:
         self.parent_window.viewer_widget.set_lighting_preset(preset_name)
         # Save preference
         self.preferences_manager.set_preference("viewer.lighting", preset_name)
+        self.preferences_manager.save_preferences()
+
+    def set_render_style(self, style: str) -> None:
+        """Set the render style in the viewer."""
+        self.ensure_viewer_initialized()
+        self.visualizer_interface.set_render_style(style)
+        self.preferences_manager.set_preference("viewer.render_style", style)
+        self.preferences_manager.save_preferences()
+
+    def set_shadows_enabled(self, enabled: bool) -> None:
+        """
+        Enable or disable shadow rendering.
+
+        Args:
+            enabled: True to enable shadows, False to disable
+        """
+        self.ensure_viewer_initialized()
+        self.visualizer_interface.set_shadows_enabled(enabled)
+        # Save preference
+        self.preferences_manager.set_preference("viewer.enable_shadows", enabled)
         self.preferences_manager.save_preferences()
 
     def clear_viewer(self) -> None:

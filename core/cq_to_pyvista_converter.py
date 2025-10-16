@@ -3,7 +3,7 @@ import cadquery as cq
 import pyvista as pv
 import tempfile
 import os
-from typing import Optional
+from typing import Optional, Tuple
 
 class CadQueryToPyVistaConverter:
     """Converts CadQuery Assembly to PyVista PolyData meshes."""
@@ -11,9 +11,9 @@ class CadQueryToPyVistaConverter:
     @staticmethod
     def assembly_to_mesh(assembly: cq.Assembly,
                          linear_deflection: float = 0.1,
-                         angular_deflection: float = 0.1) -> pv.PolyData:
+                         angular_deflection: float = 0.1) -> Tuple[pv.PolyData, pv.PolyData]:
         """
-        Convert CadQuery Assembly to PyVista mesh via STL export.
+        Convert CadQuery Assembly to PyVista mesh and extract feature edges.
 
         Args:
             assembly: CadQuery Assembly object
@@ -21,7 +21,9 @@ class CadQueryToPyVistaConverter:
             angular_deflection: Angular tessellation quality (smaller = finer)
 
         Returns:
-            PyVista PolyData mesh
+            A tuple containing:
+            - main_mesh (pv.PolyData): The full, standard mesh.
+            - edge_mesh (pv.PolyData): A mesh containing only the feature edges.
         """
         # Create temporary STL file
         with tempfile.NamedTemporaryFile(suffix='.stl', delete=False) as tmp:
@@ -35,9 +37,12 @@ class CadQueryToPyVistaConverter:
                          angularTolerance=angular_deflection)
 
             # Load STL into PyVista
-            mesh = pv.read(stl_path)
+            main_mesh = pv.read(stl_path)
 
-            return mesh
+            # Extract feature edges
+            edge_mesh = main_mesh.extract_feature_edges(feature_angle=45)
+
+            return main_mesh, edge_mesh
 
         finally:
             # Clean up temporary file
@@ -46,16 +51,18 @@ class CadQueryToPyVistaConverter:
 
     @staticmethod
     def workplane_to_mesh(workplane: cq.Workplane,
-                         linear_deflection: float = 0.1) -> pv.PolyData:
+                         linear_deflection: float = 0.1) -> Tuple[pv.PolyData, pv.PolyData]:
         """
-        Convert CadQuery Workplane to PyVista mesh.
+        Convert CadQuery Workplane to PyVista mesh and extract feature edges.
 
         Args:
             workplane: CadQuery Workplane containing solid
             linear_deflection: Mesh tessellation quality
 
         Returns:
-            PyVista PolyData mesh
+            A tuple containing:
+            - main_mesh (pv.PolyData): The full, standard mesh.
+            - edge_mesh (pv.PolyData): A mesh containing only the feature edges.
         """
         # Create temporary assembly
         assembly = cq.Assembly()
