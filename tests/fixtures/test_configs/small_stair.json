@@ -1,0 +1,26 @@
+{
+  "basic_parameters": {
+    "outside_diameter": 48.0,
+    "overall_height": 84.0,
+    "total_rotation": 180.0,
+    "is_clockwise": true,
+    "center_pole_diameter": 3.0
+  },
+  "handrail_configuration": {
+    "diameter": 1.25,
+    "height": 36.0
+  },
+  "vertical_picket_configuration": {
+    "diameter": 0.5,
+    "height": 36.0
+  },
+  "tread_configuration": {
+    "thickness": 0.25,
+    "width": 24.0
+  },
+  "landing_configuration": {
+    "has_landing": false,
+    "diameter": 48.0,
+    "thickness": 0.25
+  }
+}
